@@ -147,7 +147,7 @@ export function UpgradeModal({
                 : "border-border bg-card/60 hover:border-border/80"
             }`}
           >
-            <div className="absolute -top-2.5 right-3 px-2 py-0.5 bg-primary text-primary-foreground text-[10px] font-bold rounded-full uppercase tracking-wider">
+            <div className="absolute -top-2.5 right-3 px-2 py-0.5 bg-primary text-primary-foreground text-xs font-bold rounded-full uppercase tracking-wider">
               Выгода 30%
             </div>
             <span className="text-xs font-bold block text-foreground">3 месяца (Сезон)</span>
@@ -159,7 +159,7 @@ export function UpgradeModal({
                 <span className="text-xs line-through text-muted-foreground">3 490 ₽</span>
               )}
             </div>
-            <span className="text-[11px] text-muted-foreground block">
+            <span className="text-xs text-muted-foreground block">
               ~{Math.round((currentDiscountRate > 0 ? Math.round(3490 * (1 - currentDiscountRate)) : 3490) / 3)} ₽ в месяц
             </span>
           </div>
@@ -182,7 +182,7 @@ export function UpgradeModal({
                 <span className="text-xs line-through text-muted-foreground">1 490 ₽</span>
               )}
             </div>
-            <span className="text-[11px] text-muted-foreground block">
+            <span className="text-xs text-muted-foreground block">
               Ежемесячный доступ
             </span>
           </div>
@@ -263,12 +263,12 @@ export function UpgradeModal({
           </Button>
 
           {/* Payment Methods Badges */}
-          <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1">
+          <div className="flex items-center justify-between text-xs text-muted-foreground pt-1">
             <div className="flex items-center gap-1.5">
               <Lock className="w-3.5 h-3.5 text-emerald-400" />
               <span>Официальный платёж ЮKassa (54-ФЗ)</span>
             </div>
-            <div className="flex items-center gap-1 text-[10px] font-semibold text-foreground/80">
+            <div className="flex items-center gap-1 text-xs font-semibold text-foreground/80">
               <span className="px-1.5 py-0.5 rounded bg-muted">СБП</span>
               <span className="px-1.5 py-0.5 rounded bg-muted">SberPay</span>
               <span className="px-1.5 py-0.5 rounded bg-muted">Мир</span>

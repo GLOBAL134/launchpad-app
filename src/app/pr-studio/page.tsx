@@ -257,7 +257,7 @@ function PrStudioContent() {
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="font-bold text-sm tracking-tight text-foreground">LaunchPad</span>
-                <Badge className="bg-gradient-to-r from-purple-500 to-indigo-500 text-white border-0 text-[10px] font-black tracking-wider uppercase px-1.5 py-0.5">
+                <Badge className="bg-gradient-to-r from-purple-500 to-indigo-500 text-white border-0 text-xs font-black tracking-wider uppercase px-1.5 py-0.5">
                   PR-Комбайн Основателя
                 </Badge>
               </div>
@@ -290,7 +290,7 @@ function PrStudioContent() {
           <div className="absolute top-0 right-0 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 max-w-3xl space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
               <Sparkles className="w-3 h-3 text-purple-400" />
               <span>Вирусный генератор контента в 7 каналов одновременно</span>
             </div>
@@ -314,12 +314,12 @@ function PrStudioContent() {
             </div>
             <div className="flex items-center gap-2">
               {hasCustomKey ? (
-                <span className="text-[11px] text-emerald-400 font-medium flex items-center gap-1">
+                <span className="text-xs text-emerald-400 font-medium flex items-center gap-1">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                   ИИ-движок подключен
                 </span>
               ) : (
-                <span className="text-[11px] text-cyan-400 font-medium flex items-center gap-1">
+                <span className="text-xs text-cyan-400 font-medium flex items-center gap-1">
                   ⚡ Движок LaunchPad AI PRO
                 </span>
               )}
@@ -330,7 +330,7 @@ function PrStudioContent() {
           <div className="space-y-2.5">
             <label className="text-xs font-bold text-foreground flex items-center justify-between">
               <span>1. Целевая профессия (для кого пишем):</span>
-              <span className="text-[10px] text-primary">Поддерживает любые специальности</span>
+              <span className="text-xs text-primary">Поддерживает любые специальности</span>
             </label>
 
             {/* Quick Pills */}
@@ -394,7 +394,7 @@ function PrStudioContent() {
                       <span className="text-xs font-bold text-foreground">{feat.label}</span>
                       {isSelected && <Check className="w-3.5 h-3.5 text-primary" />}
                     </div>
-                    <p className="text-[11px] text-muted-foreground leading-snug">{feat.desc}</p>
+                    <p className="text-xs text-muted-foreground leading-snug">{feat.desc}</p>
                   </div>
                 );
               })}
@@ -404,7 +404,7 @@ function PrStudioContent() {
           {/* 3. Tone Selector & Action Button */}
           <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t border-border/60">
             <div className="flex items-center gap-1.5 p-1 rounded-xl bg-background border border-border/70 text-xs">
-              <span className="text-[10px] uppercase font-bold text-muted-foreground px-2">
+              <span className="text-xs uppercase font-bold text-muted-foreground px-2">
                 Тон:
               </span>
               <button
@@ -472,7 +472,7 @@ function PrStudioContent() {
                 <Badge variant="outline" className="text-xs border-primary/40 text-primary">
                   {batchResult.roleName}
                 </Badge>
-                <span className="text-[11px] text-muted-foreground hidden md:inline">
+                <span className="text-xs text-muted-foreground hidden md:inline">
                   • {providerBadge}
                 </span>
               </div>
@@ -562,7 +562,7 @@ function PrStudioContent() {
                             </span>
                             <Badge
                               variant="outline"
-                              className="text-[9px] uppercase font-bold tracking-wider px-1.5 py-0.2 border-purple-500/30 bg-purple-500/10 text-purple-300"
+                              className="text-xs uppercase font-bold tracking-wider px-1.5 py-0.5 border-purple-500/30 bg-purple-500/10 text-purple-300"
                             >
                               {ch.badge}
                             </Badge>
@@ -572,14 +572,14 @@ function PrStudioContent() {
                             href={getPlatformExternalUrl(id)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[11px] text-primary hover:underline flex items-center gap-1"
+                            className="text-xs text-primary hover:underline flex items-center gap-1"
                           >
                             <span>Открыть</span>
                             <ExternalLink className="w-3 h-3" />
                           </a>
                         </div>
 
-                        <p className="text-[11px] text-muted-foreground leading-snug">
+                        <p className="text-xs text-muted-foreground leading-snug">
                           {ch.rulesHint}
                         </p>
                       </div>
@@ -595,7 +595,7 @@ function PrStudioContent() {
                           className="font-mono text-xs leading-relaxed bg-background/60 border-border/80 focus:border-primary resize-y"
                         />
 
-                        <div className="flex items-center justify-between text-[10px] text-muted-foreground px-1">
+                        <div className="flex items-center justify-between text-xs text-muted-foreground px-1">
                           <span>
                             {charCount} символов • ~{wordCount} слов
                           </span>
@@ -640,7 +640,7 @@ function PrStudioContent() {
         <p>
           LaunchPad AI PRO Growth Engine • Внутренний закрытый инструмент основателя (?admin=pr)
         </p>
-        <p className="text-[11px] text-muted-foreground/70 flex items-center gap-1 font-mono">
+        <p className="text-xs text-muted-foreground/70 flex items-center gap-1 font-mono">
           <Terminal className="w-3 h-3 text-primary" />
           <span>Консольный генератор в терминале: <code>npm run pr-wave</code></span>
         </p>

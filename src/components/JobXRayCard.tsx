@@ -159,7 +159,7 @@ ${data.hiddenBossPain}
             <div>
               <CardTitle className="text-sm sm:text-base font-bold flex items-center gap-2">
                 <span>Рентген вакансии: Перевод с HR-языка</span>
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 hidden sm:inline-flex items-center gap-1">
+                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 hidden sm:inline-flex items-center gap-1">
                   <Flame className="w-3 h-3 text-rose-400" />
                   <span>Viral X-Ray</span>
                 </span>
@@ -174,7 +174,7 @@ ${data.hiddenBossPain}
             {data && (
               <div className="flex items-center gap-2 bg-background/60 border border-border/80 px-3 py-1.5 rounded-xl">
                 <div className="text-right">
-                  <span className="text-[9px] uppercase font-bold text-muted-foreground block">
+                  <span className="text-xs uppercase font-bold text-muted-foreground block">
                     Честность вакансии
                   </span>
                   <span
@@ -190,7 +190,7 @@ ${data.hiddenBossPain}
                   </span>
                 </div>
                 <div
-                  className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                  className={`px-2 py-0.5 rounded-md text-xs font-bold border ${
                     data.toxicityIndex === "safe"
                       ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-300"
                       : data.toxicityIndex === "medium"
@@ -271,7 +271,7 @@ ${data.hiddenBossPain}
                 <span className="font-bold text-xs block">
                   Вердикт Рентгена: {data.toxicityLabel}
                 </span>
-                <p className="text-[11px] leading-relaxed opacity-90">
+                <p className="text-xs leading-relaxed opacity-90">
                   {data.summaryVerdict}
                 </p>
               </div>
@@ -284,7 +284,7 @@ ${data.hiddenBossPain}
                   <MessageSquare className="w-3.5 h-3.5 text-rose-400" />
                   <span>Перевод с HR-языка на человеческий (реальные цитаты):</span>
                 </span>
-                <span className="text-[11px] text-muted-foreground font-mono">
+                <span className="text-xs text-muted-foreground font-mono">
                   {data.quotesTranslation.length} цитаты
                 </span>
               </div>
@@ -306,11 +306,11 @@ ${data.hiddenBossPain}
                               : "bg-blue-400"
                           }`}
                         />
-                        <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider">
+                        <span className="text-xs uppercase font-bold text-muted-foreground tracking-wider">
                           Цитата #{idx + 1}
                         </span>
                       </div>
-                      <span className="text-[10px] text-muted-foreground italic">
+                      <span className="text-xs text-muted-foreground italic">
                         {item.severity === "high"
                           ? "🔴 Высокий риск переработок"
                           : item.severity === "medium"
@@ -322,7 +322,7 @@ ${data.hiddenBossPain}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
                       {/* HR Text */}
                       <div className="p-2.5 rounded-lg bg-muted/40 border border-border/60 text-muted-foreground space-y-1">
-                        <span className="text-[9px] uppercase font-bold text-slate-400 block">
+                        <span className="text-xs uppercase font-bold text-slate-400 block">
                           🗣 В тексте вакансии:
                         </span>
                         <p className="italic font-medium text-foreground/90 leading-snug">
@@ -332,7 +332,7 @@ ${data.hiddenBossPain}
 
                       {/* Real Meaning */}
                       <div className="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-200 space-y-1">
-                        <span className="text-[9px] uppercase font-bold text-rose-400 block flex items-center gap-1">
+                        <span className="text-xs uppercase font-bold text-rose-400 block flex items-center gap-1">
                           <ArrowRight className="w-3 h-3" />
                           <span>На самом деле:</span>
                         </span>
@@ -357,19 +357,19 @@ ${data.hiddenBossPain}
                     <h4 className="font-bold text-xs text-foreground">
                       Скрытая боль руководителя и фраза для оффера
                     </h4>
-                    <p className="text-[10px] text-muted-foreground">
+                    <p className="text-xs text-muted-foreground">
                       Кого они ищут на самом деле и как зацепить нанимающего менеджера
                     </p>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                   🎯 Секретный триггер
                 </span>
               </div>
 
               {/* Hidden pain */}
               <div className="space-y-1">
-                <span className="text-[10px] uppercase font-bold text-indigo-300 block">
+                <span className="text-xs uppercase font-bold text-indigo-300 block">
                   Чего боится нанимающий директор (скрытая боль):
                 </span>
                 <p className="text-xs text-muted-foreground leading-relaxed pl-2 border-l-2 border-indigo-500/50">
@@ -380,7 +380,7 @@ ${data.hiddenBossPain}
               {/* Magic Phrase */}
               <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] uppercase font-bold text-emerald-400 flex items-center gap-1">
+                  <span className="text-xs uppercase font-bold text-emerald-400 flex items-center gap-1">
                     <Sparkles className="w-3 h-3 text-emerald-400" />
                     <span>Скажите это на собеседовании, чтобы получить оффер:</span>
                   </span>
@@ -394,7 +394,7 @@ ${data.hiddenBossPain}
                         "✓ Магическая фраза для собеседования скопирована!"
                       )
                     }
-                    className="h-6 text-[10px] border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/20 cursor-pointer flex items-center gap-1 px-2 shrink-0 font-semibold"
+                    className="h-7 text-xs border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/20 cursor-pointer flex items-center gap-1 px-2 shrink-0 font-semibold"
                   >
                     {copiedKey === "phrase" ? (
                       <Check className="w-3 h-3 text-emerald-400" />
@@ -412,7 +412,7 @@ ${data.hiddenBossPain}
 
             {/* BLOCK 3: Viral Social Post Copy */}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border/60">
-              <span className="text-[11px] text-muted-foreground flex items-center gap-1">
+              <span className="text-xs text-muted-foreground flex items-center gap-1">
                 <Flame className="w-3.5 h-3.5 text-rose-400" />
                 <span>Идеально для видео в TikTok, Reels, Shorts или поста в Telegram</span>
               </span>

@@ -112,7 +112,7 @@ ${jobText.slice(0, 1600)}
 
           <div className="flex items-center gap-2">
             <div className="text-right">
-              <span className="text-[10px] uppercase font-bold text-muted-foreground block">
+              <span className="text-xs uppercase font-bold text-muted-foreground block">
                 Индекс адекватности
               </span>
               <span
@@ -128,7 +128,7 @@ ${jobText.slice(0, 1600)}
               </span>
             </div>
             <div
-              className={`px-2.5 py-1 rounded-full text-[11px] font-bold border ${
+              className={`px-2.5 py-1 rounded-full text-xs font-bold border ${
                 analysis.verdictTone === "safe"
                   ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
                   : analysis.verdictTone === "warning"
@@ -160,7 +160,7 @@ ${jobText.slice(0, 1600)}
           )}
           <div className="space-y-1">
             <span className="font-bold text-xs block">{analysis.verdictTitle}</span>
-            <p className="text-[11px] leading-relaxed opacity-90">{analysis.verdictDescription}</p>
+            <p className="text-xs leading-relaxed opacity-90">{analysis.verdictDescription}</p>
           </div>
         </div>
 
@@ -169,18 +169,18 @@ ${jobText.slice(0, 1600)}
           <div className="flex items-center justify-between mb-2">
             <span className="font-bold text-foreground text-xs flex items-center gap-1.5">
               <span>Обнаруженные сигналы в вакансии:</span>
-              <span className="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-[10px]">
+              <span className="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-xs">
                 {analysis.triggers.length}
               </span>
             </span>
-            <span className="text-[11px] text-muted-foreground">Нажмите для перевода с HR-языка</span>
+            <span className="text-xs text-muted-foreground">Нажмите для перевода с HR-языка</span>
           </div>
 
           {analysis.triggers.length === 0 ? (
             <div className="p-4 border border-dashed border-border rounded-xl text-center text-muted-foreground text-xs space-y-1">
               <ShieldCheck className="w-6 h-6 text-emerald-400 mx-auto opacity-70" />
               <div className="font-semibold text-foreground">Прямых скрытых ловушек не обнаружено</div>
-              <p className="text-[11px]">Работодатель не использует типичные манипулятивные маркеры переработок.</p>
+              <p className="text-xs">Работодатель не использует типичные манипулятивные маркеры переработок.</p>
             </div>
           ) : (
             <div className="space-y-2">
@@ -206,13 +206,13 @@ ${jobText.slice(0, 1600)}
                           }`}
                         />
                         <span className="font-bold text-foreground text-xs">{trigger.foundKeyword}</span>
-                        <Badge variant="outline" className="text-[10px] py-0 border-border/60 text-muted-foreground">
+                        <Badge variant="outline" className="text-xs py-0 border-border/60 text-muted-foreground">
                           {trigger.categoryRu}
                         </Badge>
                       </div>
 
                       <div className="flex items-center gap-1 text-muted-foreground">
-                        <span className="text-[10px] hidden sm:inline">
+                        <span className="text-xs hidden sm:inline">
                           {isExpanded ? "Скрыть" : "Что это значит?"}
                         </span>
                         {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -220,15 +220,15 @@ ${jobText.slice(0, 1600)}
                     </button>
 
                     {isExpanded && (
-                      <div className="p-3 pt-0 border-t border-border/50 bg-background/40 space-y-2 text-[11px]">
+                      <div className="p-3 pt-0 border-t border-border/50 bg-background/40 space-y-2 text-xs">
                         <div>
-                          <span className="text-muted-foreground block text-[10px] uppercase font-bold mb-0.5">
+                          <span className="text-muted-foreground block text-xs uppercase font-bold mb-0.5">
                             🗣 Перевод с языка HR на человеческий:
                           </span>
                           <p className="text-foreground leading-relaxed font-sans">{trigger.humanTranslation}</p>
                         </div>
                         <div className="p-2.5 rounded-lg bg-primary/10 border border-primary/20 text-primary-foreground/90">
-                          <span className="text-primary font-bold block text-[10px] uppercase mb-0.5">
+                          <span className="text-primary font-bold block text-xs uppercase mb-0.5">
                             💡 Как проверить на интервью:
                           </span>
                           <p className="text-foreground">{trigger.advice}</p>
@@ -250,7 +250,7 @@ ${jobText.slice(0, 1600)}
                 <HelpCircle className="w-3.5 h-3.5 text-primary" />
                 3 вопроса для первого созвона с рекрутером
               </span>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
+              <p className="text-xs text-muted-foreground mt-0.5">
                 Задайте их, чтобы сразу проверить адекватность руководства и реальные условия
               </p>
             </div>

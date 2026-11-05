@@ -214,30 +214,30 @@ export default function AnalyticsPage() {
         <CardContent>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
             <div className="p-3 rounded-xl bg-background/80 border border-border/70">
-              <span className="text-[11px] text-muted-foreground block">Просмотров в сессии</span>
+              <span className="text-xs text-muted-foreground block">Просмотров в сессии</span>
               <div className="text-xl font-black text-primary mt-1 flex items-center gap-1.5">
                 <Eye className="w-4 h-4" />
                 <span>{sessionPageViews}</span>
               </div>
-              <span className="text-[10px] text-emerald-400 block mt-1">Локальный счётчик</span>
+              <span className="text-xs text-emerald-400 block mt-1">Локальный счётчик</span>
             </div>
 
             <div className="p-3 rounded-xl bg-background/80 border border-border/70">
-              <span className="text-[11px] text-muted-foreground block">Уникальные визиты</span>
+              <span className="text-xs text-muted-foreground block">Уникальные визиты</span>
               <div className="text-xl font-black text-foreground mt-1">1 280+</div>
-              <span className="text-[10px] text-emerald-400 block mt-1">+24% за эту неделю</span>
+              <span className="text-xs text-emerald-400 block mt-1">+24% за эту неделю</span>
             </div>
 
             <div className="p-3 rounded-xl bg-background/80 border border-border/70">
-              <span className="text-[11px] text-muted-foreground block">Топ-канал переходов</span>
+              <span className="text-xs text-muted-foreground block">Топ-канал переходов</span>
               <div className="text-xl font-black text-sky-400 mt-1">Telegram (58%)</div>
-              <span className="text-[10px] text-muted-foreground block mt-1">t.me / боты / группы</span>
+              <span className="text-xs text-muted-foreground block mt-1">t.me / боты / группы</span>
             </div>
 
             <div className="p-3 rounded-xl bg-background/80 border border-border/70">
-              <span className="text-[11px] text-muted-foreground block">Среднее время</span>
+              <span className="text-xs text-muted-foreground block">Среднее время</span>
               <div className="text-xl font-black text-amber-400 mt-1">4м 12с</div>
-              <span className="text-[10px] text-muted-foreground block mt-1">Высокая глубина ATS</span>
+              <span className="text-xs text-muted-foreground block mt-1">Высокая глубина ATS</span>
             </div>
           </div>
         </CardContent>
@@ -272,7 +272,7 @@ export default function AnalyticsPage() {
 
                   <div className="h-6 w-full bg-background rounded-lg overflow-hidden border border-border/60 p-0.5">
                     <div
-                      className={`h-full rounded-md ${stage.color} transition-all duration-700 flex items-center justify-end pr-2 text-[10px] font-bold text-white shadow-sm`}
+                      className={`h-full rounded-md ${stage.color} transition-all duration-700 flex items-center justify-end pr-2 text-xs font-bold text-white shadow-sm`}
                       style={{ width: `${Math.max(8, stage.pct)}%` }}
                     >
                       {stage.count} вак.
@@ -305,12 +305,12 @@ export default function AnalyticsPage() {
                     key={w.week}
                     className="p-3 rounded-xl bg-background border border-border/70 text-center space-y-2"
                   >
-                    <span className="text-[11px] font-medium text-muted-foreground block truncate">
+                    <span className="text-xs font-medium text-muted-foreground block truncate">
                       {w.week}
                     </span>
                     <div className="text-2xl font-black text-foreground">{w.count}</div>
                     <Progress value={(w.count / w.target) * 100} className="h-1.5" />
-                    <span className="text-[10px] text-muted-foreground block">
+                    <span className="text-xs text-muted-foreground block">
                       {Math.round((w.count / w.target) * 100)}% от цели
                     </span>
                   </div>
@@ -341,11 +341,11 @@ export default function AnalyticsPage() {
                 >
                   <div>
                     <span className="font-semibold text-xs text-foreground block">{ch.name}</span>
-                    <span className="text-[11px] text-muted-foreground">{ch.count} отклика</span>
+                    <span className="text-xs text-muted-foreground">{ch.count} отклика</span>
                   </div>
                   <div className="text-right">
                     <span className={`font-bold text-sm ${ch.color}`}>{ch.replyRate}%</span>
-                    <span className="text-[10px] text-muted-foreground block">Ответ рекрутера</span>
+                    <span className="text-xs text-muted-foreground block">Ответ рекрутера</span>
                   </div>
                 </div>
               ))}

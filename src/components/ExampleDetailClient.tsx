@@ -235,7 +235,7 @@ export default function ExampleDetailClient({ example }: Props) {
 
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
             <div className="space-y-1.5 p-3 rounded-xl bg-background/60 border border-border/60">
-              <div className="flex justify-between text-[11px]">
+              <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">Hard Skills (55%)</span>
                 <span className="font-mono font-bold text-primary">{example.breakdown.hardSkills}% / 55%</span>
               </div>
@@ -248,7 +248,7 @@ export default function ExampleDetailClient({ example }: Props) {
             </div>
 
             <div className="space-y-1.5 p-3 rounded-xl bg-background/60 border border-border/60">
-              <div className="flex justify-between text-[11px]">
+              <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">{lang === "ru" ? "Метрики XYZ (15%)" : "XYZ Metrics (15%)"}</span>
                 <span className="font-mono font-bold text-emerald-400">{example.breakdown.quantMetrics}% / 15%</span>
               </div>
@@ -261,7 +261,7 @@ export default function ExampleDetailClient({ example }: Props) {
             </div>
 
             <div className="space-y-1.5 p-3 rounded-xl bg-background/60 border border-border/60">
-              <div className="flex justify-between text-[11px]">
+              <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">Soft Skills (15%)</span>
                 <span className="font-mono font-bold text-sky-400">{example.breakdown.softSkills}% / 15%</span>
               </div>
@@ -274,7 +274,7 @@ export default function ExampleDetailClient({ example }: Props) {
             </div>
 
             <div className="space-y-1.5 p-3 rounded-xl bg-background/60 border border-border/60">
-              <div className="flex justify-between text-[11px]">
+              <div className="flex justify-between text-xs">
                 <span className="text-muted-foreground">ATS Layout (15%)</span>
                 <span className="font-mono font-bold text-amber-400">{example.breakdown.atsLayout}% / 15%</span>
               </div>
@@ -298,11 +298,11 @@ export default function ExampleDetailClient({ example }: Props) {
             {lang === "ru" ? example.sampleJobSnippetRu : example.sampleJobSnippetEn}
           </p>
           <div className="flex flex-wrap gap-1.5 pt-1">
-            <span className="text-[11px] text-muted-foreground self-center mr-1">
+            <span className="text-xs text-muted-foreground self-center mr-1">
               {lang === "ru" ? "Ключевые слова для ATS:" : "ATS Keywords:"}
             </span>
             {example.targetSkills.map((sk) => (
-              <span key={sk} className="px-2 py-0.5 rounded text-[11px] font-mono bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
+              <span key={sk} className="px-2 py-0.5 rounded text-xs font-mono bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
                 {sk}
               </span>
             ))}

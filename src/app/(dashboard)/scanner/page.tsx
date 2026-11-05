@@ -1437,7 +1437,7 @@ export default function ATSScannerPage() {
                 <Target className="w-3.5 h-3.5 text-primary" />
                 Жизненная ситуация:
               </span>
-              <span className="text-[10px] text-primary">ИИ адаптирует буллеты</span>
+              <span className="text-xs text-primary">ИИ адаптирует буллеты</span>
             </div>
             <div className="grid grid-cols-2 gap-1.5">
               {[
@@ -1536,7 +1536,7 @@ export default function ATSScannerPage() {
                   <div className="flex items-center gap-2 text-foreground font-medium truncate">
                     <FileCheck className="w-4 h-4 text-primary shrink-0" />
                     <span className="truncate">{uploadedFile.name}</span>
-                    <span className="text-muted-foreground text-[10px]">({uploadedFile.size})</span>
+                    <span className="text-muted-foreground text-xs">({uploadedFile.size})</span>
                   </div>
                   <button
                     onClick={handleClearFile}
@@ -1581,7 +1581,7 @@ export default function ATSScannerPage() {
                 }`}
               >
                 <span>🔥 Сравнить до 5 вакансий</span>
-                <Badge variant="outline" className="text-[9px] px-1 py-0 border-amber-500/40 text-amber-300 bg-amber-500/10 hidden sm:inline">
+                <Badge variant="outline" className="text-xs px-1 py-0 border-amber-500/40 text-amber-300 bg-amber-500/10 hidden sm:inline">
                   Пакетный
                 </Badge>
               </button>
@@ -1607,7 +1607,7 @@ export default function ATSScannerPage() {
                   <Briefcase className="w-4 h-4 text-primary" />
                   <span>2. Требования вакансии</span>
                 </CardTitle>
-                <Badge variant="outline" className="text-[10px] text-primary border-primary/30 bg-primary/10">
+                <Badge variant="outline" className="text-xs text-primary border-primary/30 bg-primary/10">
                   {activeIndustry}
                 </Badge>
               </div>
@@ -1616,7 +1616,7 @@ export default function ATSScannerPage() {
               <div className="flex gap-1.5 pt-2">
                 <button
                   onClick={() => setJobImportTab("preset")}
-                  className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition cursor-pointer ${
+                  className={`px-2.5 py-1 text-xs font-semibold rounded-md transition cursor-pointer ${
                     jobImportTab === "preset"
                       ? "bg-primary text-primary-foreground"
                       : "bg-muted/50 text-muted-foreground hover:text-foreground"
@@ -1626,7 +1626,7 @@ export default function ATSScannerPage() {
                 </button>
                 <button
                   onClick={() => setJobImportTab("url")}
-                  className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition cursor-pointer flex items-center gap-1 ${
+                  className={`px-2.5 py-1 text-xs font-semibold rounded-md transition cursor-pointer flex items-center gap-1 ${
                     jobImportTab === "url"
                       ? "bg-primary text-primary-foreground"
                       : "bg-muted/50 text-muted-foreground hover:text-foreground"
@@ -1637,7 +1637,7 @@ export default function ATSScannerPage() {
                 </button>
                 <button
                   onClick={() => setJobImportTab("ai_role")}
-                  className={`px-2.5 py-1 text-[11px] font-semibold rounded-md transition cursor-pointer flex items-center gap-1 ${
+                  className={`px-2.5 py-1 text-xs font-semibold rounded-md transition cursor-pointer flex items-center gap-1 ${
                     jobImportTab === "ai_role"
                       ? "bg-primary text-primary-foreground"
                       : "bg-muted/50 text-muted-foreground hover:text-foreground"
@@ -1658,7 +1658,7 @@ export default function ATSScannerPage() {
                       <p className="font-bold text-emerald-300">
                         ✅ Вакансия загружена напрямую из базы HH.ru: {hhImportBadge.company}
                       </p>
-                      <p className="text-[11px] text-emerald-200/80 mt-0.5">
+                      <p className="text-xs text-emerald-200/80 mt-0.5">
                         Извлечено {hhImportBadge.count} скрытых ключевых тегов фильтра HR
                       </p>
                     </div>
@@ -1681,7 +1681,7 @@ export default function ATSScannerPage() {
                       <p className="font-bold text-amber-300">
                         Несоответствие: резюме ({roleMismatchInfo.resumeLabel}) vs вакансия ({roleMismatchInfo.vacancyLabel})
                       </p>
-                      <p className="text-[11px] text-amber-200/80 mt-0.5">
+                      <p className="text-xs text-amber-200/80 mt-0.5">
                         ATS-сканер требует навыки другой профессии. Синхронизируйте требования вакансии в 1 клик.
                       </p>
                     </div>
@@ -1705,7 +1705,7 @@ export default function ATSScannerPage() {
               )}
               {jobImportTab === "url" && (
                 <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-xl space-y-2">
-                  <span className="text-[11px] font-semibold text-red-300 block">
+                  <span className="text-xs font-semibold text-red-300 block">
                     Вставьте ссылку на вакансию (HeadHunter, SuperJob, Habr):
                   </span>
                   <div className="flex gap-2">
@@ -1729,7 +1729,7 @@ export default function ATSScannerPage() {
 
               {jobImportTab === "ai_role" && (
                 <div className="p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl space-y-2">
-                  <span className="text-[11px] font-semibold text-amber-300 block">
+                  <span className="text-xs font-semibold text-amber-300 block">
                     Укажите только профессию — ИИ соберет реальные требования рынка:
                   </span>
                   <div className="flex gap-2">
@@ -1754,7 +1754,7 @@ export default function ATSScannerPage() {
               {applications.length > 0 && jobImportTab === "preset" && (
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-[10px] text-muted-foreground uppercase font-bold flex items-center gap-1">
+                    <span className="text-xs text-muted-foreground uppercase font-bold flex items-center gap-1">
                       <Briefcase className="w-3 h-3 text-primary" />
                       Выбрать из Канбан-трекера:
                     </span>
@@ -1830,9 +1830,9 @@ export default function ATSScannerPage() {
             <div className="p-5 sm:p-6 bg-gradient-to-r from-card via-card to-primary/10 border-b border-border/80">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <div className="text-[10px] uppercase font-bold tracking-wider text-muted-foreground mb-1 flex items-center gap-1.5">
+                  <div className="text-xs uppercase font-bold tracking-wider text-muted-foreground mb-1 flex items-center gap-1.5">
                     <span>Индекс соответствия ({activeIndustry})</span>
-                    <Badge variant="outline" className="text-[9px] text-primary border-primary/30 bg-primary/10">
+                    <Badge variant="outline" className="text-xs text-primary border-primary/30 bg-primary/10">
                       Стандарт 55/15/15/15
                     </Badge>
                   </div>
@@ -1843,7 +1843,7 @@ export default function ATSScannerPage() {
                         <span className="text-xl sm:text-2xl font-black text-primary animate-pulse">
                           Анализ нейросетью...
                         </span>
-                        <span className="text-[10px] text-muted-foreground">Формула ATS 55/15/15/15</span>
+                        <span className="text-xs text-muted-foreground">Формула ATS 55/15/15/15</span>
                       </div>
                     </div>
                   ) : (
@@ -1884,7 +1884,7 @@ export default function ATSScannerPage() {
                     ) : (
                       <>
                         <span className="text-base font-black">{activeScore}%</span>
-                        <span className="block text-[9px] uppercase tracking-wider text-muted-foreground">match</span>
+                        <span className="block text-xs uppercase tracking-wider text-muted-foreground">match</span>
                       </>
                     )}
                   </div>
@@ -1894,39 +1894,39 @@ export default function ATSScannerPage() {
               {/* 4 Formula Progress Bars (55 / 15 / 15 / 15) */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-border/60">
                 <div className="space-y-1">
-                  <div className="flex items-center justify-between text-[11px]">
+                  <div className="flex items-center justify-between text-xs">
                     <span className="text-muted-foreground">Hard Skills</span>
                     <span className="font-bold text-indigo-400">{activeHardSkills}/55</span>
                   </div>
                   <Progress value={(activeHardSkills / 55) * 100} className="h-1.5" />
-                  <span className="text-[10px] text-muted-foreground block truncate">Цитаты в опыте</span>
+                  <span className="text-xs text-muted-foreground block truncate">Цитаты в опыте</span>
                 </div>
 
                 <div className="space-y-1">
-                  <div className="flex items-center justify-between text-[11px]">
+                  <div className="flex items-center justify-between text-xs">
                     <span className="text-muted-foreground">Метрики</span>
                     <span className="font-bold text-emerald-400">{activeMetrics}/15</span>
                   </div>
                   <Progress value={(activeMetrics / 15) * 100} className="h-1.5" />
-                  <span className="text-[10px] text-muted-foreground block truncate">%, руб, млн, время</span>
+                  <span className="text-xs text-muted-foreground block truncate">%, руб, млн, время</span>
                 </div>
 
                 <div className="space-y-1">
-                  <div className="flex items-center justify-between text-[11px]">
+                  <div className="flex items-center justify-between text-xs">
                     <span className="text-muted-foreground">Soft Skills</span>
                     <span className="font-bold text-sky-400">{activeSoftSkills}/15</span>
                   </div>
                   <Progress value={(activeSoftSkills / 15) * 100} className="h-1.5" />
-                  <span className="text-[10px] text-muted-foreground block truncate">Лидерство, процесс</span>
+                  <span className="text-xs text-muted-foreground block truncate">Лидерство, процесс</span>
                 </div>
 
                 <div className="space-y-1">
-                  <div className="flex items-center justify-between text-[11px]">
+                  <div className="flex items-center justify-between text-xs">
                     <span className="text-muted-foreground">Вёрстка</span>
                     <span className="font-bold text-amber-400">{activeFormatting}/15</span>
                   </div>
                   <Progress value={(activeFormatting / 15) * 100} className="h-1.5" />
-                  <span className="text-[10px] text-muted-foreground block truncate">1 колонка Harvard</span>
+                  <span className="text-xs text-muted-foreground block truncate">1 колонка Harvard</span>
                 </div>
               </div>
 
@@ -2138,11 +2138,11 @@ export default function ATSScannerPage() {
                             <span className="text-xs font-bold text-foreground">
                               Разблокировать +3 PRO-проверки бесплатно
                             </span>
-                            <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/30 text-[9px] font-bold">
+                            <Badge className="bg-emerald-500/20 text-emerald-300 border-emerald-500/30 text-xs font-bold">
                               {activeScore}% ATS
                             </Badge>
                           </div>
-                          <p className="text-[11px] text-muted-foreground leading-snug">
+                          <p className="text-xs text-muted-foreground leading-snug">
                             Ваше резюме проходит фильтры ATS! Поделитесь готовым отзывом и сразу заберите бонус.
                           </p>
                         </div>
@@ -2165,7 +2165,7 @@ export default function ATSScannerPage() {
                         <AlertCircle className="w-3.5 h-3.5" />
                         Отсутствующие навыки в вакансии ({activeMissingSkills.length})
                       </h3>
-                      <span className="text-[10px] text-muted-foreground">Нажмите, чтобы встроить в опыт с ИИ</span>
+                      <span className="text-xs text-muted-foreground">Нажмите, чтобы встроить в опыт с ИИ</span>
                     </div>
 
                     <div className="flex flex-wrap gap-1.5">
@@ -2193,7 +2193,7 @@ export default function ATSScannerPage() {
                               <Sparkles className="w-3 h-3 text-amber-400" />
                             )}
                             <span>{kw}</span>
-                            <span className="text-[10px] opacity-80 ml-0.5 font-bold text-amber-300">
+                            <span className="text-xs opacity-80 ml-0.5 font-bold text-amber-300">
                               {embeddingSkill === kw ? " внедряю..." : "+ ИИ"}
                             </span>
                           </button>
@@ -2209,7 +2209,7 @@ export default function ATSScannerPage() {
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         Подтвержденные навыки ({activeMatchingSkills.length})
                       </h3>
-                      <span className="text-[10px] text-muted-foreground">Формула 55/15/15/15: начислены баллы</span>
+                      <span className="text-xs text-muted-foreground">Формула 55/15/15/15: начислены баллы</span>
                     </div>
 
                     <div className="flex flex-wrap gap-1.5">
@@ -2246,11 +2246,11 @@ export default function ATSScannerPage() {
                             key={idx}
                             onClick={() => handleOpenEmbedSkill(o.name)}
                             title="Нажмите, чтобы встроить этот навык в описание опыта с помощью ИИ"
-                            className="text-[11px] px-2 py-0.5 rounded bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 hover:text-white border border-amber-500/20 font-mono transition cursor-pointer flex items-center gap-1"
+                            className="text-xs px-2 py-0.5 rounded bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 hover:text-white border border-amber-500/20 font-mono transition cursor-pointer flex items-center gap-1"
                           >
                             <Sparkles className="w-3 h-3 text-amber-400" />
                             <span>⚠️ {o.name} (0 б.)</span>
-                            <span className="text-[9px] underline">Встроить в опыт</span>
+                            <span className="text-xs underline">Встроить в опыт</span>
                           </button>
                         ))}
                       </div>
@@ -2286,7 +2286,7 @@ export default function ATSScannerPage() {
                         <Terminal className="w-4 h-4 text-emerald-400" />
                         <span>Симулятор токенизации и AST-дерева робота ATS</span>
                       </div>
-                      <p className="text-[11px] text-muted-foreground mt-0.5">
+                      <p className="text-xs text-muted-foreground mt-0.5">
                         Показывает резюме точно так, как его видят парсеры Workday, Taleo и Greenhouse
                       </p>
                     </div>
@@ -2326,8 +2326,8 @@ export default function ATSScannerPage() {
                         {simulation.layoutIssues.map((issue) => (
                           <div key={issue.id} className="p-2.5 rounded-lg bg-background/60 border border-rose-500/30 text-xs">
                             <div className="font-semibold text-rose-200">{issue.title}</div>
-                            <p className="text-[11px] text-muted-foreground mt-0.5">{issue.description}</p>
-                            <span className="text-[10px] font-mono text-rose-400 block mt-1">Триггер: {issue.evidence}</span>
+                            <p className="text-xs text-muted-foreground mt-0.5">{issue.description}</p>
+                            <span className="text-xs font-mono text-rose-400 block mt-1">Триггер: {issue.evidence}</span>
                           </div>
                         ))}
                       </div>
@@ -2336,7 +2336,7 @@ export default function ATSScannerPage() {
 
                   {/* Raw Stream Viewer */}
                   <div className="rounded-xl border border-border bg-zinc-950 p-4 font-mono text-xs overflow-x-auto max-h-[380px]">
-                    <div className="flex items-center justify-between pb-2 mb-2 border-b border-zinc-800 text-[11px] text-zinc-400">
+                    <div className="flex items-center justify-between pb-2 mb-2 border-b border-zinc-800 text-xs text-zinc-400">
                       <span>{rawViewMode === "text" ? "TOKENIZED RAW STREAM" : "ATS_AST_SCHEMA.json"}</span>
                       <Button
                         size="sm"
@@ -2349,7 +2349,7 @@ export default function ATSScannerPage() {
                             "raw_ast"
                           )
                         }
-                        className="h-6 text-[10px] text-zinc-400 hover:text-white"
+                        className="h-7 text-xs text-zinc-400 hover:text-white"
                       >
                         <Copy className="w-3 h-3 mr-1" />
                         Копировать
@@ -2385,7 +2385,7 @@ export default function ATSScannerPage() {
                       >
                         {/* Before */}
                         <div className="space-y-1">
-                          <span className="text-[10px] uppercase font-bold text-rose-400 flex items-center gap-1">
+                          <span className="text-xs uppercase font-bold text-rose-400 flex items-center gap-1">
                             <AlertCircle className="w-3 h-3" /> Слабая формулировка (Было):
                           </span>
                           <div className="p-2.5 rounded-lg bg-rose-500/5 border border-rose-500/20 text-rose-200 line-through font-mono">
@@ -2395,7 +2395,7 @@ export default function ATSScannerPage() {
 
                         {/* After */}
                         <div className="space-y-1">
-                          <span className="text-[10px] uppercase font-bold text-emerald-400 flex items-center gap-1">
+                          <span className="text-xs uppercase font-bold text-emerald-400 flex items-center gap-1">
                             <CheckCircle2 className="w-3 h-3" /> Улучшено по формуле X-Y-Z (Стало):
                           </span>
                           <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-200 font-mono font-medium">
@@ -2405,7 +2405,7 @@ export default function ATSScannerPage() {
 
                         {/* Action row */}
                         <div className="flex items-center justify-between pt-1 text-xs">
-                          <span className="text-[11px] text-muted-foreground">
+                          <span className="text-xs text-muted-foreground">
                             Внедрены метрики: <strong className="text-emerald-400">{item.metricsAdded.join(", ")}</strong>
                           </span>
 

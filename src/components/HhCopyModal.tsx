@@ -44,7 +44,7 @@ export function HhCopyModal({ open, onOpenChange, resumeText }: HhCopyModalProps
               <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
                 Умное копирование для HeadHunter (hh.ru)
               </DialogTitle>
-              <DialogDescription className="text-[11px] sm:text-xs text-muted-foreground">
+              <DialogDescription className="text-xs sm:text-sm text-muted-foreground">
                 Резюме разбито на 3 блока в точном соответствии с полями формы на hh.ru
               </DialogDescription>
             </div>
@@ -86,7 +86,7 @@ export function HhCopyModal({ open, onOpenChange, resumeText }: HhCopyModalProps
                 )}
               </Button>
             </div>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Вставьте в поле «Обязанности» у последнего места работы на hh.ru:
             </p>
             <Textarea
@@ -123,7 +123,7 @@ export function HhCopyModal({ open, onOpenChange, resumeText }: HhCopyModalProps
                 )}
               </Button>
             </div>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Вставьте в графу «О себе» внизу резюме на hh.ru:
             </p>
             <Textarea
@@ -160,7 +160,7 @@ export function HhCopyModal({ open, onOpenChange, resumeText }: HhCopyModalProps
                 )}
               </Button>
             </div>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Вставьте в поле «Ключевые навыки» на hh.ru (слова через запятую превратятся в поисковые теги):
             </p>
             <Textarea

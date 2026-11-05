@@ -136,11 +136,11 @@ ${jobDescription.slice(0, 600)}
             <div>
               <DialogTitle className="text-sm sm:text-base font-bold flex items-center gap-1.5 sm:gap-2 flex-wrap">
                 <span>Сохранение в Канбан</span>
-                <Badge variant="outline" className="text-[10px] bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
+                <Badge variant="outline" className="text-xs bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
                   {atsScore}% ATS
                 </Badge>
               </DialogTitle>
-              <DialogDescription className="text-[11px] sm:text-xs text-muted-foreground mt-0.5">
+              <DialogDescription className="text-xs sm:text-sm text-muted-foreground mt-0.5">
                 Прикрепляет резюме, генерирует письмо и планирует Follow-Up.
               </DialogDescription>
             </div>
@@ -187,7 +187,7 @@ ${jobDescription.slice(0, 600)}
               <button
                 onClick={() => generateCoverLetter(company, position)}
                 disabled={isGeneratingLetter}
-                className="text-[11px] text-primary hover:underline flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                className="text-xs text-primary hover:underline flex items-center gap-1 cursor-pointer disabled:opacity-50"
               >
                 <RefreshCw className={`w-3 h-3 ${isGeneratingLetter ? "animate-spin" : ""}`} />
                 <span>Перегенерировать</span>
@@ -216,7 +216,7 @@ ${jobDescription.slice(0, 600)}
               <BellRing className="w-4 h-4 text-indigo-400" />
               <span>Автоматизация воронки откликов:</span>
             </div>
-            <ul className="space-y-1.5 text-muted-foreground text-[11px]">
+            <ul className="space-y-1.5 text-muted-foreground text-xs">
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 <span>Карточка добавится в колонку «Отправлено» (Applied) с ATS-скором {atsScore}%</span>

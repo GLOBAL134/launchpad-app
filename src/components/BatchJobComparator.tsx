@@ -245,7 +245,7 @@ export function BatchJobComparator({
 
             {/* Comparison Table */}
             <div className="border border-border/80 rounded-xl overflow-hidden bg-card/40">
-              <div className="grid grid-cols-12 p-3 bg-muted/60 border-b border-border text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+              <div className="grid grid-cols-12 p-3 bg-muted/60 border-b border-border text-xs font-bold text-muted-foreground uppercase tracking-wider">
                 <div className="col-span-1 text-center">Ранг</div>
                 <div className="col-span-4">Вакансия и компания</div>
                 <div className="col-span-2 text-center">ATS Match</div>
@@ -277,7 +277,7 @@ export function BatchJobComparator({
 
                     <div className="col-span-4 pr-2">
                       <div className="font-bold text-foreground truncate">{item.job.title}</div>
-                      <div className="text-[11px] text-muted-foreground truncate">{item.job.company}</div>
+                      <div className="text-xs text-muted-foreground truncate">{item.job.company}</div>
                     </div>
 
                     <div className="col-span-2 text-center">
@@ -292,7 +292,7 @@ export function BatchJobComparator({
 
                     <div className="col-span-2 text-center">
                       <span
-                        className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${
+                        className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${
                           item.redFlagTone === "safe"
                             ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
                             : item.redFlagTone === "warning"
@@ -335,7 +335,7 @@ export function BatchJobComparator({
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-foreground text-xs flex items-center gap-1.5">
-                    <span className="w-4 h-4 rounded bg-primary/20 text-primary flex items-center justify-center text-[10px]">
+                    <span className="w-4 h-4 rounded bg-primary/20 text-primary flex items-center justify-center text-xs">
                       {idx + 1}
                     </span>
                     <span>Вакансия #{idx + 1}</span>

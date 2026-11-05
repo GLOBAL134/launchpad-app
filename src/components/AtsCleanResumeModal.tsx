@@ -139,11 +139,11 @@ ${formattedData.content}`;
             <div>
               <DialogTitle className="text-sm sm:text-base font-bold flex items-center gap-1.5 sm:gap-2 flex-wrap">
                 <span>Эталонное ATS-резюме</span>
-                <Badge variant="outline" className="text-[9px] sm:text-[10px] text-emerald-400 border-emerald-500/30 bg-emerald-500/10">
+                <Badge variant="outline" className="text-xs text-emerald-400 border-emerald-500/30 bg-emerald-500/10">
                   Harvard Standard
                 </Badge>
               </DialogTitle>
-              <p className="text-[10px] sm:text-[11px] text-muted-foreground">
+              <p className="text-xs sm:text-sm text-muted-foreground">
                 100% совместимость с Workday, Taleo, Greenhouse, E-Staff и Поток
               </p>
             </div>
@@ -216,7 +216,7 @@ ${formattedData.content}`;
             </div>
 
             {/* Footer validation */}
-            <div className="mt-8 pt-4 border-t border-border/40 print:border-black/20 text-[10px] text-muted-foreground print:text-gray-500 text-center flex items-center justify-between">
+            <div className="mt-8 pt-4 border-t border-border/40 print:border-black/20 text-xs text-muted-foreground print:text-gray-500 text-center flex items-center justify-between">
               <span>Standard 1-Column ATS Template</span>
               <span>LaunchPad AI PRO Verified</span>
             </div>

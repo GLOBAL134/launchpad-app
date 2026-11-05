@@ -147,14 +147,14 @@ export default function DashboardLayout({
             </div>
             <span className="font-bold text-base tracking-tight text-foreground">LaunchPad</span>
           </Link>
-          <Badge variant="outline" className="text-[10px] font-semibold text-primary border-primary/30 bg-primary/10">
+          <Badge variant="outline" className="text-xs font-semibold text-primary border-primary/30 bg-primary/10">
             PRO AI
           </Badge>
         </div>
 
         {/* Navigation list */}
         <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
-          <div className="px-3 pb-2 text-[10px] uppercase font-bold tracking-wider text-muted-foreground/70">
+          <div className="px-3 pb-2 text-xs uppercase font-bold tracking-wider text-muted-foreground/70">
             Рабочая область
           </div>
 
@@ -177,7 +177,7 @@ export default function DashboardLayout({
                 </div>
                 {item.badge && (
                   <span
-                    className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
+                    className={`text-xs font-bold px-1.5 py-0.5 rounded-full ${
                       isActive
                         ? "bg-white/20 text-white"
                         : item.badgeColor || "bg-muted text-muted-foreground"
@@ -193,7 +193,7 @@ export default function DashboardLayout({
             );
           })}
 
-          <div className="pt-6 px-3 pb-2 text-[10px] uppercase font-bold tracking-wider text-muted-foreground/70">
+          <div className="pt-6 px-3 pb-2 text-xs uppercase font-bold tracking-wider text-muted-foreground/70">
             Переходы
           </div>
           {showPrStudio && (
@@ -205,7 +205,7 @@ export default function DashboardLayout({
                 <Sparkles className="w-4 h-4 text-purple-400" />
                 <span>PR-Комбайн (?admin=pr)</span>
               </div>
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300">
+              <span className="text-xs font-bold px-1.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300">
                 GROWTH
               </span>
             </Link>
@@ -241,7 +241,7 @@ export default function DashboardLayout({
               <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-400">
                 <Sparkles className="w-3.5 h-3.5" /> ✨ PRO Активен
               </div>
-              <p className="text-[11px] text-muted-foreground leading-tight">
+              <p className="text-xs text-muted-foreground leading-tight">
                 Безлимитный AI ATS-сканер, генерация писем и полный доступ к сервису.
               </p>
             </div>
@@ -251,9 +251,9 @@ export default function DashboardLayout({
                 <span className="flex items-center gap-1.5 text-indigo-400">
                   <Sparkles className="w-3.5 h-3.5" /> Тариф Free
                 </span>
-                <span className="text-[10px] text-indigo-300/80 font-mono">1 улучшение</span>
+                <span className="text-xs text-indigo-300/80 font-mono">1 улучшение</span>
               </div>
-              <p className="text-[11px] text-muted-foreground leading-tight">
+              <p className="text-xs text-muted-foreground leading-tight">
                 Базовый ATS-сканер, рентген вакансий и 1 пробное AI-улучшение.
               </p>
               <Button
@@ -287,12 +287,12 @@ export default function DashboardLayout({
                 <div className="text-xs font-semibold truncate text-foreground flex items-center gap-1.5">
                   <span>{userProfile.name}</span>
                   {authSession?.isDemo && (
-                    <span className="text-[9px] px-1 py-0.2 rounded bg-amber-500/20 text-amber-300 font-mono font-bold">
+                    <span className="text-xs px-1 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold">
                       ДЕМО
                     </span>
                   )}
                 </div>
-                <div className="text-[10px] text-muted-foreground truncate">{userProfile.email}</div>
+                <div className="text-xs text-muted-foreground truncate">{userProfile.email}</div>
               </div>
             </button>
 
@@ -307,7 +307,7 @@ export default function DashboardLayout({
           </div>
 
           {/* Legal Links (152-ФЗ РФ) */}
-          <div className="mt-2 pt-2 border-t border-border/40 flex items-center justify-between text-[10px] text-muted-foreground/60 px-1">
+          <div className="mt-2 pt-2 border-t border-border/40 flex items-center justify-between text-xs text-muted-foreground/60 px-1">
             <Link href="/privacy" className="hover:text-primary transition-colors underline">
               Политика (152-ФЗ)
             </Link>
@@ -348,7 +348,7 @@ export default function DashboardLayout({
                       </div>
                       <span>LaunchPad</span>
                       {authSession?.isDemo && (
-                        <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold">
+                        <span className="text-xs px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold">
                           DEMO
                         </span>
                       )}
@@ -374,7 +374,7 @@ export default function DashboardLayout({
                             <span>{item.label}</span>
                           </div>
                           {item.badge && (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-muted text-muted-foreground">
+                            <span className="text-xs px-1.5 py-0.5 rounded bg-muted text-muted-foreground">
                               {item.badge}
                             </span>
                           )}
@@ -395,7 +395,7 @@ export default function DashboardLayout({
                           <GraduationCap className="w-4 h-4 text-indigo-400" />
                           <span>🎓 Обучение и инструкция</span>
                         </div>
-                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300">
+                        <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300">
                           ГИД
                         </span>
                       </button>
@@ -410,7 +410,7 @@ export default function DashboardLayout({
                             <Sparkles className="w-4 h-4 text-purple-400" />
                             <span>PR-Комбайн (?admin=pr)</span>
                           </div>
-                          <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300">
+                          <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300">
                             GROWTH
                           </span>
                         </Link>
@@ -430,7 +430,7 @@ export default function DashboardLayout({
                       </Avatar>
                       <div className="overflow-hidden">
                         <div className="text-xs font-semibold truncate text-foreground">{userProfile.name}</div>
-                        <div className="text-[10px] text-muted-foreground truncate">{userProfile.email}</div>
+                        <div className="text-xs text-muted-foreground truncate">{userProfile.email}</div>
                       </div>
                     </div>
                     <button
@@ -454,7 +454,7 @@ export default function DashboardLayout({
 
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             {isPro ? (
-              <div className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[11px] sm:text-xs font-semibold shadow-sm shrink-0">
+              <div className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-semibold shadow-sm shrink-0">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">✨ PRO Активен</span>
                 <span className="sm:hidden">PRO</span>
@@ -465,7 +465,7 @@ export default function DashboardLayout({
                   setUpgradeReason("Выберите тариф для безлимитной адаптации резюме и выхода на оффер.");
                   setIsUpgradeModalOpen(true);
                 }}
-                className="inline-flex items-center gap-1 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/10 text-indigo-300 hover:text-white hover:bg-indigo-500/20 text-[11px] sm:text-xs font-semibold shadow-sm transition cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/10 text-indigo-300 hover:text-white hover:bg-indigo-500/20 text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Sparkles className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
                 <span className="hidden sm:inline">💎 Перейти на PRO (от 290 ₽)</span>
@@ -546,10 +546,10 @@ export default function DashboardLayout({
             {!isPro && (
               <div className="p-3 sm:px-4 rounded-xl bg-gradient-to-r from-primary/15 via-primary/10 to-card border border-primary/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs shadow-sm">
                 <div className="flex items-center gap-2 text-left">
-                  <span className="px-1.5 py-0.5 rounded bg-primary text-primary-foreground font-black text-[10px] tracking-wide uppercase shrink-0">
+                  <span className="px-1.5 py-0.5 rounded bg-primary text-primary-foreground font-black text-xs tracking-wide uppercase shrink-0">
                     Акция
                   </span>
-                  <span className="text-foreground text-[11px] sm:text-xs">
+                  <span className="text-foreground text-xs sm:text-sm">
                     Скидка <strong>30%</strong> на полный доступ к PRO по промокоду <code className="bg-background/80 px-1.5 py-0.5 rounded font-mono font-bold text-primary border border-primary/20">START30</code>
                   </span>
                 </div>

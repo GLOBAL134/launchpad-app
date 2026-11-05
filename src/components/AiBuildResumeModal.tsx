@@ -178,7 +178,7 @@ ${educationCity.trim()}`;
               <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
                 Создать идеальное ATS-резюме с нуля
               </DialogTitle>
-              <DialogDescription className="text-[11px] sm:text-xs text-muted-foreground">
+              <DialogDescription className="text-xs sm:text-sm text-muted-foreground">
                 Ответьте на вопросы — нейросеть оформит их в эталонное резюме Harvard Standard под вашим именем
               </DialogDescription>
             </div>
@@ -275,7 +275,7 @@ ${educationCity.trim()}`;
                   <Check className="w-4 h-4 text-emerald-400" />
                   Резюме успешно сгенерировано для «{candidateName.trim() || realCandidateName}»!
                 </span>
-                <span className="text-[11px] bg-emerald-500/20 px-2 py-0.5 rounded-full font-bold">
+                <span className="text-xs bg-emerald-500/20 px-2 py-0.5 rounded-full font-bold">
                   Прогноз ATS: 90%+
                 </span>
               </div>

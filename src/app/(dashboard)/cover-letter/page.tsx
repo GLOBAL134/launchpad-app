@@ -267,7 +267,7 @@ ${userProfile.name}
                   <Label htmlFor="achievement" className="text-xs font-semibold">
                     Ключевое достижение
                   </Label>
-                  <span className="text-[10px] text-muted-foreground">Необязательно</span>
+                  <span className="text-xs text-muted-foreground">Необязательно</span>
                 </div>
                 <Textarea
                   id="achievement"
@@ -277,7 +277,7 @@ ${userProfile.name}
                   placeholder="Например: Оптимизировал процессы на 30%, снизил расходы на 1.2 млн ₽. (Если оставить пустым — ИИ сам синтезирует оцифрованное достижение строго под вашу целевую роль)"
                   className="mt-1 text-xs resize-y placeholder:text-muted-foreground/60"
                 />
-                <span className="text-[10px] text-muted-foreground/80 mt-1 block">
+                <span className="text-xs text-muted-foreground/80 mt-1 block">
                   💡 При пустом поле ИИ сгенерирует метрики строго по профилю вакансии без шаблонных штампов.
                 </span>
               </div>
@@ -408,7 +408,7 @@ ${userProfile.name}
 
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-muted-foreground border-t border-border/40 pt-3">
                     <span className="flex items-center gap-1.5">
-                      <Badge variant="outline" className="text-[10px] bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
+                      <Badge variant="outline" className="text-xs bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
                         Готово к отправке
                       </Badge>
                       <span>Чистый текст без нейрозвёздочек и решёток</span>
@@ -418,7 +418,7 @@ ${userProfile.name}
                       variant="ghost"
                       size="sm"
                       onClick={handleGenerate}
-                      className="h-7 text-[11px] text-muted-foreground hover:text-foreground cursor-pointer"
+                      className="h-7 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
                     >
                       <RotateCcw className="w-3 h-3 mr-1" /> Переписать
                     </Button>
@@ -440,7 +440,7 @@ ${userProfile.name}
                     </p>
                   </div>
 
-                  <div className="pt-2 flex items-center gap-2 text-[11px] text-muted-foreground/80 font-medium">
+                  <div className="pt-2 flex items-center gap-2 text-xs text-muted-foreground/80 font-medium">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                     <span>Без штампов • Оцифрованные метрики по формуле Google</span>
                   </div>

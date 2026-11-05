@@ -244,7 +244,7 @@ export default function DashboardOverviewPage() {
             )}
           </div>
 
-          <div className="mt-3 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
+          <div className="mt-3 flex flex-wrap gap-4 text-xs text-muted-foreground">
             <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-slate-400" /> Избранное ({wishlistCount})</div>
             <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-blue-500" /> Отправлено ({appliedCount})</div>
             <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-cyan-500" /> Скрининг ({screeningCount})</div>
@@ -300,7 +300,7 @@ export default function DashboardOverviewPage() {
                       <div>
                         <div className="flex items-center gap-2">
                           <span className="font-semibold text-sm text-foreground">{item.company}</span>
-                          <Badge variant="outline" className="text-[10px] px-1.5 py-0 border-blue-500/40 text-blue-400">
+                          <Badge variant="outline" className="text-xs px-1.5 py-0 border-blue-500/40 text-blue-400">
                             {item.urgency === "overdue" ? "Просрочено" : item.urgency === "today" ? "Сегодня" : "Скоро"}
                           </Badge>
                         </div>
@@ -309,7 +309,7 @@ export default function DashboardOverviewPage() {
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                      <span className="text-[11px] text-amber-400/90 font-medium mr-1">
+                      <span className="text-xs text-amber-400/90 font-medium mr-1">
                         Пора написать
                       </span>
                       <Button
@@ -364,13 +364,13 @@ export default function DashboardOverviewPage() {
               </div>
 
               <div className="space-y-1.5 pt-2 border-t border-border/50 text-xs">
-                <div className="flex items-center gap-1.5 text-emerald-400 font-semibold text-[11px]">
+                <div className="flex items-center gap-1.5 text-emerald-400 font-semibold text-xs">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Распознанные совпадения:</span>
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {["CI/CD", "Agile", "A/B-тестирование", "Product Strategy", "Roadmap"].map((s, i) => (
-                    <span key={i} className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 text-[10px] border border-emerald-500/20">
+                    <span key={i} className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 text-xs border border-emerald-500/20">
                       ✓ {s}
                     </span>
                   ))}

@@ -316,10 +316,10 @@ ${candidateContact}`;
       {hasDemoFollowUps && (
         <div className="p-3 sm:px-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 text-left">
-            <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold text-[10px] uppercase border border-amber-500/30 shrink-0">
+            <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold text-xs uppercase border border-amber-500/30 shrink-0">
               Демо-режим
             </span>
-            <span className="text-[11px] sm:text-xs text-slate-200">
+            <span className="text-xs sm:text-sm text-slate-200">
               Сейчас показаны демонстрационные напоминания для наглядности работы центра дожимов.
             </span>
           </div>
@@ -347,7 +347,7 @@ ${candidateContact}`;
                   <h3 className="font-bold text-sm text-foreground">
                     Пора отправить напоминание (Follow-Up)
                   </h3>
-                  <Badge variant="outline" className="text-[10px] font-bold bg-amber-500/20 text-amber-300 border-amber-500/40 py-0.5">
+                  <Badge variant="outline" className="text-xs font-bold bg-amber-500/20 text-amber-300 border-amber-500/40 py-0.5">
                     {staleApplications.length} {staleApplications.length === 1 ? "отклик ждёт" : "откликов ждут"} ответа 5+ дней
                   </Badge>
                 </div>
@@ -370,7 +370,7 @@ ${candidateContact}`;
 
           {/* Interactive Company Pills */}
           <div className="pt-2 border-t border-amber-500/20 flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-medium text-amber-300/80 mr-1">
+            <span className="text-xs font-medium text-amber-300/80 mr-1">
               Выберите отклик для быстрой генерации:
             </span>
             {staleApplications.map((app) => {
@@ -385,16 +385,16 @@ ${candidateContact}`;
                   title={`Сгенерировать персональный Follow-Up для ${app.company}`}
                 >
                   <span
-                    className="w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-bold text-white shrink-0"
+                    className="w-5 h-5 rounded-md flex items-center justify-center text-xs font-bold text-white shrink-0"
                     style={{ backgroundColor: stringToColor(app.company) }}
                   >
                     {app.company.slice(0, 2).toUpperCase()}
                   </span>
                   <span className="font-semibold text-foreground group-hover:text-amber-200">{app.company}</span>
-                  <span className="text-[11px] text-muted-foreground truncate max-w-[120px] hidden sm:inline">
+                  <span className="text-xs text-muted-foreground truncate max-w-[120px] hidden sm:inline">
                     ({app.position})
                   </span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-300 font-medium">
+                  <span className="text-xs px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-medium">
                     {days} дн.
                   </span>
                   <Sparkles className="w-3 h-3 text-amber-400 opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-transform" />
@@ -487,7 +487,7 @@ ${candidateContact}`;
                             {item.company}
                           </CardTitle>
                           {item.id.startsWith("fu-") && item.id.length < 8 && (
-                            <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30 shrink-0">
+                            <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30 shrink-0">
                               ПРИМЕР
                             </span>
                           )}
@@ -499,13 +499,13 @@ ${candidateContact}`;
                     </div>
 
                     {item.sent ? (
-                      <Badge variant="outline" className="text-[10px] bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
+                      <Badge variant="outline" className="text-xs bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
                         Отправлено
                       </Badge>
                     ) : (
                       <Badge
                         variant="outline"
-                        className={`text-[10px] ${
+                        className={`text-xs ${
                           item.urgency === "overdue"
                             ? "bg-rose-500/10 text-rose-400 border-rose-500/30"
                             : item.urgency === "today"
@@ -619,7 +619,7 @@ ${candidateContact}`;
                 <div className="flex items-start justify-between gap-2">
                   <Badge
                     variant="outline"
-                    className="text-[10px] bg-primary/10 text-primary border-primary/30 font-semibold"
+                    className="text-xs bg-primary/10 text-primary border-primary/30 font-semibold"
                   >
                     {templateLanguage === "en" ? sc.badgeEn : sc.badgeRu}
                   </Badge>
@@ -627,7 +627,7 @@ ${candidateContact}`;
                 <CardTitle className="text-sm font-bold pt-1.5 leading-snug">
                   {templateLanguage === "en" ? sc.titleEn : sc.titleRu}
                 </CardTitle>
-                <CardDescription className="text-[11px] truncate text-muted-foreground/80 pt-1">
+                <CardDescription className="text-xs truncate text-muted-foreground/80 pt-1">
                   {templateLanguage === "en"
                     ? sc.subjectEn.replace("{Position}", activeApp.position).replace("{Company}", activeApp.company)
                     : sc.subjectRu.replace("{Должность}", activeApp.position).replace("{Компания}", activeApp.company)}
@@ -711,7 +711,7 @@ ${candidateContact}`;
                   navigator.clipboard.writeText(currentModalSubject);
                   showToast("✓ Тема письма скопирована!");
                 }}
-                className="h-7 px-2 text-[11px] text-muted-foreground hover:text-foreground shrink-0 cursor-pointer"
+                className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground shrink-0 cursor-pointer"
                 title="Скопировать тему письма"
               >
                 <Copy className="w-3.5 h-3.5 mr-1" />
@@ -721,9 +721,9 @@ ${candidateContact}`;
 
             {/* Letter Body - Beautiful Inter Sans Font! */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-[11px] font-semibold text-muted-foreground">
+              <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
                 <span>Текст сообщения (доступен для редактирования):</span>
-                <span className="text-[10px] text-emerald-400 font-normal">✓ Чистый человеческий текст</span>
+                <span className="text-xs text-emerald-400 font-normal">✓ Чистый человеческий текст</span>
               </div>
               <Textarea
                 value={editableText}
@@ -777,7 +777,7 @@ ${candidateContact}`;
 
             {/* Row 2: Secondary calendar sync row */}
             <div className="flex flex-wrap items-center justify-between gap-2 p-2 rounded-xl bg-background/50 border border-border/60 text-xs text-muted-foreground">
-              <span className="flex items-center gap-1.5 text-[11px] font-medium">
+              <span className="flex items-center gap-1.5 text-xs font-medium">
                 <Calendar className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                 <span>Запланировать напоминание:</span>
               </span>
@@ -787,7 +787,7 @@ ${candidateContact}`;
                   variant="ghost"
                   size="sm"
                   onClick={handleOpenGoogleCalendar}
-                  className="h-7 px-2 text-[11px] text-primary hover:text-primary hover:bg-primary/10 flex items-center gap-1 cursor-pointer font-medium"
+                  className="h-7 px-2 text-xs text-primary hover:text-primary hover:bg-primary/10 flex items-center gap-1 cursor-pointer font-medium"
                 >
                   <Calendar className="w-3 h-3" />
                   <span>Google Календарь (+5 дн)</span>
@@ -797,7 +797,7 @@ ${candidateContact}`;
                   variant="ghost"
                   size="sm"
                   onClick={handleDownloadIcs}
-                  className="h-7 px-2 text-[11px] text-muted-foreground hover:text-foreground flex items-center gap-1 cursor-pointer"
+                  className="h-7 px-2 text-xs text-muted-foreground hover:text-foreground flex items-center gap-1 cursor-pointer"
                   title="Скачать напоминание в календарь (.ics на +6 дней)"
                 >
                   <Download className="w-3 h-3 text-amber-400" />

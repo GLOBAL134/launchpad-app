@@ -216,7 +216,7 @@ export default function OnboardingTourModal() {
         {/* Header with Step Indicator */}
         <div className="relative p-5 sm:p-6 pb-4 bg-gradient-to-b from-primary/15 via-primary/5 to-transparent border-b border-border/60">
           <div className="flex items-center justify-between gap-3 mb-3">
-            <Badge className={`${current.badgeColor} border text-[10px] sm:text-xs font-semibold py-0.5 px-2.5`}>
+            <Badge className={`${current.badgeColor} border text-xs sm:text-sm font-semibold py-0.5 px-2.5`}>
               {current.badge}
             </Badge>
 
@@ -277,7 +277,7 @@ export default function OnboardingTourModal() {
                 <h4 className="text-xs font-bold text-foreground leading-tight">
                   {h.title}
                 </h4>
-                <p className="text-[11px] sm:text-xs text-muted-foreground mt-0.5 leading-relaxed">
+                <p className="text-xs sm:text-sm text-muted-foreground mt-0.5 leading-relaxed">
                   {h.desc}
                 </p>
               </div>

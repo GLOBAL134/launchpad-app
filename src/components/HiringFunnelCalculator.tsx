@@ -118,7 +118,7 @@ export default function HiringFunnelCalculator() {
                 onChange={(e) => setSubmissions(Number(e.target.value))}
                 className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
               />
-              <div className="flex justify-between text-[10px] text-muted-foreground">
+              <div className="flex justify-between text-xs text-muted-foreground">
                 <span>10 откликов</span>
                 <span>100 откликов</span>
                 <span>200 откликов</span>
@@ -152,7 +152,7 @@ export default function HiringFunnelCalculator() {
                 onChange={(e) => setCurrentScore(Number(e.target.value))}
                 className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
               />
-              <div className="flex justify-between text-[10px] text-muted-foreground">
+              <div className="flex justify-between text-xs text-muted-foreground">
                 <span>40% (Слабый)</span>
                 <span>65% (Средний)</span>
                 <span>95% (BigTech)</span>
@@ -168,27 +168,27 @@ export default function HiringFunnelCalculator() {
               <div className="text-2xl font-black text-rose-400">
                 ~{stats.lostIncome.toLocaleString("ru-RU")} ₽
               </div>
-              <p className="text-[11px] text-muted-foreground leading-tight">
+              <p className="text-xs text-muted-foreground leading-tight">
                 Из-за затягивания поиска на лишние {stats.normalMonths - 1} мес. без оптимизированного резюме и Follow-Up.
               </p>
             </div>
 
             {/* Channel Yield Matrix */}
             <div className="space-y-2 pt-2 border-t border-border">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground block">
+              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground block">
                 Вероятность звонка рекрутера по каналам:
               </span>
               <div className="grid grid-cols-3 gap-2 text-center text-xs">
                 <div className="p-2.5 rounded-lg bg-background border border-border/80">
-                  <div className="text-[10px] text-muted-foreground">Рефералка</div>
+                  <div className="text-xs text-muted-foreground">Рефералка</div>
                   <div className="text-base font-black text-emerald-400 mt-0.5">67%</div>
                 </div>
                 <div className="p-2.5 rounded-lg bg-background border border-border/80">
-                  <div className="text-[10px] text-muted-foreground">Хабр Карьера</div>
+                  <div className="text-xs text-muted-foreground">Хабр Карьера</div>
                   <div className="text-base font-black text-blue-400 mt-0.5">40%</div>
                 </div>
                 <div className="p-2.5 rounded-lg bg-background border border-border/80">
-                  <div className="text-[10px] text-muted-foreground">HeadHunter</div>
+                  <div className="text-xs text-muted-foreground">HeadHunter</div>
                   <div className="text-base font-black text-amber-400 mt-0.5">25%</div>
                 </div>
               </div>
@@ -207,7 +207,7 @@ export default function HiringFunnelCalculator() {
                       Обычный поиск
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono text-muted-foreground">Без Follow-Up</span>
+                  <span className="text-xs font-mono text-muted-foreground">Без Follow-Up</span>
                 </div>
 
                 <div className="space-y-3 text-xs">
@@ -237,7 +237,7 @@ export default function HiringFunnelCalculator() {
                   </div>
                 </div>
 
-                <div className="p-2.5 rounded-lg bg-rose-500/10 text-[11px] text-rose-300">
+                <div className="p-2.5 rounded-lg bg-rose-500/10 text-xs text-rose-300">
                   ⚠️ Резюме тонет в сотнях заявок на хедхантере без системного подхода.
                 </div>
               </div>
@@ -251,7 +251,7 @@ export default function HiringFunnelCalculator() {
                       С LaunchPad AI PRO
                     </span>
                   </div>
-                  <Badge variant="outline" className="text-[10px] bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
+                  <Badge variant="outline" className="text-xs bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
                     +34% буст
                   </Badge>
                 </div>
@@ -266,7 +266,7 @@ export default function HiringFunnelCalculator() {
                     <span className="text-muted-foreground">Интервью в месяц:</span>
                     <span className="font-black text-emerald-400 text-sm flex items-center gap-1">
                       <span>{stats.proInterviews}</span>
-                      <span className="text-[10px] text-emerald-300">(+{stats.interviewsDiff})</span>
+                      <span className="text-xs text-emerald-300">(+{stats.interviewsDiff})</span>
                     </span>
                   </div>
 
@@ -284,12 +284,12 @@ export default function HiringFunnelCalculator() {
                     <span className="text-muted-foreground">Итоговых офферов:</span>
                     <span className="font-black text-emerald-400 text-sm flex items-center gap-1">
                       <span>{stats.proOffers}</span>
-                      <span className="text-[10px] text-emerald-300">(+{stats.offersDiff})</span>
+                      <span className="text-xs text-emerald-300">(+{stats.offersDiff})</span>
                     </span>
                   </div>
                 </div>
 
-                <div className="p-2.5 rounded-lg bg-emerald-500/10 text-[11px] text-emerald-300">
+                <div className="p-2.5 rounded-lg bg-emerald-500/10 text-xs text-emerald-300">
                   ✨ Полная оцифровка буллетов XYZ, адаптация под вакансию и умные напоминания.
                 </div>
               </div>

@@ -157,11 +157,11 @@ export default function AuthGateModal({
                   <span className="font-bold text-sm sm:text-base tracking-tight text-foreground">
                     LaunchPad
                   </span>
-                  <span className="text-[9px] sm:text-[10px] uppercase font-semibold text-primary px-1.5 py-0.5 rounded bg-primary/10 border border-primary/20">
+                  <span className="text-xs uppercase font-semibold text-primary px-1.5 py-0.5 rounded bg-primary/10 border border-primary/20">
                     AI PRO
                   </span>
                 </div>
-                <p className="text-[10px] sm:text-[11px] text-muted-foreground">
+                <p className="text-xs sm:text-sm text-muted-foreground">
                   Персональный командный центр соискателя
                 </p>
               </div>
@@ -232,7 +232,7 @@ export default function AuthGateModal({
                 required
                 className="text-xs h-9 bg-background/60"
               />
-              <span className="text-[10px] text-muted-foreground mt-1 block">
+              <span className="text-xs text-muted-foreground mt-1 block">
                 Будет использоваться в подписи писем и приветствии в дашборде
               </span>
             </div>
@@ -308,10 +308,10 @@ export default function AuthGateModal({
                   className="mt-0.5 rounded border-border text-primary focus:ring-primary w-4 h-4 cursor-pointer shrink-0"
                 />
                 <div className="text-xs">
-                  <span className="font-semibold text-foreground block text-[11px] sm:text-xs">
+                  <span className="font-semibold text-foreground block text-xs sm:text-sm">
                     Загрузить примеры тестовых вакансий для знакомства с интерфейсом
                   </span>
-                  <span className="text-[10px] sm:text-[11px] text-muted-foreground block mt-0.5">
+                  <span className="text-xs sm:text-sm text-muted-foreground block mt-0.5">
                     {seedDemoJobs
                       ? "В Канбан будут добавлены 10 готовых карточек (Яндекс, Т-Банк, Авито, Ozon и др.)."
                       : "Вы начнёте с полностью чистого собственного Канбан-трекера (0 карточек)."}
@@ -331,7 +331,7 @@ export default function AuthGateModal({
                 className="mt-0.5 rounded border-border text-primary focus:ring-primary w-4 h-4 cursor-pointer shrink-0"
                 required
               />
-              <span className="text-[10px] sm:text-[11px] text-muted-foreground leading-snug">
+              <span className="text-xs sm:text-sm text-muted-foreground leading-snug">
                 Соглашаюсь с{" "}
                 <Link
                   href="/privacy"
@@ -368,7 +368,7 @@ export default function AuthGateModal({
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-border/60" />
             </div>
-            <div className="relative flex justify-center text-[10px] uppercase">
+            <div className="relative flex justify-center text-xs uppercase">
               <span className="bg-card px-2 text-muted-foreground font-semibold">или</span>
             </div>
           </div>
@@ -386,7 +386,7 @@ export default function AuthGateModal({
         </form>
 
         {/* Footer Guarantee */}
-        <div className="px-4 sm:px-6 py-2.5 sm:py-3 bg-muted/20 border-t border-border/40 text-[9px] sm:text-[10px] text-muted-foreground text-center flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+        <div className="px-4 sm:px-6 py-2.5 sm:py-3 bg-muted/20 border-t border-border/40 text-xs text-muted-foreground text-center flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
           <span>Локальное хранение на вашем устройстве (152-ФЗ РФ)</span>
           <span>•</span>
           <Link href="/privacy" target="_blank" className="underline hover:text-foreground">Политика</Link>

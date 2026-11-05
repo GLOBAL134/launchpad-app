@@ -119,11 +119,11 @@ ${resumeText.slice(0, 700)}
             <div>
               <DialogTitle className="text-sm sm:text-base font-bold flex items-center gap-1.5 sm:gap-2 flex-wrap">
                 <span>ИИ-встраивание навыка в опыт</span>
-                <Badge variant="outline" className="text-[10px] bg-rose-500/10 text-rose-300 border-rose-500/30">
+                <Badge variant="outline" className="text-xs bg-rose-500/10 text-rose-300 border-rose-500/30">
                   {skillName}
                 </Badge>
               </DialogTitle>
-              <DialogDescription className="text-[11px] sm:text-xs text-muted-foreground">
+              <DialogDescription className="text-xs sm:text-sm text-muted-foreground">
                 По формуле 55/15/15/15 навык даёт баллы, только если подтвержден реальным результатом в опыте.
               </DialogDescription>
             </div>
@@ -137,9 +137,9 @@ ${resumeText.slice(0, 700)}
                 <ShieldCheck className="w-3.5 h-3.5" />
                 Формула Google X-Y-Z: Достиг [X], измерив [Y], сделав [Z]
               </span>
-              <span className="text-[10px] text-primary font-mono">+12% к Hard Skills</span>
+              <span className="text-xs text-primary font-mono">+12% к Hard Skills</span>
             </div>
-            <p className="text-[11px] text-muted-foreground leading-relaxed">
+            <p className="text-xs text-muted-foreground leading-relaxed">
               Нейросеть сгенерировала готовый буллет с упоминанием «{skillName}» и оцифрованной метрикой. Вы можете скорректировать цифры под свой реальный опыт.
             </p>
           </div>
@@ -153,7 +153,7 @@ ${resumeText.slice(0, 700)}
               <button
                 onClick={generateBullet}
                 disabled={isLoading}
-                className="text-[11px] text-primary hover:underline flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                className="text-xs text-primary hover:underline flex items-center gap-1 cursor-pointer disabled:opacity-50"
               >
                 <RefreshCw className={`w-3 h-3 ${isLoading ? "animate-spin" : ""}`} />
                 <span>Перегенерировать</span>
@@ -178,7 +178,7 @@ ${resumeText.slice(0, 700)}
         </div>
 
         <DialogFooter className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2 border-t border-border/60">
-          <span className="text-[10px] text-muted-foreground">
+          <span className="text-xs text-muted-foreground">
             {providerUsed ? `Модель: ${providerUsed}` : "Бесплатная нейросеть LaunchPad"}
           </span>
           <div className="flex items-center gap-2 w-full sm:w-auto">

@@ -158,13 +158,13 @@ export default function UserProfileModal() {
             {/* Backup & Restore Data (Module 6) */}
             <div className="pt-4 border-t border-border/80 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-foreground flex items-center gap-1">
+                <span className="text-xs font-bold text-foreground flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                   Резервное копирование и сохранность данных
                 </span>
-                <span className="text-[10px] text-muted-foreground">JSON v2026</span>
+                <span className="text-xs text-muted-foreground">JSON v2026</span>
               </div>
-              <p className="text-[11px] text-muted-foreground leading-tight">
+              <p className="text-xs text-muted-foreground leading-tight">
                 Все ваши резюме, вакансии и карточки хранятся локально в браузере. Выгрузите резервный файл для переноса на другое устройство:
               </p>
               <div className="grid grid-cols-2 gap-2 pt-1">
@@ -203,11 +203,11 @@ export default function UserProfileModal() {
             {/* Legal Notice & Full Data Wipe (152-ФЗ РФ) */}
             <div className="pt-4 border-t border-border/80 space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-foreground flex items-center gap-1.5">
+                <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
                   <Scale className="w-3.5 h-3.5 text-primary" />
                   <span>Защита данных (152-ФЗ РФ)</span>
                 </span>
-                <div className="flex items-center gap-2 text-[10px]">
+                <div className="flex items-center gap-2 text-xs">
                   <Link href="/privacy" target="_blank" className="text-primary underline hover:text-primary/80">
                     Политика
                   </Link>
@@ -218,7 +218,7 @@ export default function UserProfileModal() {
                 </div>
               </div>
 
-              <p className="text-[11px] text-muted-foreground leading-tight">
+              <p className="text-xs text-muted-foreground leading-tight">
                 Архитектура Local-First: все данные хранятся только в вашем браузере. Вы можете в 1 клик удалить все записи (право на забвение по ст. 21 152-ФЗ):
               </p>
 

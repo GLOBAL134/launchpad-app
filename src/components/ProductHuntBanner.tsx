@@ -46,14 +46,14 @@ export default function ProductHuntBanner({
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
         {/* Text */}
         <div className="flex items-center gap-1.5 sm:gap-2 text-left min-w-0">
-          <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold text-[10px] sm:text-[11px] border border-amber-500/30 shrink-0">
+          <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold text-xs sm:text-sm border border-amber-500/30 shrink-0">
             <Flame className="w-3 h-3 text-amber-400 shrink-0" />
             <span className="hidden sm:inline">Product Hunt</span>
             <span className="sm:hidden">PRO</span>
           </span>
-          <span className="text-[11px] sm:text-xs text-slate-200 truncate">
+          <span className="text-xs sm:text-sm text-slate-200 truncate">
             Скидка <strong>30%</strong> с кодом{" "}
-            <code className="font-mono px-1 py-0.2 rounded bg-background/80 text-amber-300 font-bold border border-border">
+            <code className="font-mono px-1 py-0.5 rounded bg-background/80 text-amber-300 font-bold border border-border">
               START30
             </code>
           </span>
@@ -63,7 +63,7 @@ export default function ProductHuntBanner({
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             onClick={handleCopyCode}
-            className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-background/80 hover:bg-background border border-border text-[11px] font-semibold text-slate-200 hover:text-white transition cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-background/80 hover:bg-background border border-border text-xs font-semibold text-slate-200 hover:text-white transition cursor-pointer"
           >
             {copied ? (
               <>
@@ -80,7 +80,7 @@ export default function ProductHuntBanner({
 
           <button
             onClick={onOpenUpgrade}
-            className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-primary text-white font-bold text-[10px] sm:text-[11px] shadow hover:opacity-90 transition cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-primary text-white font-bold text-xs sm:text-sm shadow hover:opacity-90 transition cursor-pointer shrink-0"
           >
             <Sparkles className="w-3 h-3 shrink-0" />
             <span className="hidden sm:inline">Активировать PRO</span>

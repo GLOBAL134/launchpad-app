@@ -185,11 +185,11 @@ ${currentResume}
               <div>
                 <DialogTitle className="text-base sm:text-lg font-bold tracking-tight flex items-center gap-1.5 sm:gap-2">
                   <span>ИИ Авто-прокачка резюме</span>
-                  <Badge variant="outline" className="text-[9px] sm:text-[10px] bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
+                  <Badge variant="outline" className="text-xs bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
                     92%+ ATS
                   </Badge>
                 </DialogTitle>
-                <DialogDescription className="text-[11px] sm:text-xs text-muted-foreground mt-0.5 line-clamp-1 sm:line-clamp-none">
+                <DialogDescription className="text-xs sm:text-sm text-muted-foreground mt-0.5 line-clamp-1 sm:line-clamp-none">
                   Нейросеть переписывает буллеты по формуле Google X-Y-Z и вплетает навыки.
                 </DialogDescription>
               </div>
@@ -198,12 +198,12 @@ ${currentResume}
             {/* Score Evolution Pill */}
             <div className="flex items-center gap-2.5 sm:gap-3 bg-background/80 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl border border-border shrink-0 self-start sm:self-auto">
               <div className="text-center">
-                <span className="block text-[9px] sm:text-[10px] uppercase text-muted-foreground font-semibold">Было</span>
+                <span className="block text-xs uppercase text-muted-foreground font-semibold">Было</span>
                 <span className="text-xs sm:text-sm font-bold text-rose-400">{currentScore}%</span>
               </div>
               <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400" />
               <div className="text-center">
-                <span className="block text-[9px] sm:text-[10px] uppercase text-muted-foreground font-semibold">Станет</span>
+                <span className="block text-xs uppercase text-muted-foreground font-semibold">Станет</span>
                 <span className="text-xs sm:text-sm font-black text-emerald-400">92%+</span>
               </div>
             </div>
@@ -211,7 +211,7 @@ ${currentResume}
 
           {/* Module 3: Career Switch & Gap Fixer Chips */}
           <div className="mt-2.5 sm:mt-3 pt-2 sm:pt-2.5 border-t border-border/50 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 text-xs">
-            <span className="text-[10px] sm:text-[11px] font-bold text-muted-foreground flex items-center gap-1 shrink-0">
+            <span className="text-xs sm:text-sm font-bold text-muted-foreground flex items-center gap-1 shrink-0">
               <span>Режим:</span>
             </span>
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0 sm:flex-wrap">
@@ -221,7 +221,7 @@ ${currentResume}
                   setLifeSituation("standard");
                   handleRewrite("standard");
                 }}
-                className={`px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-medium transition cursor-pointer border whitespace-nowrap shrink-0 ${
+                className={`px-2 py-0.5 rounded-md text-xs sm:text-sm font-medium transition cursor-pointer border whitespace-nowrap shrink-0 ${
                   lifeSituation === "standard"
                     ? "bg-primary text-primary-foreground border-primary"
                     : "bg-muted/40 border-border text-muted-foreground hover:text-foreground"
@@ -235,7 +235,7 @@ ${currentResume}
                   setLifeSituation("switch");
                   handleRewrite("switch");
                 }}
-                className={`px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-medium transition cursor-pointer border whitespace-nowrap shrink-0 ${
+                className={`px-2 py-0.5 rounded-md text-xs sm:text-sm font-medium transition cursor-pointer border whitespace-nowrap shrink-0 ${
                   lifeSituation === "switch"
                     ? "bg-primary text-primary-foreground border-primary"
                     : "bg-muted/40 border-border text-muted-foreground hover:text-foreground"
@@ -249,7 +249,7 @@ ${currentResume}
                   setLifeSituation("gap");
                   handleRewrite("gap");
                 }}
-                className={`px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-medium transition cursor-pointer border whitespace-nowrap shrink-0 ${
+                className={`px-2 py-0.5 rounded-md text-xs sm:text-sm font-medium transition cursor-pointer border whitespace-nowrap shrink-0 ${
                   lifeSituation === "gap"
                     ? "bg-primary text-primary-foreground border-primary"
                     : "bg-muted/40 border-border text-muted-foreground hover:text-foreground"
@@ -263,7 +263,7 @@ ${currentResume}
                   setLifeSituation("junior");
                   handleRewrite("junior");
                 }}
-                className={`px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-medium transition cursor-pointer border whitespace-nowrap shrink-0 ${
+                className={`px-2 py-0.5 rounded-md text-xs sm:text-sm font-medium transition cursor-pointer border whitespace-nowrap shrink-0 ${
                   lifeSituation === "junior"
                     ? "bg-primary text-primary-foreground border-primary"
                     : "bg-muted/40 border-border text-muted-foreground hover:text-foreground"
@@ -279,7 +279,7 @@ ${currentResume}
             <div className="flex p-0.5 rounded-lg bg-background/60 border border-border text-xs">
               <button
                 onClick={() => setViewTab("side_by_side")}
-                className={`px-2.5 sm:px-3 py-1 rounded-md transition cursor-pointer text-[11px] sm:text-xs font-medium ${
+                className={`px-2.5 sm:px-3 py-1 rounded-md transition cursor-pointer text-xs sm:text-sm font-medium ${
                   viewTab === "side_by_side"
                     ? "bg-primary text-primary-foreground font-semibold shadow-sm"
                     : "text-muted-foreground hover:text-foreground"
@@ -289,7 +289,7 @@ ${currentResume}
               </button>
               <button
                 onClick={() => setViewTab("improved")}
-                className={`px-2.5 sm:px-3 py-1 rounded-md transition cursor-pointer text-[11px] sm:text-xs font-medium ${
+                className={`px-2.5 sm:px-3 py-1 rounded-md transition cursor-pointer text-xs sm:text-sm font-medium ${
                   viewTab === "improved"
                     ? "bg-primary text-primary-foreground font-semibold shadow-sm"
                     : "text-muted-foreground hover:text-foreground"
@@ -303,7 +303,7 @@ ${currentResume}
               <button
                 onClick={() => handleRewrite()}
                 disabled={isLoading}
-                className="text-[11px] sm:text-xs text-primary hover:underline flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                className="text-xs sm:text-sm text-primary hover:underline flex items-center gap-1 cursor-pointer disabled:opacity-50"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin" : ""}`} />
                 <span className="hidden sm:inline">Перегенерировать</span>
@@ -321,7 +321,7 @@ ${currentResume}
                 <h4 className="text-xs sm:text-sm font-bold text-foreground">
                   Нейросеть переписывает резюме под требования вакансии...
                 </h4>
-                <p className="text-[11px] sm:text-xs text-muted-foreground max-w-md">
+                <p className="text-xs sm:text-sm text-muted-foreground max-w-md">
                   Оцифровываем результаты по формуле Google X-Y-Z, устраняем сиротские навыки и вплетаем: {missingSkills.slice(0, 4).join(", ") || "ключевые навыки"}.
                 </p>
               </div>
@@ -331,29 +331,29 @@ ${currentResume}
               {/* Left: Original (Было) */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-rose-400 flex items-center gap-1.5 text-[11px] sm:text-xs">
+                  <span className="font-bold text-rose-400 flex items-center gap-1.5 text-xs sm:text-sm">
                     <span>Было ({currentScore}% ATS):</span>
                   </span>
-                  <span className="text-[10px] text-muted-foreground">Оригинал</span>
+                  <span className="text-xs text-muted-foreground">Оригинал</span>
                 </div>
                 <Textarea
                   value={currentResume}
                   readOnly
                   rows={10}
-                  className="font-mono text-[11px] resize-none bg-muted/20 border-border opacity-70 leading-relaxed sm:h-72"
+                  className="font-sans text-xs sm:text-sm resize-none bg-muted/20 border-border opacity-85 leading-relaxed sm:h-72"
                 />
               </div>
 
               {/* Right: Improved (Стало) */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-bold text-emerald-400 flex items-center gap-1.5 text-[11px] sm:text-xs">
+                  <span className="font-bold text-emerald-400 flex items-center gap-1.5 text-xs sm:text-sm">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Стало (92%+ ATS):</span>
                   </span>
                   <button
                     onClick={handleCopy}
-                    className="text-[10px] text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                    className="text-xs text-primary hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     <Copy className="w-3 h-3" />
                     <span>{copied ? "Скопировано!" : "Копировать"}</span>
@@ -363,20 +363,20 @@ ${currentResume}
                   value={rewrittenText}
                   onChange={(e) => setRewrittenText(e.target.value)}
                   rows={10}
-                  className="font-mono text-[11px] resize-none bg-background/80 border-emerald-500/40 focus:border-emerald-500 text-foreground leading-relaxed sm:h-72"
+                  className="font-sans text-xs sm:text-sm resize-none bg-background/80 border-emerald-500/40 focus:border-emerald-500 text-foreground leading-relaxed sm:h-72"
                 />
               </div>
             </div>
           ) : (
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-emerald-400 flex items-center gap-1.5 text-[11px] sm:text-xs">
+                <span className="font-bold text-emerald-400 flex items-center gap-1.5 text-xs sm:text-sm">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Улучшенное ATS-резюме:</span>
                 </span>
                 <button
                   onClick={handleCopy}
-                  className="text-[11px] text-primary hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs text-primary hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <Copy className="w-3 h-3" />
                   <span>{copied ? "Скопировано!" : "Копировать текст"}</span>
@@ -394,7 +394,7 @@ ${currentResume}
 
         {/* Footer Actions */}
         <DialogFooter className="p-3 sm:p-5 border-t border-border bg-card/60 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3">
-          <div className="text-[10px] sm:text-[11px] text-muted-foreground flex items-center gap-1.5 self-start sm:self-auto">
+          <div className="text-xs sm:text-sm text-muted-foreground flex items-center gap-1.5 self-start sm:self-auto">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
             <span>Балл ATS мгновенно пересчитается до 90%+</span>
           </div>

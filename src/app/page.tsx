@@ -140,7 +140,7 @@ export default function LandingPage() {
               <span className="font-bold text-base sm:text-lg tracking-tight bg-gradient-to-r from-white via-white/90 to-white/60 bg-clip-text text-transparent">
                 LaunchPad
               </span>
-              <span className="text-[9px] sm:text-[10px] uppercase font-semibold text-primary px-1 sm:px-1.5 py-0.5 rounded bg-primary/10 border border-primary/20">
+              <span className="text-xs uppercase font-semibold text-primary px-1 sm:px-1.5 py-0.5 rounded bg-primary/10 border border-primary/20">
                 AI Pro
               </span>
             </div>
@@ -189,7 +189,7 @@ export default function LandingPage() {
               >
                 <Sparkles className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
                 <span>💎 Upgrade to PRO</span>
-                <span className="text-[10px] text-indigo-400/80 hidden xl:inline">({remainingScans}/2)</span>
+                <span className="text-xs text-indigo-400/80 hidden xl:inline">({remainingScans}/2)</span>
               </button>
             )}
 
@@ -303,7 +303,7 @@ export default function LandingPage() {
                   <Sparkles className="w-3.5 h-3.5 text-primary" />
                   <span>Проверьте демо ATS-сканера для вашей сферы (1 клик):</span>
                 </span>
-                <span className="text-[11px] text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   Без регистрации • Мгновенный скоринг 55/15/15/15
                 </span>
               </div>
@@ -468,7 +468,7 @@ export default function LandingPage() {
 
             {/* Pro Tier */}
             <div className="bg-card border-2 border-indigo-500 rounded-2xl p-6 flex flex-col justify-between relative shadow-xl shadow-indigo-500/10 bg-indigo-500/[0.02]">
-              <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-indigo-600 text-white text-[10px] font-bold rounded-full uppercase tracking-wider">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-indigo-600 text-white text-xs font-bold rounded-full uppercase tracking-wider">
                 Полный доступ
               </div>
               <div>

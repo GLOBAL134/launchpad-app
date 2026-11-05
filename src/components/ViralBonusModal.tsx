@@ -113,7 +113,7 @@ export function ViralBonusModal({
                 <span>Разблокировать +3 PRO-проверки</span>
                 <Badge
                   variant="outline"
-                  className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-[10px] font-bold"
+                  className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-xs font-bold"
                 >
                   Бесплатно
                 </Badge>
@@ -133,11 +133,11 @@ export function ViralBonusModal({
                 <TrendingUp className="w-3.5 h-3.5" />
                 <span>Ваш прогресс оптимизации</span>
               </span>
-              <span className="text-[11px] font-mono text-emerald-300">
+              <span className="text-xs font-mono text-emerald-300">
                 {actualBefore}% → {actualAfter}% ATS
               </span>
             </div>
-            <p className="text-[11px] text-muted-foreground leading-snug">
+            <p className="text-xs text-muted-foreground leading-snug">
               Ваше резюме проходит фильтры корпоративных ATS-роботов и оцифровано по формуле Google X-Y-Z.
             </p>
           </div>
@@ -148,7 +148,7 @@ export function ViralBonusModal({
               <Users className="w-4 h-4 text-primary" />
               <div>
                 <p className="text-xs font-semibold text-foreground">Текущий баланс проверок</p>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   {isPro
                     ? "У вас безлимитный PRO доступ"
                     : `Осталось бесплатных проверок: ${remainingScans}`}
@@ -171,12 +171,12 @@ export function ViralBonusModal({
 
           {/* Ready-to-share review box */}
           <div className="space-y-1.5">
-            <label className="text-[11px] font-bold text-muted-foreground flex items-center justify-between">
+            <label className="text-xs font-bold text-muted-foreground flex items-center justify-between">
               <span className="flex items-center gap-1 text-foreground">
                 <MessageSquare className="w-3.5 h-3.5 text-primary" />
                 Готовый текст отзыва (скопировать в 1 клик):
               </span>
-              <span className="text-[10px] text-emerald-400">Мгновенный бонус</span>
+              <span className="text-xs text-emerald-400">Мгновенный бонус</span>
             </label>
             <div className="p-3 rounded-xl bg-background/80 border border-border/80 text-xs text-foreground/90 font-sans leading-relaxed">
               «{reviewText}»
@@ -202,7 +202,7 @@ export function ViralBonusModal({
 
           {/* 4 Social 1-Click Share Buttons */}
           <div className="space-y-1.5 pt-1">
-            <span className="text-[11px] font-bold text-muted-foreground block">
+            <span className="text-xs font-bold text-muted-foreground block">
               Или поделитесь напрямую в 1 клик:
             </span>
 

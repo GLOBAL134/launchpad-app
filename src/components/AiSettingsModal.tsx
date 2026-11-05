@@ -112,14 +112,14 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
                   variant="outline"
                   className={
                     hasCustomKey
-                      ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-[9px] sm:text-[10px]"
-                      : "bg-blue-500/10 text-blue-400 border-blue-500/30 text-[9px] sm:text-[10px]"
+                      ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-xs"
+                      : "bg-blue-500/10 text-blue-400 border-blue-500/30 text-xs"
                   }
                 >
                   {hasCustomKey ? "Пользовательский API" : "Встроенный ИИ"}
                 </Badge>
               </DialogTitle>
-              <DialogDescription className="text-[11px] sm:text-xs text-muted-foreground mt-0.5">
+              <DialogDescription className="text-xs sm:text-sm text-muted-foreground mt-0.5">
                 Подключите персональный ключ или используйте встроенный ИИ без ключей
               </DialogDescription>
             </div>
@@ -139,7 +139,7 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
                 Всегда активен (100% аптайм)
               </span>
             </div>
-            <p className="text-[11px] text-muted-foreground leading-relaxed">
+            <p className="text-xs text-muted-foreground leading-relaxed">
               LaunchPad AI PRO работает «из коробки» на встроенном умном ИИ-движке карьеры. Если вы хотите максимальную мощность моделей 70B параметров (Llama 3.3 70B или Gemini Flash), вы можете бесплатно выпустить персональный ключ за 30 секунд.
             </p>
           </div>
@@ -155,7 +155,7 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
                 href="https://console.groq.com/keys"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary hover:underline flex items-center gap-1 text-[11px]"
+                className="text-primary hover:underline flex items-center gap-1 text-xs"
               >
                 <span>Получить бесплатно</span>
                 <ExternalLink className="w-3 h-3" />
@@ -168,7 +168,7 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
               onChange={(e) => setGroqKey(e.target.value)}
               className="text-xs font-mono bg-background/80 border-border h-9"
             />
-            <p className="text-[10px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               ⚡ Лимит: до 14 400 запросов в сутки без привязки банковской карты.
             </p>
           </div>
@@ -184,7 +184,7 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
                 href="https://aistudio.google.com/app/apikey"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary hover:underline flex items-center gap-1 text-[11px]"
+                className="text-primary hover:underline flex items-center gap-1 text-xs"
               >
                 <span>Получить бесплатно</span>
                 <ExternalLink className="w-3 h-3" />
@@ -197,7 +197,7 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
               onChange={(e) => setGeminiKey(e.target.value)}
               className="text-xs font-mono bg-background/80 border-border h-9"
             />
-            <p className="text-[10px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               ⚡ Лимит: 15 запросов в минуту бесплатно через Google AI Studio.
             </p>
           </div>

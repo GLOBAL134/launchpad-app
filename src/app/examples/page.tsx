@@ -204,27 +204,27 @@ export default function ExamplesCatalogPage() {
                     {/* Before vs After Score Pill */}
                     <div className="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-background/50 border border-border/60">
                       <div className="space-y-1">
-                        <div className="text-[11px] text-rose-400 font-semibold flex items-center gap-1">
+                        <div className="text-xs text-rose-400 font-semibold flex items-center gap-1">
                           <AlertTriangle className="w-3 h-3" />
                           <span>{lang === "ru" ? "До аудита:" : "Before audit:"}</span>
                         </div>
                         <div className="text-xl font-black text-rose-400 font-mono">
                           {item.beforeScore}%
                         </div>
-                        <div className="text-[10px] text-muted-foreground">
+                        <div className="text-xs text-muted-foreground">
                           {lang === "ru" ? "75% отсев роботами ATS" : "75% ATS drop rate"}
                         </div>
                       </div>
 
                       <div className="space-y-1 border-l border-border/60 pl-3">
-                        <div className="text-[11px] text-emerald-400 font-semibold flex items-center gap-1">
+                        <div className="text-xs text-emerald-400 font-semibold flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" />
                           <span>{lang === "ru" ? "После стандарта:" : "After Harvard ATS:"}</span>
                         </div>
                         <div className="text-xl font-black text-emerald-400 font-mono">
                           {item.afterScore}%
                         </div>
-                        <div className="text-[10px] text-emerald-400/80 font-medium">
+                        <div className="text-xs text-emerald-400/80 font-medium">
                           {lang === "ru" ? "Топ-3% в пуле кандидатов" : "Top 3% candidate pool"}
                         </div>
                       </div>
@@ -239,7 +239,7 @@ export default function ExamplesCatalogPage() {
                       {item.targetSkills.slice(0, 6).map((skill) => (
                         <span
                           key={skill}
-                          className="px-2 py-0.5 rounded text-[11px] font-mono bg-primary/10 text-primary border border-primary/20"
+                          className="px-2 py-0.5 rounded text-xs font-mono bg-primary/10 text-primary border border-primary/20"
                         >
                           {skill}
                         </span>
