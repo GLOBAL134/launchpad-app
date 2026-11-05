@@ -403,7 +403,7 @@ ${userProfile.name}
                     rows={16}
                     value={letterContent}
                     onChange={(e) => setLetterContent(cleanAIMarkdownArtifacts(e.target.value))}
-                    className="font-mono text-xs leading-relaxed bg-background/50 border-border p-4 rounded-xl resize-y"
+                    className="w-full font-sans text-xs sm:text-sm leading-relaxed bg-background/60 border-border p-4 rounded-xl resize-y"
                   />
 
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-muted-foreground border-t border-border/40 pt-3">

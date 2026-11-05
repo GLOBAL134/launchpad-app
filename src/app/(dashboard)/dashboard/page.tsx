@@ -392,7 +392,7 @@ export default function DashboardOverviewPage() {
 
       {/* Follow-Up Preview Modal */}
       <Dialog open={!!selectedFollowUp} onOpenChange={(open) => !open && setSelectedFollowUp(null)}>
-        <DialogContent className="sm:max-w-lg bg-card border-border text-foreground">
+        <DialogContent className="w-[calc(100vw-1.5rem)] sm:max-w-lg overflow-x-hidden bg-card border-border text-foreground rounded-2xl shadow-xl">
           <DialogHeader>
             <DialogTitle className="text-base font-bold flex items-center gap-2">
               <Mail className="w-4 h-4 text-primary" />
@@ -419,7 +419,7 @@ export default function DashboardOverviewPage() {
                   value={templateText}
                   onChange={(e) => setTemplateText(e.target.value)}
                   rows={9}
-                  className="text-xs font-mono resize-y bg-background/50 border-border p-3"
+                  className="w-full text-xs sm:text-sm font-sans leading-relaxed resize-y bg-background/80 border-border p-3.5 rounded-xl"
                 />
               </div>
 

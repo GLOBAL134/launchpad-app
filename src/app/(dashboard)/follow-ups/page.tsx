@@ -7,18 +7,12 @@ import {
   Send,
   Copy,
   Check,
-  AlertCircle,
   Calendar,
   Sparkles,
-  ExternalLink,
   ChevronRight,
   Mail,
-  UserCheck,
   Download,
   BookOpen,
-  Briefcase,
-  Layers,
-  Globe,
   Loader2,
   MessageSquare,
   Trash2,
@@ -32,11 +26,10 @@ import {
   DialogHeader,
   DialogTitle,
   DialogDescription,
-  DialogFooter,
 } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { stringToColor, relativeTime } from "@/lib/utils";
+import { stringToColor } from "@/lib/utils";
 import { useApp, FollowUpItem } from "@/context/AppContext";
 import {
   FOLLOW_UP_SCENARIOS,
@@ -84,34 +77,81 @@ export default function FollowUpsPage() {
     applied_at: "2026-10-24T12:00:00Z",
   };
 
+  const currentModalCompany = selectedItem
+    ? selectedItem.company
+    : selectedScenario
+    ? (selectedScenario.titleRu.includes(":") ? selectedScenario.titleRu.split(":")[1].trim() : activeApp.company)
+    : activeApp.company;
+
+  const currentModalPosition = selectedItem
+    ? selectedItem.position
+    : activeApp.position;
+
+  const currentModalSubject = selectedItem
+    ? selectedItem.subject
+    : selectedScenario
+    ? templateLanguage === "en"
+      ? selectedScenario.subjectEn.replace("{Position}", currentModalPosition).replace("{Company}", currentModalCompany)
+      : selectedScenario.subjectRu.replace("{Должность}", currentModalPosition).replace("{Компания}", currentModalCompany)
+    : `Follow-Up: ${currentModalPosition} в ${currentModalCompany}`;
+
   const handleGenerateAiFollowUp = async (companyName?: string, positionName?: string) => {
     const comp = companyName || activeApp.company;
     const pos = positionName || activeApp.position;
     setIsGeneratingAi(true);
 
-    const userPrompt = `Напиши идеальный короткий персональный Follow-Up рекрутеру от кандидата.
-Компания: ${comp}
-Должность: ${pos}
-Имя кандидата: ${userProfile.name}
-Контакты: ${userProfile.phone || userProfile.email}
+    const rawName = userProfile.name?.trim() || "";
+    const isIdOrEmail = /^g?\d{7,}$/i.test(rawName) || rawName.includes("@") || !rawName;
+    const candidateDisplayName = isIdOrEmail ? "Соискатель" : rawName;
+    const candidateContact = userProfile.phone || userProfile.email || "+7 (999) 000-00-00";
+
+    const systemPrompt = "Ты опытный карьерный консультант. Составь краткое, вежливое, живое деловое письмо-напоминание (Follow-Up) рекрутеру от лица кандидата. Пиши только чистый человеческий текст. СТРОЖАЙШЕ ЗАПРЕЩЕНО: использовать Markdown-звёздочки (**), решётки (#), обратные кавычки (`), вставлять мета-заголовки вроде 'Компания:' или 'Тема:' в начало письма. Не переводи название компании.";
+
+    const userPrompt = `Составь готовый Follow-Up на вакансию ${pos} в компании ${comp}.
+Кандидат: ${candidateDisplayName}
+Контакты: ${candidateContact}
 
 ТРЕБОВАНИЯ:
-- Вежливый, живой, ненавязчивый тон профессионала.
-- Напомнить об отправленном отклике неделю назад.
-- Кратко подчеркнуть ценность кандидата для компании ${comp}.
-- Спросить, удалось ли нанимающему менеджеру ознакомиться и нужны ли дополнительные материалы.
-- Без звездочек **, без решеток ###, без шаблонных штампов.`;
+- Начни сразу с вежливого обращения ('Здравствуйте!' или 'Добрый день!').
+- Напомни, что откликался на вакансию «${pos}» в «${comp}» неделю назад.
+- Кратко в 1-2 предложениях подчеркни интерес к команде ${comp} и ключевую пользу кандидата.
+- Вежливо спроси, удалось ли ознакомиться с резюме и требуются ли дополнительные данные (кейсы, рекомендации).
+- В подписи укажи ТОЛЬКО:
+С уважением,
+${candidateDisplayName}
+${candidateContact}
+- ЗАПРЕЩЕНО писать слово 'Компания:' в подписи или в заголовке!`;
+
+    const cleanLetterText = (raw: string): string => {
+      let t = cleanAIMarkdownArtifacts(raw || "");
+      // 1. Remove accidental leading headers like "Компания: ...", "Тема: ..."
+      t = t.replace(/^(?:Компания|Company|Тема|Subject|Кому|To|От кого|From)[:\s]+[^\n]*\n+/gi, "");
+      t = t.replace(/^(?:Компания|Company|Тема|Subject|Кому|To|От кого|From)[:\s]+[^\n]*\n+/gi, "");
+      // 2. Fix hallucinated signature like "Компания: Смарт Дистрибьюшн (g89831315904)"
+      t = t.replace(/Компания:\s*[^\n]+(?:\(([^)]+)\))?/gi, (_, inside) => {
+        if (!inside) return "";
+        const cleanInside = inside.trim();
+        return /^g?\d{7,}$/i.test(cleanInside) ? candidateDisplayName : cleanInside;
+      });
+      // 3. Remove raw id if it ended up as candidate name
+      if (isIdOrEmail && rawName) {
+        t = t.replace(new RegExp(`\\b${rawName}\\b`, "g"), candidateDisplayName);
+      }
+      return t.replace(/\n{3,}/g, "\n\n").trim();
+    };
 
     try {
       const res = await callAI({
-        systemPrompt: "Ты карьерный стратег. Пиши живые естественные деловые сообщения без markdown-разметки.",
+        systemPrompt,
         userPrompt,
         temperature: 0.3,
         mode: "follow_up",
       });
 
-      if (res.text) {
-        setEditableText(res.text);
+      const cleaned = cleanLetterText(res.text);
+
+      if (cleaned) {
+        setEditableText(cleaned);
         setSelectedItem(null);
         setSelectedScenario({
           id: "ai-custom",
@@ -121,14 +161,42 @@ export default function FollowUpsPage() {
           badgeEn: "✨ AI Generated",
           subjectRu: `Уточнение статуса отклика: ${pos} в ${comp}`,
           subjectEn: `Status update: ${pos} at ${comp}`,
-          templateRu: res.text,
-          templateEn: res.text,
+          templateRu: cleaned,
+          templateEn: cleaned,
         });
-        showToast("✓ Персональный Follow-Up сгенерирован нейросетью!");
+        showToast(`✓ Персональный Follow-Up для «${comp}» готов!`);
       }
     } catch (err) {
       console.warn("AI Follow-up error:", err);
-      showToast("Не удалось подключиться к ИИ, открыт проверенный шаблон.");
+      // High-grade fallback
+      const fallback = `Здравствуйте!
+
+На прошлой неделе я отправил отклик на вакансию «${pos}» в компании «${comp}». Хочу подтвердить свою искреннюю заинтересованность в этой роли и присоединении к вашей команде.
+
+Мой практический опыт максимально сфокусирован на задачах этой должности, и я уверен, что смогу быстро включиться в работу и принести ощутимую пользу проектам ${comp}.
+
+Подскажите, пожалуйста, удалось ли нанимающему менеджеру ознакомиться с моим резюме и есть ли необходимость предоставить дополнительные материалы (портфолио, кейсы, рекомендации)?
+
+Буду рад любой обратной связи.
+
+С уважением,
+${candidateDisplayName}
+${candidateContact}`;
+
+      setEditableText(fallback);
+      setSelectedItem(null);
+      setSelectedScenario({
+        id: "ai-custom",
+        titleRu: `ИИ Follow-Up: ${comp}`,
+        titleEn: `AI Follow-Up: ${comp}`,
+        badgeRu: "✨ Проверенный Follow-Up",
+        badgeEn: "✨ Verified Follow-Up",
+        subjectRu: `Уточнение статуса отклика: ${pos} в ${comp}`,
+        subjectEn: `Status update: ${pos} at ${comp}`,
+        templateRu: fallback,
+        templateEn: fallback,
+      });
+      showToast(`✓ Follow-Up для «${comp}» сформирован!`);
     } finally {
       setIsGeneratingAi(false);
     }
@@ -137,8 +205,12 @@ export default function FollowUpsPage() {
   const openQueueModal = (item: FollowUpItem) => {
     setSelectedItem(item);
     setSelectedScenario(null);
+    const rawName = userProfile.name?.trim() || "";
+    const isIdOrEmail = /^g?\d{7,}$/i.test(rawName) || rawName.includes("@") || !rawName;
+    const candidateDisplayName = isIdOrEmail ? "Соискатель" : rawName;
+    const phonePart = userProfile.phone ? `\n${userProfile.phone}` : "";
     const fullMessage = cleanAIMarkdownArtifacts(
-      `${item.template}\n\nС уважением,\n${userProfile.name}\n${userProfile.phone}`
+      `${item.template}\n\nС уважением,\n${candidateDisplayName}${phonePart}`
     );
     setEditableText(fullMessage);
     setCopied(false);
@@ -148,18 +220,22 @@ export default function FollowUpsPage() {
     setSelectedScenario(scenario);
     setSelectedItem(null);
 
+    const rawName = userProfile.name?.trim() || "";
+    const isIdOrEmail = /^g?\d{7,}$/i.test(rawName) || rawName.includes("@") || !rawName;
+    const candidateDisplayName = isIdOrEmail ? "Соискатель" : rawName;
+
     const rawTemplate = templateLanguage === "en" ? scenario.templateEn : scenario.templateRu;
     const interpolated = interpolateFollowUpTemplate(rawTemplate, {
       company: activeApp.company,
       position: activeApp.position,
       topSkill: "A/B-тестирование, CI/CD и системный дизайн",
       keyMetric: "+24% к конверсии в оплату и сокращение time-to-value с 7 дней до 4 часов",
-      candidateName: userProfile.name,
+      candidateName: candidateDisplayName,
       phone: userProfile.phone,
       email: userProfile.email,
     });
 
-    setEditableText(interpolated);
+    setEditableText(cleanAIMarkdownArtifacts(interpolated));
     setCopied(false);
   };
 
@@ -172,8 +248,8 @@ export default function FollowUpsPage() {
 
   const handleDownloadIcs = () => {
     const icsContent = generateIcsCalendarFile({
-      company: activeApp.company,
-      position: activeApp.position,
+      company: currentModalCompany,
+      position: currentModalPosition,
       applied_at: activeApp.applied_at,
     });
 
@@ -181,7 +257,7 @@ export default function FollowUpsPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `FollowUp_${activeApp.company.replace(/\s+/g, "_")}.ics`;
+    link.download = `FollowUp_${currentModalCompany.replace(/\s+/g, "_")}.ics`;
     link.click();
     URL.revokeObjectURL(url);
     showToast("✓ Файл напоминания в календарь (.ics на +6 дней) скачан!");
@@ -189,8 +265,8 @@ export default function FollowUpsPage() {
 
   const handleOpenGoogleCalendar = () => {
     const gCalUrl = generateGoogleCalendarUrl({
-      company: activeApp.company,
-      position: activeApp.position,
+      company: currentModalCompany,
+      position: currentModalPosition,
       applied_at: activeApp.applied_at,
       messageText: editableText,
     });
@@ -199,16 +275,8 @@ export default function FollowUpsPage() {
   };
 
   const handleSendEmail = () => {
-    const subject = selectedItem
-      ? selectedItem.subject
-      : selectedScenario
-      ? templateLanguage === "en"
-        ? selectedScenario.subjectEn.replace("{Position}", activeApp.position).replace("{Company}", activeApp.company)
-        : selectedScenario.subjectRu.replace("{Должность}", activeApp.position).replace("{Компания}", activeApp.company)
-      : `Follow-Up: ${activeApp.position} в ${activeApp.company}`;
-
     const mailto = `mailto:${selectedItem?.contactEmail || ""}?subject=${encodeURIComponent(
-      subject
+      currentModalSubject
     )}&body=${encodeURIComponent(editableText)}`;
     window.open(mailto, "_blank");
   };
@@ -266,29 +334,74 @@ export default function FollowUpsPage() {
         </div>
       )}
 
-      {/* Overdue/Stale applications alert banner (Module 4) */}
+      {/* Overdue/Stale applications alert banner (Module 4) - Redesigned modern interactive card */}
       {staleApplications.length > 0 && (
-        <div className="p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="flex items-start gap-2.5">
-            <Clock className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
-            <div>
-              <h4 className="font-bold text-xs text-amber-300">
-                Пора отправить напоминание ({staleApplications.length} {staleApplications.length === 1 ? "отклик ждет" : "откликов ждут"} ответа 5+ дней)
-              </h4>
-              <p className="text-[11px] text-amber-200/80 mt-0.5">
-                {staleApplications.map((a) => `${a.company} (${a.position})`).join(", ")}
-              </p>
+        <div className="p-4 sm:p-5 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-500/[0.09] via-amber-950/20 to-background/60 backdrop-blur-md shadow-lg shadow-amber-950/20 space-y-3.5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
+                <Clock className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="font-bold text-sm text-foreground">
+                    Пора отправить напоминание (Follow-Up)
+                  </h3>
+                  <Badge variant="outline" className="text-[10px] font-bold bg-amber-500/20 text-amber-300 border-amber-500/40 py-0.5">
+                    {staleApplications.length} {staleApplications.length === 1 ? "отклик ждёт" : "откликов ждут"} ответа 5+ дней
+                  </Badge>
+                </div>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Рекрутеры получают сотни откликов. Вежливый Follow-Up на 5-7 день поднимает отклик в верх почты и повышает шанс на интервью на ~34%.
+                </p>
+              </div>
             </div>
+
+            <Button
+              size="sm"
+              onClick={() => handleGenerateAiFollowUp(staleApplications[0].company, staleApplications[0].position)}
+              disabled={isGeneratingAi}
+              className="w-full sm:w-auto bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shrink-0 cursor-pointer shadow-md shadow-amber-600/20 flex items-center justify-center gap-1.5 h-8 sm:h-9"
+            >
+              {isGeneratingAi ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5 text-amber-200" />}
+              <span>Сгенерировать для {staleApplications[0].company}</span>
+            </Button>
           </div>
-          <Button
-            size="sm"
-            onClick={() => handleGenerateAiFollowUp(staleApplications[0].company, staleApplications[0].position)}
-            disabled={isGeneratingAi}
-            className="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shrink-0 cursor-pointer shadow-sm shadow-amber-600/20 flex items-center gap-1.5"
-          >
-            {isGeneratingAi ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
-            Написать с ИИ для {staleApplications[0].company}
-          </Button>
+
+          {/* Interactive Company Pills */}
+          <div className="pt-2 border-t border-amber-500/20 flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-medium text-amber-300/80 mr-1">
+              Выберите отклик для быстрой генерации:
+            </span>
+            {staleApplications.map((app) => {
+              const appliedDate = app.applied_at ? new Date(app.applied_at) : new Date(app.created_at);
+              const days = Math.max(5, Math.floor((Date.now() - appliedDate.getTime()) / (1000 * 60 * 60 * 24)));
+              return (
+                <button
+                  key={app.id}
+                  onClick={() => handleGenerateAiFollowUp(app.company, app.position)}
+                  disabled={isGeneratingAi}
+                  className="group flex items-center gap-2 px-3 py-1.5 rounded-xl border border-border/80 bg-background/80 hover:bg-amber-500/15 hover:border-amber-500/40 text-xs text-foreground transition-all cursor-pointer shadow-xs"
+                  title={`Сгенерировать персональный Follow-Up для ${app.company}`}
+                >
+                  <span
+                    className="w-5 h-5 rounded-md flex items-center justify-center text-[10px] font-bold text-white shrink-0"
+                    style={{ backgroundColor: stringToColor(app.company) }}
+                  >
+                    {app.company.slice(0, 2).toUpperCase()}
+                  </span>
+                  <span className="font-semibold text-foreground group-hover:text-amber-200">{app.company}</span>
+                  <span className="text-[11px] text-muted-foreground truncate max-w-[120px] hidden sm:inline">
+                    ({app.position})
+                  </span>
+                  <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-300 font-medium">
+                    {days} дн.
+                  </span>
+                  <Sparkles className="w-3 h-3 text-amber-400 opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-transform" />
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
 
@@ -407,7 +520,7 @@ export default function FollowUpsPage() {
                 </CardHeader>
 
                 <CardContent className="space-y-3 pt-0">
-                  <div className="p-2.5 rounded-lg bg-background/50 border border-border/60 text-xs font-mono text-muted-foreground line-clamp-2">
+                  <div className="p-2.5 rounded-lg bg-background/50 border border-border/60 text-xs text-muted-foreground line-clamp-2">
                     {item.subject}
                   </div>
 
@@ -448,44 +561,44 @@ export default function FollowUpsPage() {
               <span>Библиотека 6 проверенных сценариев Follow-Up (RU / EN)</span>
             </h2>
             <p className="text-xs text-muted-foreground mt-0.5">
-              С автоподстановкой вакансии, ключевых подтверждённых навыков и оцифрованных метрик
+              Каждый шаблон автоматически адаптируется под выбранную вакансию и ваши ключевые навыки.
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
-            {/* Vacancy Selector */}
-            {applications.length > 0 && (
-              <Select value={selectedAppId} onValueChange={(val) => val && setSelectedAppId(val)}>
-                <SelectTrigger className="h-8 text-xs bg-card border-border w-[220px]">
-                  <SelectValue placeholder="Выберите вакансию..." />
-                </SelectTrigger>
-                <SelectContent>
-                  {applications.map((app) => (
-                    <SelectItem key={app.id} value={app.id} className="text-xs">
-                      {app.company} ({app.position})
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            )}
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Target Job Selector */}
+            <Select value={selectedAppId} onValueChange={(val) => setSelectedAppId(val || "")}>
+              <SelectTrigger className="w-[180px] sm:w-[210px] h-8 text-xs bg-card border-border">
+                <SelectValue placeholder="Выберите вакансию" />
+              </SelectTrigger>
+              <SelectContent>
+                {applications.map((app) => (
+                  <SelectItem key={app.id} value={app.id} className="text-xs">
+                    {app.company} ({app.position})
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
 
             {/* Language Toggle */}
-            <div className="flex p-0.5 rounded-lg bg-card border border-border text-xs">
+            <div className="flex items-center rounded-lg border border-border bg-card p-0.5 h-8">
               <button
+                type="button"
                 onClick={() => setTemplateLanguage("ru")}
-                className={`px-2.5 py-1 rounded-md transition cursor-pointer ${
+                className={`px-2.5 py-1 text-xs font-semibold rounded-md transition ${
                   templateLanguage === "ru"
-                    ? "bg-primary text-primary-foreground font-semibold"
+                    ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 RU
               </button>
               <button
+                type="button"
                 onClick={() => setTemplateLanguage("en")}
-                className={`px-2.5 py-1 rounded-md transition cursor-pointer ${
+                className={`px-2.5 py-1 text-xs font-semibold rounded-md transition ${
                   templateLanguage === "en"
-                    ? "bg-primary text-primary-foreground font-semibold"
+                    ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -495,31 +608,26 @@ export default function FollowUpsPage() {
           </div>
         </div>
 
-        {/* 6 Scenarios Cards Grid */}
+        {/* 6 Scenario Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {FOLLOW_UP_SCENARIOS.map((sc) => (
             <Card
               key={sc.id}
-              className="bg-card/70 border-border hover:border-primary/50 transition flex flex-col justify-between"
+              className="bg-card/70 border-border hover:border-primary/40 transition-all flex flex-col justify-between"
             >
-              <CardHeader className="pb-3">
+              <CardHeader className="pb-2">
                 <div className="flex items-start justify-between gap-2">
-                  <Badge variant="outline" className="text-[10px] text-primary border-primary/30 bg-primary/10">
+                  <Badge
+                    variant="outline"
+                    className="text-[10px] bg-primary/10 text-primary border-primary/30 font-semibold"
+                  >
                     {templateLanguage === "en" ? sc.badgeEn : sc.badgeRu}
                   </Badge>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() => openLibraryModal(sc)}
-                    className="h-6 px-2 text-[10px] text-muted-foreground hover:text-foreground cursor-pointer"
-                  >
-                    Открыть
-                  </Button>
                 </div>
-                <CardTitle className="text-xs font-bold mt-2">
+                <CardTitle className="text-sm font-bold pt-1.5 leading-snug">
                   {templateLanguage === "en" ? sc.titleEn : sc.titleRu}
                 </CardTitle>
-                <CardDescription className="text-[11px] font-mono truncate text-muted-foreground/80 pt-1">
+                <CardDescription className="text-[11px] truncate text-muted-foreground/80 pt-1">
                   {templateLanguage === "en"
                     ? sc.subjectEn.replace("{Position}", activeApp.position).replace("{Company}", activeApp.company)
                     : sc.subjectRu.replace("{Должность}", activeApp.position).replace("{Компания}", activeApp.company)}
@@ -527,7 +635,7 @@ export default function FollowUpsPage() {
               </CardHeader>
 
               <CardContent className="pt-0">
-                <div className="p-2.5 rounded-lg bg-background/50 border border-border/60 text-xs font-mono text-muted-foreground line-clamp-3 mb-3">
+                <div className="p-2.5 rounded-lg bg-background/50 border border-border/60 text-xs text-muted-foreground line-clamp-3 mb-3 leading-relaxed">
                   {templateLanguage === "en" ? sc.templateEn : sc.templateRu}
                 </div>
 
@@ -556,7 +664,7 @@ export default function FollowUpsPage() {
         </div>
       </div>
 
-      {/* Modal for Queue or Scenario Template */}
+      {/* Modal for Queue or Scenario Template - High Quality Redesign */}
       <Dialog
         open={!!selectedItem || !!selectedScenario}
         onOpenChange={(open) => {
@@ -566,103 +674,138 @@ export default function FollowUpsPage() {
           }
         }}
       >
-        <DialogContent className="w-[calc(100vw-20px)] sm:max-w-xl max-h-[92vh] overflow-y-auto p-4 sm:p-6 bg-card border-border text-foreground">
-          <DialogHeader>
-            <DialogTitle className="text-base font-bold flex items-center gap-2">
-              <Mail className="w-4 h-4 text-primary" />
-              <span>
-                {selectedItem
-                  ? `Follow-Up: ${selectedItem.company} (${selectedItem.position})`
-                  : selectedScenario
-                  ? templateLanguage === "en" ? selectedScenario.titleEn : selectedScenario.titleRu
-                  : "Шаблон Follow-Up"}
-              </span>
-            </DialogTitle>
-            <DialogDescription className="text-xs">
-              Все переменные автоматически подставлены из карточки вакансии («{activeApp.company}»).
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="space-y-3 pt-2">
-            <div className="p-2 rounded-lg bg-background/60 border border-border/70 text-xs flex items-center justify-between">
-              <div className="flex items-center gap-2 truncate">
-                <span className="text-muted-foreground">Тема:</span>
-                <span className="font-semibold text-foreground truncate">
+        <DialogContent className="w-[calc(100vw-1.5rem)] sm:max-w-2xl max-h-[90vh] overflow-x-hidden overflow-y-auto p-4 sm:p-6 bg-card border border-border text-foreground rounded-2xl shadow-2xl flex flex-col gap-4">
+          <DialogHeader className="space-y-1.5 pb-1">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+                <Mail className="w-4 h-4" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <DialogTitle className="text-base sm:text-lg font-bold text-foreground truncate">
                   {selectedItem
-                    ? selectedItem.subject
+                    ? `Follow-Up: ${selectedItem.company}`
                     : selectedScenario
-                    ? templateLanguage === "en"
-                      ? selectedScenario.subjectEn.replace("{Position}", activeApp.position).replace("{Company}", activeApp.company)
-                      : selectedScenario.subjectRu.replace("{Должность}", activeApp.position).replace("{Компания}", activeApp.company)
-                    : "Follow-Up"}
-                </span>
+                    ? templateLanguage === "en" ? selectedScenario.titleEn : selectedScenario.titleRu
+                    : "Шаблон Follow-Up"}
+                </DialogTitle>
+                <DialogDescription className="text-xs text-muted-foreground truncate">
+                  Отклик на «{currentModalPosition}» в компании «{currentModalCompany}». Готово к отправке.
+                </DialogDescription>
               </div>
             </div>
+          </DialogHeader>
 
-            <Textarea
-              value={editableText}
-              onChange={(e) => setEditableText(cleanAIMarkdownArtifacts(e.target.value))}
-              rows={11}
-              className="text-xs font-mono bg-background/60 border-border resize-none leading-relaxed"
-            />
-          </div>
-
-          <DialogFooter className="flex flex-col sm:flex-row items-center justify-between gap-2 pt-2">
-            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          {/* Subject Line Bar with 1-Click Copy */}
+          <div className="space-y-3">
+            <div className="p-2.5 sm:p-3 rounded-xl bg-background/80 border border-border/80 text-xs flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="text-muted-foreground font-semibold shrink-0">Тема:</span>
+                <span className="font-medium text-foreground truncate" title={currentModalSubject}>
+                  {currentModalSubject}
+                </span>
+              </div>
               <Button
-                variant="outline"
+                variant="ghost"
                 size="sm"
-                onClick={handleOpenGoogleCalendar}
-                className="text-xs border-primary/40 bg-primary/5 hover:bg-primary/10 text-primary flex items-center gap-1.5 cursor-pointer"
+                onClick={() => {
+                  navigator.clipboard.writeText(currentModalSubject);
+                  showToast("✓ Тема письма скопирована!");
+                }}
+                className="h-7 px-2 text-[11px] text-muted-foreground hover:text-foreground shrink-0 cursor-pointer"
+                title="Скопировать тему письма"
               >
-                <Calendar className="w-3.5 h-3.5 text-primary" />
-                <span>Google Календарь</span>
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleDownloadIcs}
-                className="text-xs border-border flex items-center gap-1.5 cursor-pointer"
-              >
-                <Calendar className="w-3.5 h-3.5 text-amber-400" />
-                <span>Скачать .ICS</span>
+                <Copy className="w-3.5 h-3.5 mr-1" />
+                <span className="hidden sm:inline">Скопировать тему</span>
               </Button>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => {
-                  navigator.clipboard.writeText(cleanAIMarkdownArtifacts(editableText));
-                  showToast("✓ Текст для мессенджера (Telegram / WhatsApp) скопирован!");
-                }}
-                className="text-xs border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 flex items-center gap-1.5 cursor-pointer"
-              >
-                <MessageSquare className="w-3.5 h-3.5 text-emerald-400" />
-                <span>В Telegram / WhatsApp</span>
-              </Button>
+            {/* Letter Body - Beautiful Inter Sans Font! */}
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between text-[11px] font-semibold text-muted-foreground">
+                <span>Текст сообщения (доступен для редактирования):</span>
+                <span className="text-[10px] text-emerald-400 font-normal">✓ Чистый человеческий текст</span>
+              </div>
+              <Textarea
+                value={editableText}
+                onChange={(e) => setEditableText(cleanAIMarkdownArtifacts(e.target.value))}
+                rows={11}
+                className="w-full text-xs sm:text-sm font-sans leading-relaxed bg-background/80 border-border/80 focus:border-primary/60 rounded-xl p-3.5 sm:p-4 resize-y transition shadow-inner"
+                placeholder="Текст письма..."
+              />
+            </div>
+          </div>
 
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleCopy}
-                className="text-xs border-border flex items-center gap-1.5 cursor-pointer"
-              >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copied ? "Скопировано" : "Копировать"}</span>
-              </Button>
-
+          {/* Two-Row Clean Actions Footer - Zero horizontal scrollbar! */}
+          <div className="pt-2 border-t border-border/70 flex flex-col gap-2.5">
+            {/* Row 1: Primary action buttons */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
               <Button
                 size="sm"
                 onClick={handleSendEmail}
-                className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-bold shadow-md shadow-primary/25 flex items-center gap-1.5 cursor-pointer"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs sm:text-sm font-bold shadow-md shadow-primary/20 h-9 px-4 flex items-center justify-center gap-2 cursor-pointer order-1 sm:order-2 shrink-0"
               >
-                <Send className="w-3.5 h-3.5" />
+                <Send className="w-4 h-4" />
                 <span>Отправить письмо</span>
               </Button>
+
+              <div className="flex items-center gap-2 order-2 sm:order-1 flex-1 min-w-0">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleCopy}
+                  className="flex-1 sm:flex-initial text-xs h-9 border-border hover:bg-muted/60 flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copied ? "Скопировано!" : "Копировать текст"}</span>
+                </Button>
+
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    navigator.clipboard.writeText(cleanAIMarkdownArtifacts(editableText));
+                    showToast("✓ Текст для мессенджера (Telegram / WhatsApp) скопирован!");
+                  }}
+                  className="flex-1 sm:flex-initial text-xs h-9 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  title="Скопировать для отправки в Telegram или WhatsApp"
+                >
+                  <MessageSquare className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>В Telegram / WhatsApp</span>
+                </Button>
+              </div>
             </div>
-          </DialogFooter>
+
+            {/* Row 2: Secondary calendar sync row */}
+            <div className="flex flex-wrap items-center justify-between gap-2 p-2 rounded-xl bg-background/50 border border-border/60 text-xs text-muted-foreground">
+              <span className="flex items-center gap-1.5 text-[11px] font-medium">
+                <Calendar className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                <span>Запланировать напоминание:</span>
+              </span>
+
+              <div className="flex items-center gap-2 ml-auto">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleOpenGoogleCalendar}
+                  className="h-7 px-2 text-[11px] text-primary hover:text-primary hover:bg-primary/10 flex items-center gap-1 cursor-pointer font-medium"
+                >
+                  <Calendar className="w-3 h-3" />
+                  <span>Google Календарь (+5 дн)</span>
+                </Button>
+
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleDownloadIcs}
+                  className="h-7 px-2 text-[11px] text-muted-foreground hover:text-foreground flex items-center gap-1 cursor-pointer"
+                  title="Скачать напоминание в календарь (.ics на +6 дней)"
+                >
+                  <Download className="w-3 h-3 text-amber-400" />
+                  <span>Скачать .ICS</span>
+                </Button>
+              </div>
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
     </div>

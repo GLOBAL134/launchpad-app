@@ -36,7 +36,15 @@ export function anonymizePII(
   result = result.replace(phoneRegex, "[ТЕЛЕФОН]");
 
   // 3. Detect and Mask Candidate Full Name
-  let nameToMask = (candidateName || extractCandidateName(text) || "").trim();
+  let nameToMask = (candidateName || "").trim();
+  if (!nameToMask) {
+    const promptNameMatch = text.match(/(?:Имя кандидата|Кандидат|ФИО|Candidate Name)[:\s]+([^\n]+)/i);
+    if (promptNameMatch && promptNameMatch[1]?.trim() && !promptNameMatch[1].includes("[")) {
+      nameToMask = promptNameMatch[1].trim();
+    } else {
+      nameToMask = (extractCandidateName(text) || "").trim();
+    }
+  }
   if (nameToMask && nameToMask.length >= 3 && !nameToMask.startsWith("[")) {
     // Escape regex characters
     const escapedName = nameToMask.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -92,7 +100,9 @@ export function restorePII(
 ): string {
   if (!text) return "";
 
-  const name = (profile?.name || "Кандидат").trim();
+  let rawName = (profile?.name || "").trim();
+  const isIdOrEmail = /^g?\d{7,}$/i.test(rawName) || rawName.includes("@");
+  const name = !rawName || isIdOrEmail ? "Соискатель" : rawName;
   const email = (profile?.email || "candidate@email.ru").trim();
   const phone = (profile?.phone || "+7 (999) 000-00-00").trim();
 
