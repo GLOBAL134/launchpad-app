@@ -432,7 +432,7 @@ export default function LandingPage() {
               Honest, transparent pricing
             </Badge>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              Invest in your career with a results guarantee
+              Invest in your career with clear, cancel-anytime pricing
             </h2>
             <p className="mt-4 text-muted-foreground text-sm">
               Official payment through Tribute with any major bank card (Visa, Mastercard, American Express) or via Telegram.
@@ -474,7 +474,8 @@ export default function LandingPage() {
               <div>
                 <h3 className="text-lg font-bold mb-1">LaunchPad AI PRO</h3>
                 <p className="text-xs text-muted-foreground mb-4">Maximum power for a fast offer</p>
-                <div className="text-3xl font-bold mb-6">PRO <span className="text-xs font-normal text-muted-foreground">/ Unlimited</span></div>
+                <div className="flex items-end gap-2 mb-1"><span className="text-3xl font-bold">$3.50</span><span className="pb-1 text-xs font-normal text-muted-foreground">first month</span></div>
+                <div className="text-xs text-muted-foreground mb-6">then $5/month · cancel anytime</div>
                 <ul className="space-y-3 text-xs text-foreground">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-indigo-400" /> Unlimited job tracking
@@ -492,7 +493,7 @@ export default function LandingPage() {
                     <CheckCircle2 className="w-4 h-4 text-indigo-400" /> Cleanup of every AI artifact
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-400" /> Pay by card or Telegram Stars
+                    <CheckCircle2 className="w-4 h-4 text-indigo-400" /> Cancel anytime, no hidden fees
                   </li>
                 </ul>
               </div>
@@ -500,7 +501,7 @@ export default function LandingPage() {
                 onClick={handleOpenUpgrade}
                 className="mt-8 w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shadow-md shadow-indigo-600/25 cursor-pointer"
               >
-                {isPro ? "✨ PRO already active" : "💎 Activate PRO"}
+                {isPro ? "✨ PRO already active" : "💎 Start PRO — $3.50"}
               </Button>
             </div>
           </div>

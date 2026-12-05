@@ -22,6 +22,7 @@ export const metadata: Metadata = {
     canonical: "/en",
     languages: { en: "/en", ru: "/" },
   },
+  robots: { index: false, follow: true },
 };
 
 const TRIBUTE_SUBSCRIBE = "https://web.tribute.tg/s/1f9t";

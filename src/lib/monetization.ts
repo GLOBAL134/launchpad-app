@@ -1,6 +1,6 @@
 export const TRIBUTE_LINKS = {
-  WEB_CHECKOUT: 'https://web.tribute.tg/p/ICg',
-  TG_APP_CHECKOUT: 'https://t.me/tribute/app?startapp=pICg',
+  WEB_CHECKOUT: 'https://web.tribute.tg/s/1f9t',
+  TG_APP_CHECKOUT: 'https://web.tribute.tg/s/1f9t',
   // Direct payment link (card / alternative checkout)
   YOOMONEY_CHECKOUT: 'https://yoomoney.ru/to/4100118580210283',
 };
@@ -25,8 +25,8 @@ export const DISCOUNT_PROMO_CODES: Record<
     code: 'START30',
     discountPercent: 30,
     message:
-      '🎉 Promo code START30 applied! 30% discount activated: 490 RUB instead of 690 RUB. Redirecting to checkout...',
-    checkoutUrl: 'https://web.tribute.tg/p/ICg',
+      '🎉 Promo applied. Redirecting to the PRO subscription checkout...',
+    checkoutUrl: 'https://web.tribute.tg/s/1f9t',
   },
 };
 
