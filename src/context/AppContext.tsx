@@ -7,6 +7,8 @@ import {
   isUserPro,
   getRemainingFreeScans,
   incrementScanUsage,
+  getRemainingFreeRewrites,
+  incrementRewriteUsage,
   verifyAndActivateProKey,
   addBonusScans as libAddBonusScans,
 } from "@/lib/monetization";
@@ -95,12 +97,14 @@ interface AppContextType {
   // Monetization & PRO
   isPro: boolean;
   remainingScans: number;
+  remainingRewrites: number;
   isUpgradeModalOpen: boolean;
   setIsUpgradeModalOpen: (open: boolean) => void;
   upgradeReason: string | undefined;
   setUpgradeReason: (reason?: string) => void;
   activateWithKey: (key: string) => boolean;
   consumeScan: () => void;
+  consumeRewrite: () => void;
   addBonusScans: (count: number) => void;
 
   // Cross-page navigation helpers
@@ -110,6 +114,12 @@ interface AppContextType {
   setCoverLetterTargetJob: (job: { company: string; position: string } | null) => void;
   triggerQuickAudit: boolean;
   setTriggerQuickAudit: (trigger: boolean) => void;
+
+  // Active Cross-Tab Synchronized Resume & Job Vacancy
+  activeResumeText: string;
+  setActiveResumeText: (text: string) => void;
+  activeJobDesc: string;
+  setActiveJobDesc: (text: string) => void;
 
   // Global Toast
   toastMessage: string | null;
@@ -138,64 +148,64 @@ const STORAGE_KEYS = {
 };
 
 const DEFAULT_PROFILE: UserProfile = {
-  name: "Алексей Медведев",
-  email: "alexey.medvedev@company.ru",
-  phone: "+7 (999) 123-45-67",
-  title: "Специалист / Руководитель",
+  name: "Alex Morgan",
+  email: "alex.morgan@company.com",
+  phone: "+1 (415) 555-0142",
+  title: "Product Manager",
 };
 
 const INITIAL_FOLLOW_UPS: FollowUpItem[] = [
   {
     id: "fu-1",
     appId: "2",
-    company: "Т-Банк",
+    company: "Stripe",
     position: "Lead Frontend Engineer (Next.js)",
-    contactName: "Елена Смирнова",
-    contactEmail: "recruiting@tbank.ru",
+    contactName: "Emily Carter",
+    contactEmail: "recruiting@stripe.com",
     urgency: "today",
     daysElapsed: 7,
-    subject: "Уточнение статуса рассмотрения резюме: Lead Frontend Engineer",
-    template: `Здравствуйте!
+    subject: "Follow-up on application status: Lead Frontend Engineer",
+    template: `Hello!
 
-Я отправлял отклик на позицию Lead Frontend Engineer ровно 7 дней назад и хотел подтвердить свою высокую заинтересованность в работе над платформой Т-Банка. Обладая опытом оптимизации производительности микрофронтендов и построения дизайн-систем, я уверен, что смогу принести пользу команде.
+I applied for the Lead Frontend Engineer position exactly 7 days ago and wanted to reaffirm my strong interest in working on Stripe's platform. With my experience optimizing micro-frontend performance and building design systems, I am confident I can bring value to the team.
 
-Подскажите, удалось ли ознакомиться с резюме, и требуются ли какие-либо дополнительные материалы с моей стороны?`,
+Could you let me know whether my resume has been reviewed and whether you need any additional materials from me?`,
     sent: false,
   },
   {
     id: "fu-2",
     appId: "6",
-    company: "VK",
-    position: "Data Scientist (Рекомендации)",
-    contactName: "Ольга Ковалева",
-    contactEmail: "hr@vk.team",
+    company: "Meta",
+    position: "Data Scientist (Recommendations)",
+    contactName: "Olivia Bennett",
+    contactEmail: "recruiting@meta.com",
     urgency: "overdue",
     daysElapsed: 12,
-    subject: "Статус отклика: Data Scientist (Рекомендации)",
-    template: `Здравствуйте, команда подбора VK!
+    subject: "Application status: Data Scientist (Recommendations)",
+    template: `Hello, Meta recruiting team!
 
-Пишу вежливо уточнить статус рассмотрения моего отклика на вакансию Data Scientist в команду рекомендаций, направленного две недели назад.
+I'm writing to politely follow up on my application for the Data Scientist role on the Recommendations team, which I submitted two weeks ago.
 
-Вакансия по-прежнему для меня в приоритете, так как мои наработки в графовых сетях напрямую перекликаются с задачами вашей умной ленты.
+This role remains my top priority, as my work on graph networks directly overlaps with the challenges of your discovery feed.
 
-Буду очень признателен за краткий апдейт по процессу отбора.`,
+I would greatly appreciate a brief update on the hiring process.`,
     sent: false,
   },
   {
     id: "fu-3",
     appId: "10",
-    company: "Selectel",
+    company: "DigitalOcean",
     position: "Infrastructure Platform Engineer",
-    contactName: "Команда подбора",
-    contactEmail: "careers@selectel.ru",
+    contactName: "Talent Acquisition Team",
+    contactEmail: "careers@digitalocean.com",
     urgency: "upcoming",
     daysElapsed: 3,
-    subject: "Отклик на вакансию: Infrastructure Platform Engineer",
-    template: `Здравствуйте!
+    subject: "Application: Infrastructure Platform Engineer",
+    template: `Hello!
 
-Недавно подавал отклик на роль Infrastructure Platform Engineer в Selectel. Очень импонирует технологический стек и подход вашей команды к масштабированию инфраструктуры.
+I recently applied for the Infrastructure Platform Engineer role at DigitalOcean. I really admire your team's technology stack and approach to scaling infrastructure.
 
-Буду рад получить обратную связь, когда резюме будет рассмотрено нанимающим менеджером.`,
+I would be glad to hear back once the hiring manager has reviewed my resume.`,
     sent: false,
   },
 ];
@@ -216,6 +226,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const [isPro, setIsPro] = useState(false);
   const [remainingScans, setRemainingScans] = useState(2);
+  const [remainingRewrites, setRemainingRewrites] = useState(1);
   const [isUpgradeModalOpen, setIsUpgradeModalOpen] = useState(false);
   const [upgradeReason, setUpgradeReason] = useState<string | undefined>(undefined);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
@@ -225,8 +236,24 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [scannerTargetJob, setScannerTargetJob] = useState<{ company: string; position: string; description?: string } | null>(null);
   const [coverLetterTargetJob, setCoverLetterTargetJob] = useState<{ company: string; position: string } | null>(null);
   const [triggerQuickAudit, setTriggerQuickAudit] = useState(false);
-  const [lang, setLangState] = useState<"ru" | "en">("ru");
+  const [activeResumeText, setActiveResumeTextState] = useState<string>("");
+  const [activeJobDesc, setActiveJobDescState] = useState<string>("");
+  const [lang, setLangState] = useState<"ru" | "en">("en");
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
+
+  const setActiveResumeText = useCallback((text: string) => {
+    setActiveResumeTextState(text);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("launchpad_scanner_resume", text);
+    }
+  }, []);
+
+  const setActiveJobDesc = useCallback((text: string) => {
+    setActiveJobDescState(text);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("launchpad_scanner_job", text);
+    }
+  }, []);
 
   const openOnboarding = useCallback(() => {
     setIsOnboardingOpen(true);
@@ -322,7 +349,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     if (activateKey && verifyAndActivateProKey(activateKey)) {
       setIsPro(true);
       setRemainingScans(Infinity);
-      showToast("🎉 Доступ PRO успешно активирован! Все функции и скачивания разблокированы.");
+      setRemainingRewrites(Infinity);
+      showToast("🎉 PRO access activated! All features and downloads are now unlocked.");
       const url = new URL(window.location.href);
       url.searchParams.delete("activate_pro");
       url.searchParams.delete("pro_key");
@@ -331,22 +359,27 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     } else {
       setIsPro(isUserPro());
       setRemainingScans(getRemainingFreeScans());
+      setRemainingRewrites(getRemainingFreeRewrites());
     }
 
-    // 5. Automatic language detection from browser or saved preference
+    // 5. Language: use saved preference, otherwise default to English
     try {
       const savedLang = localStorage.getItem("lp_user_lang");
       if (savedLang === "ru" || savedLang === "en") {
         setLangState(savedLang);
       } else {
-        const browserLang = (navigator.language || (navigator as any).userLanguage || "").toLowerCase();
-        const isRu =
-          browserLang.startsWith("ru") ||
-          browserLang.startsWith("be") ||
-          browserLang.startsWith("uk") ||
-          browserLang.startsWith("kk");
-        setLangState(isRu ? "ru" : "en");
+        setLangState("en");
       }
+    } catch {
+      // fallback
+    }
+
+    // 6. Active cross-tab synchronized resume and vacancy
+    try {
+      const savedResume = localStorage.getItem("launchpad_scanner_resume");
+      if (savedResume) setActiveResumeTextState(savedResume);
+      const savedJob = localStorage.getItem("launchpad_scanner_job");
+      if (savedJob) setActiveJobDescState(savedJob);
     } catch {
       // fallback
     }
@@ -364,8 +397,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const session: AuthSession = {
         name: userData.name,
         email: userData.email,
-        title: userData.title || "Product Manager / IT-специалист",
-        phone: userData.phone || "+7 (999) 000-00-00",
+        title: userData.title || "Product Manager / IT Specialist",
+        phone: userData.phone || "+1 (555) 000-0000",
         isDemo: false,
         isFirstTime: userData.isFirstTime ?? true,
         createdAt: new Date().toISOString(),
@@ -381,8 +414,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const newProfile: UserProfile = {
         name: userData.name,
         email: userData.email,
-        phone: userData.phone || "+7 (999) 000-00-00",
-        title: userData.title || "Product Manager / IT-специалист",
+        phone: userData.phone || "+1 (555) 000-0000",
+        title: userData.title || "Product Manager / IT Specialist",
       };
       setUserProfileState(newProfile);
       try {
@@ -412,17 +445,17 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
 
       setIsAuthModalOpen(false);
-      showToast(`Добро пожаловать в командный центр, ${userData.name.split(" ")[0]}! 👋`);
+      showToast(`Welcome to your command center, ${userData.name.split(" ")[0]}! 👋`);
     },
     [showToast]
   );
 
   const loginDemo = useCallback(() => {
     const demoSession: AuthSession = {
-      name: "Алексей Морозов",
-      email: "alex.morozov@email.ru",
+      name: "Alex Morgan",
+      email: "alex.morgan@email.com",
       title: "Senior Product Manager",
-      phone: "+7 (999) 123-45-67",
+      phone: "+1 (415) 555-0142",
       isDemo: true,
       isFirstTime: false,
       createdAt: new Date().toISOString(),
@@ -447,7 +480,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
 
     setIsAuthModalOpen(false);
-    showToast("👀 Запущен демонстрационный режим кабинета");
+    showToast("👀 Demo dashboard mode started");
   }, [showToast]);
 
   const logout = useCallback(() => {
@@ -459,7 +492,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setAuthSession(null);
     setApplicationsState([]);
     setFollowUpsState([]);
-    showToast("Вы вышли из аккаунта");
+    showToast("You have signed out");
   }, [showToast]);
 
   const updateUserProfile = useCallback((profile: Partial<UserProfile>) => {
@@ -491,7 +524,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       return updatedSession;
     });
 
-    showToast("Профиль соискателя успешно обновлён");
+    showToast("Profile updated successfully");
   }, [showToast]);
 
   const addApplication = useCallback((appData: {
@@ -522,11 +555,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       stage: appData.stage || "wishlist",
       salary_min: salaryMin,
       salary_max: salaryMax,
-      location: appData.location || "Удаленно",
+      location: appData.location || "Remote",
       remote: true,
       notes: appData.notes || null,
       job_description: appData.job_description || null,
-      resume_version: appData.resume_version || "Основное резюме",
+      resume_version: appData.resume_version || "Main resume",
       cover_letter: appData.cover_letter || null,
       contact_name: null,
       contact_email: null,
@@ -556,12 +589,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         appId: newApp.id,
         company: newApp.company,
         position: newApp.position,
-        contactName: "Команда найма",
-        contactEmail: "hr@" + newApp.company.toLowerCase().replace(/[^a-z0-9]/g, "") + ".ru",
+        contactName: "Hiring Team",
+        contactEmail: "hr@" + newApp.company.toLowerCase().replace(/[^a-z0-9]/g, "") + ".com",
         urgency: "upcoming",
         daysElapsed: 0,
-        subject: `Уточнение статуса рассмотрения резюме: ${newApp.position} в ${newApp.company}`,
-        template: `Здравствуйте, команда ${newApp.company}!\n\nНаправлял отклик на вакансию «${newApp.position}» и хотел подтвердить свою высокую заинтересованность в работе в вашей компании.\n\nПодскажите, удалось ли нанимающему менеджеру ознакомиться с резюме? Буду рад краткой обратной связи.\n\nС уважением,\n${userProfile.name}`,
+        subject: `Follow-up on application status: ${newApp.position} at ${newApp.company}`,
+        template: `Hello, ${newApp.company} team!\n\nI submitted an application for the "${newApp.position}" role and wanted to confirm my strong interest in working at your company.\n\nCould you let me know whether the hiring manager has had a chance to review my resume? I would appreciate a brief update.\n\nBest regards,\n${userProfile.name}`,
         sent: false,
       };
 
@@ -578,7 +611,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       });
     }
 
-    showToast(`Отклик в «${newApp.company}» успешно добавлен в пайплайн!`);
+    showToast(`Application to "${newApp.company}" added to your pipeline!`);
   }, [showToast, userProfile.name]);
 
   const moveStage = useCallback((id: string, stage: ApplicationStage) => {
@@ -611,7 +644,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       } catch (err) {
         console.error(err);
       }
-      if (app) showToast(`Вакансия «${app.company}» удалена из трекера`);
+      if (app) showToast(`Role at "${app.company}" removed from your tracker`);
       return next;
     });
   }, [showToast]);
@@ -625,7 +658,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     } catch (err) {
       console.error(err);
     }
-    showToast("Демо-данные успешно загружены!");
+    showToast("Demo data loaded successfully!");
   }, [showToast]);
 
   const clearAllApplications = useCallback(() => {
@@ -637,7 +670,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     } catch (err) {
       console.error(err);
     }
-    showToast("Канбан-трекер очищен: вы можете вести свои реальные отклики");
+    showToast("Kanban tracker cleared: you can now manage your real applications");
   }, [showToast]);
 
   const markFollowUpSent = useCallback((id: string) => {
@@ -650,14 +683,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       }
       return next;
     });
-    showToast("Напоминание отмечено как отправленное!");
+    showToast("Reminder marked as sent!");
   }, [showToast]);
 
   const activateWithKey = useCallback((key: string) => {
     if (verifyAndActivateProKey(key)) {
       setIsPro(true);
       setRemainingScans(Infinity);
-      showToast("🎉 Тариф LaunchPad AI PRO успешно активирован!");
+      setRemainingRewrites(Infinity);
+      showToast("🎉 LaunchPad AI PRO plan activated!");
       return true;
     }
     return false;
@@ -668,10 +702,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setRemainingScans(getRemainingFreeScans());
   }, []);
 
+  const consumeRewrite = useCallback(() => {
+    incrementRewriteUsage();
+    setRemainingRewrites(getRemainingFreeRewrites());
+  }, []);
+
   const addBonusScans = useCallback((count: number) => {
     libAddBonusScans(count);
     setRemainingScans(getRemainingFreeScans());
-    showToast(`🎁 Вам начислено +${count} бесплатных проверок резюме!`);
+    showToast(`🎁 You received +${count} free resume scans!`);
   }, [showToast]);
 
   const exportBackupData = useCallback(() => {
@@ -699,7 +738,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
 
-    showToast("✓ Резервная копия (Backup JSON) успешно сохранена на диск!");
+    showToast("✓ Backup JSON successfully saved to disk!");
   }, [userProfile, applications, followUps, showToast]);
 
   const importBackupData = useCallback(
@@ -730,11 +769,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           localStorage.setItem("launchpad_scanner_job", parsed.savedJob);
         }
 
-        showToast("✓ Все данные и карточки успешно восстановлены из бэкапа!");
+        showToast("✓ All data and cards restored from backup!");
         return true;
       } catch (err) {
         console.error("Backup import error:", err);
-        showToast("Ошибка: поврежденный или неверный формат JSON файла резервной копии.");
+        showToast("Error: the backup JSON file is corrupted or has an invalid format.");
         return false;
       }
     },
@@ -772,12 +811,14 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         activeFollowUpsCount,
         isPro,
         remainingScans,
+        remainingRewrites,
         isUpgradeModalOpen,
         setIsUpgradeModalOpen,
         upgradeReason,
         setUpgradeReason,
         activateWithKey,
         consumeScan,
+        consumeRewrite,
         addBonusScans,
         scannerTargetJob,
         setScannerTargetJob,
@@ -785,6 +826,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         setCoverLetterTargetJob,
         triggerQuickAudit,
         setTriggerQuickAudit,
+        activeResumeText,
+        setActiveResumeText,
+        activeJobDesc,
+        setActiveJobDesc,
         toastMessage,
         showToast,
         exportBackupData,

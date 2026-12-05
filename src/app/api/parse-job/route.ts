@@ -5,7 +5,7 @@ import { createGroqClient, GROQ_MODELS } from "@/lib/server-ai-keys";
 /**
  * Job Vacancy Importer API:
  * 1. HeadHunter official public API (https://api.hh.ru/vacancies/{id})
- * 2. Generic job portals (SuperJob, Habr Career, Avito, etc.)
+ * 2. Generic job portals (LinkedIn, Indeed, Wellfound, company career pages, etc.)
  * 3. AI Market Requirements Generator by Role Title
  */
 
@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
       const title = (roleTitle || "").trim();
       if (!title) {
         return NextResponse.json(
-          { error: "Укажите название должности для генерации требований" },
+          { error: "Please provide a job title to generate requirements" },
           { status: 400 }
         );
       }
@@ -37,26 +37,26 @@ export async function POST(req: NextRequest) {
                 {
                   role: "system",
                   content:
-                    "You are a senior enterprise recruiter. Generate a realistic, industry-standard Russian job posting for the specified profession without markdown asterisks (**), hashtags (#), or code fences.",
+                    "You are a senior enterprise recruiter. Generate a realistic, industry-standard English job posting for the specified profession without markdown asterisks (**), hashtags (#), or code fences. Respond in English.",
                 },
                 {
                   role: "user",
-                  content: `Сгенерируй полноценный текст вакансии для должности «${title}».
-Формат:
-ВАКАНСИЯ: ${title}
-КОМПАНИЯ: Профильная организация
-ЛОКАЦИЯ: Москва / РФ
+                  content: `Generate a complete job posting for the ${title} role.
+Format:
+POSITION: ${title}
+COMPANY: Industry-leading organization
+LOCATION: San Francisco, CA / Remote
 
-ОБЯЗАННОСТИ:
-• 4-5 ключевых обязанностей
+RESPONSIBILITIES:
+• 4-5 key responsibilities
 
-ТРЕБОВАНИЯ:
-• 4-5 главных профессиональных требований, стандартов, образования и навыков
+REQUIREMENTS:
+• 4-5 core professional requirements, standards, education, and skills
 
-КЛЮЧЕВЫЕ НАВЫКИ:
-Список из 8-10 конкретных hard и soft навыков через запятую.
+KEY SKILLS:
+A comma-separated list of 8-10 specific hard and soft skills.
 
-Без markdown звёздочек (**) и решёток (#).`,
+No markdown asterisks (**) or hashtags (#). Respond in English.`,
                 },
               ],
               temperature: 0.2,
@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({
         success: true,
         source: "groq_ai_generator",
-        company: "Рыночный стандарт вакансии",
+        company: "Market-standard job posting",
         position: title,
         jobDesc: generatedJob,
       });
@@ -91,7 +91,7 @@ export async function POST(req: NextRequest) {
 
     if (!url || typeof url !== "string") {
       return NextResponse.json(
-        { error: "Укажите корректную ссылку на вакансию или название должности" },
+        { error: "Please provide a valid job posting URL or a job title" },
         { status: 400 }
       );
     }
@@ -113,20 +113,20 @@ export async function POST(req: NextRequest) {
 
         if (hhRes.ok) {
           const data = await hhRes.json();
-          const position = data.name || "Специалист";
-          const company = data.employer?.name || "Работодатель HeadHunter";
-          const location = data.area?.name || "Россия";
+          const position = data.name || "Professional";
+          const company = data.employer?.name || "Employer";
+          const location = data.area?.name || "Remote";
 
           // Format salary
-          let salaryText = "Не указана";
+          let salaryText = "Not specified";
           if (data.salary) {
-            const currency = data.salary.currency === "RUR" ? "₽" : data.salary.currency || "₽";
+            const currency = data.salary.currency === "RUR" ? "RUB" : data.salary.currency || "RUB";
             if (data.salary.from && data.salary.to) {
-              salaryText = `${data.salary.from.toLocaleString("ru-RU")} — ${data.salary.to.toLocaleString("ru-RU")} ${currency}`;
+              salaryText = `${data.salary.from.toLocaleString("en-US")} — ${data.salary.to.toLocaleString("en-US")} ${currency}`;
             } else if (data.salary.from) {
-              salaryText = `от ${data.salary.from.toLocaleString("ru-RU")} ${currency}`;
+              salaryText = `from ${data.salary.from.toLocaleString("en-US")} ${currency}`;
             } else if (data.salary.to) {
-              salaryText = `до ${data.salary.to.toLocaleString("ru-RU")} ${currency}`;
+              salaryText = `up to ${data.salary.to.toLocaleString("en-US")} ${currency}`;
             }
           }
 
@@ -153,15 +153,15 @@ export async function POST(req: NextRequest) {
             .replace(/\n{3,}/g, "\n\n")
             .trim();
 
-          const formattedVacancy = `ВАКАНСИЯ: ${position}
-КОМПАНИЯ: ${company}
-ЛОКАЦИЯ: ${location} | ЗАРПЛАТА: ${salaryText}
-ССЫЛКА: ${trimmedUrl}
+          const formattedVacancy = `POSITION: ${position}
+COMPANY: ${company}
+LOCATION: ${location} | SALARY: ${salaryText}
+LINK: ${trimmedUrl}
 
-КЛЮЧЕВЫЕ НАВЫКИ РАБОТОДАТЕЛЯ:
-${skillsString || "Указаны в описании вакансии"}
+EMPLOYER KEY SKILLS:
+${skillsString || "Listed in the job description"}
 
-ОБЯЗАННОСТИ И ТРЕБОВАНИЯ:
+RESPONSIBILITIES AND REQUIREMENTS:
 ${cleanedDesc}`;
 
           return NextResponse.json({
@@ -180,7 +180,7 @@ ${cleanedDesc}`;
       }
     }
 
-    // 3. Generic website fetch (SuperJob, Habr, Avito, etc.)
+    // 3. Generic website fetch (LinkedIn, Indeed, Wellfound, company career pages, etc.)
     try {
       const response = await fetch(trimmedUrl, {
         headers: {
@@ -196,7 +196,7 @@ ${cleanedDesc}`;
           success: false,
           antiBot: true,
           message:
-            "Сайт защищен от автоматического парсинга (Cloudflare/Anti-Bot). Скопируйте текст вакансии вручную или введите только должность — ИИ соберет требования рынка!",
+            "This site blocks automated parsing (Cloudflare/Anti-Bot). Paste the job description manually or enter only the job title — AI will assemble the market requirements!",
         });
       }
 
@@ -206,7 +206,7 @@ ${cleanedDesc}`;
         const metaDescMatch = html.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']+)["']/i);
         const h1Match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
 
-        const pageTitle = titleMatch ? titleMatch[1].trim() : "Вакансия";
+        const pageTitle = titleMatch ? titleMatch[1].trim() : "Job Posting";
         const metaDesc = metaDescMatch ? metaDescMatch[1].trim() : "";
         const h1Text = h1Match ? h1Match[1].replace(/<[^>]+>/g, " ").trim() : "";
 
@@ -228,8 +228,8 @@ ${cleanedDesc}`;
 
         // Check if anti-bot captcha text is detected
         if (
-          strippedBody.includes("Доступ ограничен") ||
-          strippedBody.includes("Проверка безопасности") ||
+          strippedBody.includes("Access denied") ||
+          strippedBody.includes("Security check") ||
           strippedBody.includes("Cloudflare") ||
           strippedBody.length < 150
         ) {
@@ -237,14 +237,14 @@ ${cleanedDesc}`;
             success: false,
             antiBot: true,
             message:
-              "Сайт требует прохождения капчи. Пожалуйста, скопируйте текст вакансии и вставьте в поле описания.",
+              "This site requires a captcha. Please copy the job description and paste it into the description field.",
           });
         }
 
-        const formatted = `ВАКАНСИЯ: ${h1Text || pageTitle}
-ИСТОЧНИК: ${trimmedUrl}
+        const formatted = `POSITION: ${h1Text || pageTitle}
+SOURCE: ${trimmedUrl}
 
-ОПИСАНИЕ И ТРЕБОВАНИЯ:
+DESCRIPTION AND REQUIREMENTS:
 ${metaDesc ? metaDesc + "\n\n" : ""}${strippedBody.slice(0, 3500)}`;
 
         return NextResponse.json({
@@ -263,12 +263,12 @@ ${metaDesc ? metaDesc + "\n\n" : ""}${strippedBody.slice(0, 3500)}`;
       success: false,
       antiBot: true,
       message:
-        "Не удалось автоматически загрузить вакансию по ссылке. Вставьте текст вакансии вручную или укажите название должности — ИИ мгновенно соберет все требования!",
+        "Could not load the job posting from this link automatically. Paste the job description manually or enter a job title — AI will instantly assemble all the requirements!",
     });
   } catch (err: unknown) {
     console.error("Parse job error:", err);
     return NextResponse.json(
-      { error: "Ошибка обработки запроса: " + (err instanceof Error ? err.message : String(err)) },
+      { error: "Request processing error: " + (err instanceof Error ? err.message : String(err)) },
       { status: 500 }
     );
   }
@@ -283,186 +283,186 @@ function extractCompanyFromTitle(title: string): string {
     const parts = title.split("|");
     return parts[parts.length - 1].trim();
   }
-  if (title.includes("в компании")) {
-    const match = title.match(/в компании\s+([^,.-]+)/i);
+  if (title.includes(" at ")) {
+    const match = title.match(/ at\s+([^,.-]+)/i);
     if (match) return match[1].trim();
   }
-  return "Работодатель";
+  return "Employer";
 }
 
 function generateJobDescriptionFromRole(role: string): string {
   const r = role.toLowerCase();
 
-  if (r.includes("бухгалтер") || r.includes("главбух") || r.includes("финанс") || r.includes("аудит")) {
-    return `ВАКАНСИЯ: ${role}
-КОМПАНИЯ: Торгово-производственная группа
-ЛОКАЦИЯ: Москва / Удаленно | ЗАРПЛАТА: от 120 000 до 180 000 ₽
+  if (r.includes("accountant") || r.includes("finance") || r.includes("audit") || r.includes("controller")) {
+    return `POSITION: ${role}
+COMPANY: Global Consumer Products Group
+LOCATION: San Francisco, CA / Remote | SALARY: $95,000 — $130,000 / year
 
-ОБЯЗАННОСТИ:
-• Полное ведение бухгалтерского и налогового учета (ОСНО / УСН).
-• Расчет НДС, налога на прибыль, формирование книг покупок и продаж, сдача обязательной отчетности в ФНС, СФР, Росстат.
-• Контроль первичной документации, счетов-фактур, актов и накладных через системы ЭДО (Диадок / СБИС).
-• Взаимодействие с банками, налоговыми органами, успешное сопровождение камеральных и выездных проверок.
-• Начисление заработной платы, больничных, отпускных и расчет страховых взносов.
+RESPONSIBILITIES:
+• Own full-cycle accounting and tax compliance (US GAAP / IFRS).
+• Prepare sales tax, income tax, purchase and sales ledgers, and file statutory reports with the IRS and state agencies.
+• Review source documents, invoices, statements, and bills through digital document management systems (DocuSign / Bill.com).
+• Liaise with banks and tax authorities and support desk and field audits.
+• Process payroll, leave, and benefits, and calculate employer contributions.
 
-ТРЕБОВАНИЯ:
-• Высшее экономическое / профильное образование.
-• Отличное владение 1С:Предприятие 8.3, 1С:ЗУП, 1С:Бухгалтерия.
-• Глубокое знание налогового кодекса РФ, ПБУ, расчета НДС и оптимизации налоговых рисков.
-• Опыт успешного прохождения налоговых проверок без штрафных санкций.
+REQUIREMENTS:
+• Bachelor's degree in Accounting, Finance, or a related field.
+• Strong proficiency with QuickBooks Online, Xero, NetSuite, and Gusto.
+• Deep knowledge of US GAAP, IFRS, sales tax, and tax risk mitigation.
+• Track record of successfully supporting audits without penalties.
 
-КЛЮЧЕВЫЕ НАВЫКИ:
-1С:Бухгалтерия 8.3, ОСНО, УСН, Расчет НДС, Налог на прибыль, ФНС, Первичная документация, ЭДО (Диадок / СБИС), 1С:ЗУП, ВЭД.`;
+KEY SKILLS:
+QuickBooks Online, Xero, NetSuite, US GAAP, IFRS, Sales Tax, Income Tax, IRS Compliance, Bill.com, Payroll.`;
   }
 
-  if (r.includes("продаж") || r.includes("sales") || r.includes("менеджер") || r.includes("роп") || r.includes("коммерческ")) {
-    return `ВАКАНСИЯ: ${role}
-КОМПАНИЯ: B2B Сервис и Дистрибуция
-ЛОКАЦИЯ: Москва / РФ | ЗАРПЛАТА: от 110 000 до 250 000 ₽ (% от продаж)
+  if (r.includes("sales") || r.includes("account executive") || r.includes("business development") || r.includes("commercial")) {
+    return `POSITION: ${role}
+COMPANY: Stripe
+LOCATION: San Francisco, CA / Remote | SALARY: $110,000 — $180,000 / year (plus commission)
 
-ОБЯЗАННОСТИ:
-• Привлечение новых B2B-клиентов и развитие существующей клиентской базы компании.
-• Проведение встреч, переговоров на уровне первых лиц (LPR / генеральные директора) и заключение договоров.
-• Ведение всей истории коммуникаций и сделок в CRM-системе (amoCRM / Bitrix24).
-• Выполнение и перевыполнение индивидуального и командного плана продаж и KPI.
-• Контроль поступления оплат и управление дебиторской задолженностью.
+RESPONSIBILITIES:
+• Acquire new B2B customers and grow the existing client base.
+• Run meetings and negotiations with C-level stakeholders and close contracts.
+• Maintain the full communication and deal history in the CRM (Salesforce / HubSpot).
+• Meet and exceed individual and team sales targets and KPIs.
+• Monitor payments and manage accounts receivable.
 
-ТРЕБОВАНИЯ:
-• Подтвержденный успешный опыт личных продаж в сегменте B2B / B2C от 2-х лет.
-• Навыки работы с длинным циклом сделки, холодными и теплыми переговорами.
-• Экспертное владение CRM-системами, воронками продаж и коммерческими презентациями.
-• Грамотная устная и письменная речь, высокий уровень ориентации на финансовый результат.
+REQUIREMENTS:
+• Proven track record of direct B2B / B2C sales experience of 2+ years.
+• Experience with long sales cycles and cold and warm negotiations.
+• Expert command of CRM systems, sales pipelines, and commercial presentations.
+• Strong verbal and written communication skills and a high focus on revenue outcomes.
 
-КЛЮЧЕВЫЕ НАВЫКИ:
-B2B продажи, amoCRM, Bitrix24, Переговоры LPR, Холодные звонки, Воронка продаж, Заключение договоров, Управление дебиторской задолженностью, Выполнение KPI.`;
+KEY SKILLS:
+B2B Sales, Salesforce, HubSpot, C-Level Negotiation, Cold Outreach, Sales Pipeline, Contract Negotiation, Accounts Receivable, KPI Achievement.`;
   }
 
-  if (r.includes("маркетолог") || r.includes("marketing") || r.includes("таргет") || r.includes("директ") || r.includes("pr")) {
-    return `ВАКАНСИЯ: ${role}
-КОМПАНИЯ: Федеральная группа компаний
-ЛОКАЦИЯ: Удаленно / Гибрид | ЗАРПЛАТА: от 100 000 до 170 000 ₽
+  if (r.includes("marketing") || r.includes("growth") || r.includes("paid media") || r.includes("pr")) {
+    return `POSITION: ${role}
+COMPANY: Airbnb
+LOCATION: Remote / Hybrid | SALARY: $100,000 — $150,000 / year
 
-ОБЯЗАННОСТИ:
-• Разработка и реализация комплексной маркетинговой стратегии привлечения целевого трафика и лидов.
-• Запуск, оптимизация и масштабирование рекламных кампаний в Яндекс.Директ, VK Реклама, Telegram Ads.
-• Анализ эффективности каналов по воронке: CPA, CPL, CAC, ROMI, LTV в Яндекс.Метрика и сквозной аналитике.
-• Управление подрядчиками (дизайн, копирайтинг, SEO-оптимизация) и распределение маркетингового бюджета.
-• A/B тестирование посадочных страниц (лендингов) и офферов для роста конверсии.
+RESPONSIBILITIES:
+• Develop and execute a comprehensive marketing strategy to drive qualified traffic and leads.
+• Launch, optimize, and scale advertising campaigns across Google Ads, Meta Ads, and LinkedIn Ads.
+• Analyze channel performance across the funnel: CPA, CPL, CAC, ROMI, and LTV using Google Analytics and attribution tools.
+• Manage vendors (design, copywriting, SEO) and allocate the marketing budget.
+• Run A/B tests on landing pages and offers to improve conversion.
 
-ТРЕБОВАНИЯ:
-• Практический опыт работы в перформанс-маркетинге от 2-х лет с оцифрованными результатами.
-• Глубокие знания Яндекс.Директ, Яндекс.Метрика, сквозной аналитики (Calltouch / Roistat).
-• Умение работать с цифрами, гипотезами и юнит-экономикой.
+REQUIREMENTS:
+• Hands-on performance marketing experience of 2+ years with measurable results.
+• Deep knowledge of Google Ads, Google Analytics, and multi-touch attribution (AppsFlyer / Segment).
+• Ability to work with numbers, hypotheses, and unit economics.
 
-КЛЮЧЕВЫЕ НАВЫКИ:
-Яндекс.Директ, Яндекс.Метрика, Сквозная аналитика, CPL / CPA / ROMI, Управление бюджетом, A/B тестирование, SEO-продвижение, Telegram Ads, Лидогенерация.`;
+KEY SKILLS:
+Google Ads, Google Analytics, Attribution, CPL / CPA / ROMI, Budget Management, A/B Testing, SEO, LinkedIn Ads, Lead Generation.`;
   }
 
-  if (r.includes("юрист") || r.includes("право") || r.includes("legal") || r.includes("адвокат")) {
-    return `ВАКАНСИЯ: ${role}
-КОМПАНИЯ: Холдинговая компания
-ЛОКАЦИЯ: Москва / Гибрид | ЗАРПЛАТА: от 110 000 до 160 000 ₽
+  if (r.includes("legal") || r.includes("counsel") || r.includes("attorney") || r.includes("lawyer")) {
+    return `POSITION: ${role}
+COMPANY: JPMorgan Chase
+LOCATION: New York, NY / Hybrid | SALARY: $110,000 — $160,000 / year
 
-ОБЯЗАННОСТИ:
-• Комплексное правовое сопровождение хозяйственной и коммерческой деятельности организации.
-• Договорная работа: разработка, правовая экспертиза и согласование договоров (поставка, подряд, аренда, услуги).
-• Претензионно-исковая работа, представление интересов компании в арбитражных судах и судах общей юрисдикции.
-• Правовой аудит сделок, минимизация юридических и финансовых рисков бизнеса.
-• Взаимодействие с государственными контролирующими органами (ФАС, Роспотребнадзор, Росреестр).
+RESPONSIBILITIES:
+• Provide comprehensive legal support for the company's commercial and operational activities.
+• Draft, review, and negotiate contracts (supply, services, lease, and vendor agreements).
+• Manage pre-litigation and litigation matters and represent the company in arbitration and courts.
+• Conduct legal due diligence on transactions and minimize legal and financial risk.
+• Liaise with government regulators (SEC, FTC, state agencies).
 
-ТРЕБОВАНИЯ:
-• Высшее юридическое образование (гражданско-правовая специализация).
-• Опыт ведения судебных споров в арбитраже от 3-х лет с высоким процентом выигранных дел.
-• Отличное знание ГК РФ, АПК РФ, КонсультантПлюс / Гарант.
+REQUIREMENTS:
+• Juris Doctor (JD) or equivalent legal degree.
+• 3+ years of litigation and arbitration experience with a strong win rate.
+• Strong knowledge of US contract law, commercial law, and Westlaw / LexisNexis.
 
-КЛЮЧЕВЫЕ НАВЫКИ:
-Договорное право, Арбитражный процесс, Претензионная работа, КонсультантПлюс, Правовой аудит, Минимизация юридических рисков, ФАС, Защита интересов бизнеса.`;
+KEY SKILLS:
+Contract Law, Arbitration, Litigation, Westlaw, Legal Due Diligence, Risk Mitigation, SEC Compliance, Business Advocacy.`;
   }
 
-  if (r.includes("актер") || r.includes("актрис") || r.includes("театр") || r.includes("кино") || r.includes("actor")) {
-    return `ВАКАНСИЯ: ${role}
-КОМПАНИЯ: Киностудия / Театральное объединение
-ЛОКАЦИЯ: Москва / Санкт-Петербург
+  if (r.includes("actor") || r.includes("actress") || r.includes("theater") || r.includes("film")) {
+    return `POSITION: ${role}
+COMPANY: Independent Film Studio / Theater Company
+LOCATION: New York, NY / Los Angeles, CA
 
-ОБЯЗАННОСТИ:
-• Участие в репетициях и съемках художественных фильмов, сериалов, рекламных и театральных проектов.
-• Создание сценического образа, читка сценария и детальный разбор роли с режиссером.
-• Озвучивание, дубляж и работа в студии звукозаписи.
-• Прохождение кастингов, актерских проб и читок с партнерами по площадке.
-• Соблюдение съемочного графика и требований техники безопасности.
+RESPONSIBILITIES:
+• Participate in rehearsals and shoots for feature films, series, commercials, and theater productions.
+• Build the stage character, read the script, and break down the role in detail with the director.
+• Perform voice-over, dubbing, and studio recording work.
+• Attend castings, auditions, and read-throughs with scene partners.
+• Follow the shooting schedule and on-set safety requirements.
 
-ТРЕБОВАНИЯ:
-• Высшее или среднее профильное актерское образование (ВГИК, ГИТИС, ТИ им. Щукина, ВТУ им. Щепкина, Школа-студия МХАТ).
-• Отличная дикция, сценическая речь и пластическая выразительность.
-• Опыт съемок в кино или работы в репертуарном театре.
-• Готовность к импровизации, высокая эмоциональная отдача и самодисциплина.
+REQUIREMENTS:
+• Bachelor's or conservatory degree in acting (Juilliard, NYU Tisch, RADA, LAMDA).
+• Excellent diction, stage speech, and physical expressiveness.
+• Experience in film or repertory theater.
+• Willingness to improvise, high emotional availability, and self-discipline.
 
-КЛЮЧЕВЫЕ НАВЫКИ:
-Сценическая речь, Работа на камеру, Сценическое движение, Импровизация, Озвучивание и дубляж, Чтение с листа, Драматическое мастерство, Анализ сценария, Пластическая выразительность, Взаимодействие с режиссером.`;
+KEY SKILLS:
+Stage Speech, On-Camera Acting, Stage Movement, Improvisation, Voice-Over and Dubbing, Cold Reading, Dramatic Technique, Script Analysis, Physical Expressiveness, Director Collaboration.`;
   }
 
-  if (r.includes("учител") || r.includes("преподават") || r.includes("педагог") || r.includes("репетитор") || r.includes("teacher")) {
-    return `ВАКАНСИЯ: ${role}
-КОМПАНИЯ: Общеобразовательная школа / Академический лицей
-ЛОКАЦИЯ: Москва / РФ
+  if (r.includes("teacher") || r.includes("instructor") || r.includes("educator") || r.includes("tutor")) {
+    return `POSITION: ${role}
+COMPANY: Public School District / Academic Charter Network
+LOCATION: San Francisco, CA / Remote
 
-ОБЯЗАННОСТИ:
-• Проведение уроков и элективных курсов в соответствии со стандартами ФГОС.
-• Качественная подготовка учащихся к сдаче ОГЭ и ЕГЭ с высоким средним баллом.
-• Разработка поурочных планов, методических материалов и проверочных работ.
-• Ведение электронного журнала (МЭШ / ЭлЖур) и учет успеваемости.
-• Взаимодействие с родителями и классное руководство.
+RESPONSIBILITIES:
+• Deliver lessons and elective courses in line with Common Core standards.
+• Prepare students for SAT and ACT exams with strong average scores.
+• Develop lesson plans, instructional materials, and assessments.
+• Maintain the digital gradebook (Google Classroom / PowerSchool) and track student progress.
+• Communicate with parents and serve as a homeroom advisor.
 
-ТРЕБОВАНИЯ:
-• Высшее педагогическое образование по профилю.
-• Глубокое знание предметной области и стандартов ФГОС.
-• Успешный опыт подготовки выпускников к ОГЭ и ЕГЭ.
-• Владение интерактивными методиками преподавания и цифровыми сервисами.
+REQUIREMENTS:
+• Bachelor's degree in Education or a related field.
+• Deep subject-matter knowledge and familiarity with Common Core standards.
+• Proven experience preparing students for SAT and ACT exams.
+• Proficiency with interactive teaching methods and digital tools.
 
-КЛЮЧЕВЫЕ НАВЫКИ:
-ФГОС, Подготовка к ОГЭ и ЕГЭ, Методика преподавания, Электронный журнал (МЭШ/ЭлЖур), Классное руководство, Индивидуальный подход, Цифровая грамотность, Педагогика, Проверка контрольных работ, Мотивация учащихся.`;
+KEY SKILLS:
+Common Core, SAT and ACT Prep, Instructional Design, Google Classroom, Homeroom Advising, Differentiated Instruction, Digital Literacy, Pedagogy, Assessment, Student Motivation.`;
   }
 
-  if (r.includes("инженер") || r.includes("гип") || r.includes("сапр") || r.includes("проектировщик")) {
-    return `ВАКАНСИЯ: ${role}
-КОМПАНИЯ: Проектно-инжиниринговый холдинг
-ЛОКАЦИЯ: Москва / РФ
+  if (r.includes("engineer") || r.includes("cad") || r.includes("designer") || r.includes("architect")) {
+    return `POSITION: ${role}
+COMPANY: Global Engineering & Construction Group
+LOCATION: San Francisco, CA / Remote
 
-ОБЯЗАННОСТИ:
-• Разработка и согласование проектной и рабочей документации по разделам проектов.
-• Выполнение чертежей и 3D-моделей в САПР (AutoCAD, Компас-3D, SolidWorks, Revit).
-• Успешная защита проектных решений в Главгосэкспертизе и Мосгосэкспертизе.
-• Авторский надзор на объектах строительства и контроль соответствия нормам ГОСТ и СНиП.
-• Взаимодействие со смежными отделами, заказчиками и субподрядчиками.
+RESPONSIBILITIES:
+• Develop and coordinate design and construction documentation across project disciplines.
+• Produce drawings and 3D models in CAD (AutoCAD, SolidWorks, Revit).
+• Present and defend design solutions during building permit and plan review.
+• Provide construction administration and field supervision, ensuring compliance with ISO and OSHA standards.
+• Coordinate with adjacent teams, clients, and subcontractors.
 
-ТРЕБОВАНИЯ:
-• Высшее профильное инженерно-техническое или строительное образование.
-• Уверенное владение AutoCAD, Компас-3D, SolidWorks, нормами ЕСКД и СПДС.
-• Опыт прохождения государственной экспертизы проектной документации.
-• Знание ГОСТ, СНиП, СП и регламентов промышленной безопасности.
+REQUIREMENTS:
+• Bachelor's degree in Engineering, Construction, or a related technical field.
+• Strong proficiency with AutoCAD, SolidWorks, Revit, and ASME/ISO drafting standards.
+• Experience supporting municipal plan review and permitting.
+• Knowledge of ISO, OSHA, and industrial safety regulations.
 
-КЛЮЧЕВЫЕ НАВЫКИ:
-AutoCAD, Компас-3D, SolidWorks, ЕСКД, СПДС, Главгосэкспертиза, ГОСТ, СНиП, Авторский надзор, ПТО.`;
+KEY SKILLS:
+AutoCAD, SolidWorks, Revit, ASME Standards, ISO, Permit Review, OSHA, Construction Administration, Project Coordination.`;
   }
 
   // Universal fallback for any profession
-  return `ВАКАНСИЯ: ${role}
-КОМПАНИЯ: Динамично развивающаяся компания
-ЛОКАЦИЯ: Москва / РФ | ЗАРПЛАТА: Рыночный уровень
+  return `POSITION: ${role}
+COMPANY: Fast-growing technology company
+LOCATION: San Francisco, CA / Remote | SALARY: Market rate
 
-ОБЯЗАННОСТИ:
-• Выполнение ключевых производственных и операционных задач по профилю «${role}».
-• Оптимизация рабочих процессов, снижение издержек и повышение качества конечного результата.
-• Взаимодействие со смежными отделами, клиентами и партнерами компании.
-• Соблюдение установленных регламентов, стандартов качества и нормативных требований.
-• Контроль сроков выполнения поставленных задач и ведение необходимой отчетной документации.
+RESPONSIBILITIES:
+• Execute core operational and production tasks for the ${role} role.
+• Optimize workflows, reduce costs, and improve the quality of the final result.
+• Collaborate with adjacent teams, customers, and company partners.
+• Follow established processes, quality standards, and regulatory requirements.
+• Track deadlines and maintain the required reporting documentation.
 
-ТРЕБОВАНИЯ:
-• Релевантный практический опыт работы на аналогичной должности от 2-х лет.
-• Знание специализированных профессиональных инструментов, регламентов и нормативной базы.
-• Высокий уровень ответственности, организованности и ориентации на результат.
-• Умение работать в команде и оперативно решать нестандартные рабочие задачи.
+REQUIREMENTS:
+• Relevant hands-on experience in a similar role of 2+ years.
+• Knowledge of specialized professional tools, processes, and regulations.
+• A high level of ownership, organization, and results orientation.
+• Ability to work in a team and solve non-standard problems quickly.
 
-КЛЮЧЕВЫЕ НАВЫКИ:
-Профессиональные стандарты, Оптимизация процессов, Контроль качества, Деловая коммуникация, Соблюдение регламентов, Отчетность, Тайм-менеджмент, Работа на результат.`;
+KEY SKILLS:
+Professional Standards, Process Optimization, Quality Control, Business Communication, Compliance, Reporting, Time Management, Results Orientation.`;
 }

@@ -38,14 +38,14 @@ export function HhCopyModal({ open, onOpenChange, resumeText }: HhCopyModalProps
         <DialogHeader>
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400 font-bold text-xs shrink-0">
-              hh
+              in
             </div>
             <div>
               <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
-                Умное копирование для HeadHunter (hh.ru)
+                Smart copy for LinkedIn
               </DialogTitle>
               <DialogDescription className="text-xs sm:text-sm text-muted-foreground">
-                Резюме разбито на 3 блока в точном соответствии с полями формы на hh.ru
+                Your resume is split into 3 blocks that match the fields on your LinkedIn profile
               </DialogDescription>
             </div>
           </div>
@@ -56,7 +56,7 @@ export function HhCopyModal({ open, onOpenChange, resumeText }: HhCopyModalProps
           <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-300 flex items-start gap-2.5">
             <Sparkles className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
             <div className="leading-relaxed">
-              <strong>Почему это важно:</strong> Алгоритмы поиска кандидатов HeadHunter отдельно индексируют блоки <em>«Опыт работы»</em>, <em>«О себе»</em> и облако <em>«Ключевые навыки»</em>. Вставьте эти блоки в соответствующие поля на hh.ru, чтобы поднять анкету в топ выдачи рекрутеров.
+              <strong>Why this matters:</strong> LinkedIn recruiter search indexes the <em>Experience</em>, <em>About</em> and <em>Skills</em> sections separately. Paste these blocks into the matching fields on your LinkedIn profile to rank higher in recruiter search results.
             </div>
           </div>
 
@@ -65,7 +65,7 @@ export function HhCopyModal({ open, onOpenChange, resumeText }: HhCopyModalProps
             <div className="flex items-center justify-between">
               <span className="font-bold text-foreground flex items-center gap-1.5">
                 <FileText className="w-4 h-4 text-primary" />
-                1. Блок «Опыт работы» (Обязанности и оцифрованные достижения)
+                1. Experience block (responsibilities and quantified achievements)
               </span>
               <Button
                 size="sm"
@@ -76,18 +76,18 @@ export function HhCopyModal({ open, onOpenChange, resumeText }: HhCopyModalProps
                 {copiedSection === "exp" ? (
                   <>
                     <Check className="w-3.5 h-3.5 mr-1" />
-                    Скопировано!
+                    Copied!
                   </>
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5 mr-1" />
-                    Скопировать для опыта
+                    Copy experience
                   </>
                 )}
               </Button>
             </div>
             <p className="text-xs text-muted-foreground">
-              Вставьте в поле «Обязанности» у последнего места работы на hh.ru:
+              Paste into the "Description" field of your most recent role on LinkedIn:
             </p>
             <Textarea
               readOnly
@@ -102,7 +102,7 @@ export function HhCopyModal({ open, onOpenChange, resumeText }: HhCopyModalProps
             <div className="flex items-center justify-between">
               <span className="font-bold text-foreground flex items-center gap-1.5">
                 <UserCheck className="w-4 h-4 text-amber-400" />
-                2. Блок «О себе» (Summary)
+                2. About block (Summary)
               </span>
               <Button
                 size="sm"
@@ -113,18 +113,18 @@ export function HhCopyModal({ open, onOpenChange, resumeText }: HhCopyModalProps
                 {copiedSection === "summary" ? (
                   <>
                     <Check className="w-3.5 h-3.5 mr-1" />
-                    Скопировано!
+                    Copied!
                   </>
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5 mr-1" />
-                    Скопировать блок «О себе»
+                    Copy About block
                   </>
                 )}
               </Button>
             </div>
             <p className="text-xs text-muted-foreground">
-              Вставьте в графу «О себе» внизу резюме на hh.ru:
+              Paste into the "About" section of your LinkedIn profile:
             </p>
             <Textarea
               readOnly
@@ -139,7 +139,7 @@ export function HhCopyModal({ open, onOpenChange, resumeText }: HhCopyModalProps
             <div className="flex items-center justify-between">
               <span className="font-bold text-foreground flex items-center gap-1.5">
                 <Award className="w-4 h-4 text-emerald-400" />
-                3. Блок «Ключевые навыки» (Теги для поиска рекрутеров)
+                3. Skills block (tags for recruiter search)
               </span>
               <Button
                 size="sm"
@@ -150,18 +150,18 @@ export function HhCopyModal({ open, onOpenChange, resumeText }: HhCopyModalProps
                 {copiedSection === "skills" ? (
                   <>
                     <Check className="w-3.5 h-3.5 mr-1" />
-                    Скопировано!
+                    Copied!
                   </>
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5 mr-1" />
-                    Скопировать теги навыков
+                    Copy skill tags
                   </>
                 )}
               </Button>
             </div>
             <p className="text-xs text-muted-foreground">
-              Вставьте в поле «Ключевые навыки» на hh.ru (слова через запятую превратятся в поисковые теги):
+              Paste into the "Skills" field on LinkedIn (comma-separated words become searchable tags):
             </p>
             <Textarea
               readOnly
@@ -179,16 +179,16 @@ export function HhCopyModal({ open, onOpenChange, resumeText }: HhCopyModalProps
             onClick={() => onOpenChange(false)}
             className="text-xs cursor-pointer text-muted-foreground"
           >
-            Закрыть
+            Close
           </Button>
 
           <Button
             size="sm"
-            onClick={() => window.open("https://hh.ru/applicant/resumes", "_blank")}
+            onClick={() => window.open("https://www.linkedin.com/in/", "_blank")}
             className="bg-red-600 hover:bg-red-500 text-white text-xs font-bold shadow-md shadow-red-500/20 cursor-pointer flex items-center gap-1.5"
           >
             <ExternalLink className="w-3.5 h-3.5" />
-            Открыть мои резюме на hh.ru
+            Open my LinkedIn profile
           </Button>
         </div>
       </DialogContent>

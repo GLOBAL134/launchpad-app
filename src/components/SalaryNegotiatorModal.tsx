@@ -61,8 +61,8 @@ export function SalaryNegotiatorModal({
   defaultOfferedSalary,
   onToast,
 }: SalaryNegotiatorModalProps) {
-  const [offered, setOffered] = useState<string>("180 000");
-  const [target, setTarget] = useState<string>("215 000");
+  const [offered, setOffered] = useState<string>("12,000");
+  const [target, setTarget] = useState<string>("14,400");
   const [activeTab, setActiveTab] = useState<"telegram" | "call">("telegram");
 
   const [isLoading, setIsLoading] = useState(false);
@@ -75,12 +75,12 @@ export function SalaryNegotiatorModal({
       const num =
         typeof defaultOfferedSalary === "number"
           ? defaultOfferedSalary
-          : parseInt(String(defaultOfferedSalary).replace(/\D/g, ""), 10) || 180000;
-      setOffered(num.toLocaleString("ru-RU"));
-      setTarget(Math.round(num * 1.2).toLocaleString("ru-RU"));
+          : parseInt(String(defaultOfferedSalary).replace(/\D/g, ""), 10) || 12000;
+      setOffered(num.toLocaleString("en-US"));
+      setTarget(Math.round(num * 1.2).toLocaleString("en-US"));
     } else {
-      setOffered("180 000");
-      setTarget("215 000");
+      setOffered("12,000");
+      setTarget("14,400");
     }
   }, [defaultOfferedSalary, open]);
 
@@ -94,50 +94,50 @@ export function SalaryNegotiatorModal({
   const handleGenerateScript = async () => {
     setIsLoading(true);
 
-    const systemPrompt = `Ты элитный хэдхантер и ментор по компенсациям топ-специалистов. Твоя задача — подготовить кандидата к торгу по зарплате для позиции «${positionName}» в компании «${companyName}».
-Предложенная ставка работодателя: ${offered} руб.
-Желаемая ставка кандидата (+20–25%): ${target} руб.
+    const systemPrompt = `You are an elite headhunter and compensation mentor for top specialists. Your task is to prepare the candidate for a salary negotiation for the "${positionName}" position at "${companyName}".
+Employer's offered rate: $${offered} per month.
+Candidate's desired rate (+20–25%): $${target} per month.
 
-На основе резюме кандидата:
-1. Сформируй 3 ЖЕЛЕЗОБЕТОННЫХ АРГУМЕНТА на основе оцифрованных метрик из опыта кандидата (окупаемость, оптимизация процессов, экономия времени руководства, закрытие сложных участков).
-2. Напиши ГОТОВЫЙ СКРИПТ СООБЩЕНИЯ ДЛЯ HR В TELEGRAM / EMAIL с вежливым, но уверенным обоснованием повышения оффера на +20-25%.
-3. Напиши КРАТКИЙ СКРИПТ ДЛЯ ЗВОНКА/ИНТЕРВЬЮ.
+Based on the candidate's resume:
+1. Build 3 IRONCLAD ARGUMENTS based on quantified metrics from the candidate's experience (ROI, process optimization, time savings for leadership, handling complex areas).
+2. Write a READY-TO-SEND MESSAGE SCRIPT FOR HR ON TELEGRAM / EMAIL with a polite but confident justification for raising the offer by +20-25%.
+3. Write a SHORT SCRIPT FOR A CALL/INTERVIEW.
 
-Отвечай СТРОГО в формате валидного JSON (без markdown-оберток):
+Respond STRICTLY in valid JSON format (no markdown wrappers):
 {
   "arguments": [
     {
       "id": 1,
-      "title": "Окупаемость инвестиций и оцифрованный результат",
-      "description": "Детальный аргумент с конкретными цифрами и метриками из резюме...",
-      "metricTag": "+30% к эффективности"
+      "title": "Return on investment and quantified results",
+      "description": "Detailed argument with specific numbers and metrics from the resume...",
+      "metricTag": "+30% efficiency"
     },
     {
       "id": 2,
-      "title": "Автономия и экономия ресурсов руководства",
+      "title": "Autonomy and savings on leadership resources",
       "description": "...",
-      "metricTag": "Экономия 20ч/мес"
+      "metricTag": "Saves 20h/month"
     },
     {
       "id": 3,
-      "title": "Готовность зафиксировать повышенные KPI",
+      "title": "Willingness to commit to elevated KPIs during probation",
       "description": "...",
-      "metricTag": "100% гарантия KPI"
+      "metricTag": "100% KPI commitment"
     }
   ],
-  "telegramScript": "Готовое сообщение для HR...",
-  "callScript": "Готовый скрипт для звонка..."
+  "telegramScript": "Ready-to-send message for HR...",
+  "callScript": "Ready-to-use call script..."
 }`;
 
-    const userPrompt = `КОМПАНИЯ: ${companyName}
-ДОЛЖНОСТЬ: ${positionName}
-БАЗОВАЯ СТАВКА: ${offered} ₽
-ЦЕЛЕВАЯ СТАВКА: ${target} ₽
+    const userPrompt = `COMPANY: ${companyName}
+POSITION: ${positionName}
+BASE RATE: $${offered}
+TARGET RATE: $${target}
 
-РЕЗЮМЕ КАНДИДАТА:
+CANDIDATE RESUME:
 ${resumeText.slice(0, 1600)}
 
-Сформируй 3 железобетонных аргумента и готовые скрипты ответов в формате JSON.`;
+Generate 3 ironclad arguments and ready-to-use response scripts in JSON format.`;
 
     try {
       const res = await callAI({
@@ -149,7 +149,7 @@ ${resumeText.slice(0, 1600)}
 
       const parsed = parseSalaryResponse(res.text, companyName, positionName, offered, target);
       setNegotiationData(parsed);
-      onToast("✓ Зарплатный торг и аргументы успешно сформированы!");
+      onToast("✓ Salary negotiation arguments generated successfully!");
     } catch (err) {
       console.warn("Salary negotiator AI error:", err);
       setNegotiationData(getFallbackSalaryData(companyName, positionName, offered, target));
@@ -161,7 +161,7 @@ ${resumeText.slice(0, 1600)}
   const handleCopyScript = (text: string, key: string) => {
     navigator.clipboard.writeText(text);
     setCopiedKey(key);
-    onToast("✓ Готовый ответ для HR скопирован в буфер обмена!");
+    onToast("✓ Ready-to-send HR response copied to clipboard!");
     setTimeout(() => setCopiedKey(null), 2500);
   };
 
@@ -181,7 +181,7 @@ ${resumeText.slice(0, 1600)}
               </div>
               <div>
                 <DialogTitle className="text-base sm:text-lg font-bold text-foreground flex items-center gap-2">
-                  <span>💰 Торг по зарплате (+20%)</span>
+                  <span>💰 Salary negotiation (+20%)</span>
                   <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
                     +20–25% Boost
                   </span>
@@ -208,7 +208,7 @@ ${resumeText.slice(0, 1600)}
                 className="h-8 text-xs border-border/80 hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer flex items-center gap-1.5 shrink-0"
               >
                 <RefreshCw className="w-3 h-3" />
-                <span>Обновить</span>
+                <span>Refresh</span>
               </Button>
             )}
           </div>
@@ -221,7 +221,7 @@ ${resumeText.slice(0, 1600)}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-semibold text-muted-foreground block mb-1">
-                  Предложение работодателя / Базовый оклад:
+                  Employer offer / Base salary:
                 </label>
                 <div className="relative">
                   <Input
@@ -230,34 +230,34 @@ ${resumeText.slice(0, 1600)}
                       setOffered(e.target.value);
                       const num = parseInt(e.target.value.replace(/\D/g, ""), 10);
                       if (num) {
-                        setTarget(Math.round(num * 1.2).toLocaleString("ru-RU"));
+                        setTarget(Math.round(num * 1.2).toLocaleString("en-US"));
                       }
                     }}
-                    placeholder="180 000"
+                    placeholder="12,000"
                     className="text-xs font-mono pr-8 bg-background/80"
                   />
                   <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground text-xs font-bold">
-                    ₽
+                    $
                   </span>
                 </div>
               </div>
 
               <div>
                 <label className="text-xs font-semibold text-emerald-400 block mb-1 flex items-center justify-between">
-                  <span>Желаемая сумма (+20% к офферу):</span>
+                  <span>Desired amount (+20% over offer):</span>
                   <span className="text-xs bg-emerald-500/20 px-1.5 py-0.5 rounded font-bold text-emerald-300">
-                    Цель торга
+                    Negotiation target
                   </span>
                 </label>
                 <div className="relative">
                   <Input
                     value={target}
                     onChange={(e) => setTarget(e.target.value)}
-                    placeholder="215 000"
+                    placeholder="14,400"
                     className="text-xs font-mono pr-8 border-emerald-500/40 text-emerald-300 bg-emerald-500/5 font-bold"
                   />
                   <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-emerald-400 text-xs font-bold">
-                    ₽
+                    $
                   </span>
                 </div>
               </div>
@@ -266,15 +266,14 @@ ${resumeText.slice(0, 1600)}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
               <span className="text-xs text-muted-foreground flex items-center gap-1.5">
                 <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
-                Прибавка в год:{" "}
+                Annual increase:{" "}
                 <strong className="text-foreground font-mono">
-                  +
+                  +$
                   {(
                     (parseInt(target.replace(/\D/g, "") || "0", 10) -
                       parseInt(offered.replace(/\D/g, "") || "0", 10)) *
                     12
-                  ).toLocaleString("ru-RU")}{" "}
-                  ₽
+                  ).toLocaleString("en-US")}
                 </strong>
               </span>
 
@@ -287,12 +286,12 @@ ${resumeText.slice(0, 1600)}
                 {isLoading ? (
                   <>
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    ИИ формирует торг...
+                    AI is building your negotiation...
                   </>
                 ) : (
                   <>
                     <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                    Пересчитать аргументы
+                    Recalculate arguments
                   </>
                 )}
               </Button>
@@ -307,10 +306,10 @@ ${resumeText.slice(0, 1600)}
               </div>
               <div className="space-y-1">
                 <h4 className="font-bold text-sm text-foreground">
-                  ИИ рассчитывает аргументы на основе ваших оцифрованных метрик...
+                  AI is calculating arguments based on your quantified metrics...
                 </h4>
                 <p className="text-xs text-muted-foreground max-w-md mx-auto">
-                  Формулируем 3 железобетонных довода и дипломатичный скрипт для HR, обосновывающий +20–25% к окладу.
+                  We are crafting 3 ironclad points and a diplomatic script for HR that justifies a +20–25% salary increase.
                 </p>
               </div>
             </div>
@@ -318,10 +317,10 @@ ${resumeText.slice(0, 1600)}
             <div className="p-6 border border-dashed border-border rounded-xl text-center space-y-2 text-muted-foreground">
               <DollarSign className="w-8 h-8 text-emerald-400 mx-auto opacity-70" />
               <div className="font-semibold text-foreground text-sm">
-                Готовы получить на 20% больше уже на старте?
+                Ready to earn 20% more right from the start?
               </div>
               <p className="text-xs max-w-md mx-auto leading-relaxed">
-                85% работодателей закладывают запас в бюджет вакансии на переговоры. Нажмите «Пересчитать аргументы», чтобы получить дипломатичный ответ.
+                85% of employers build negotiation room into the role&apos;s budget. Click &quot;Recalculate arguments&quot; to get a diplomatic response.
               </p>
             </div>
           ) : (
@@ -331,10 +330,10 @@ ${resumeText.slice(0, 1600)}
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-xs uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                     <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                    <span>3 железобетонных аргумента для повышения оффера:</span>
+                    <span>3 ironclad arguments to increase the offer:</span>
                   </h4>
                   <span className="text-xs text-emerald-400 font-semibold bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full">
-                    На основе вашего резюме
+                    Based on your resume
                   </span>
                 </div>
 
@@ -372,7 +371,7 @@ ${resumeText.slice(0, 1600)}
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-xs uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
                     <MessageSquare className="w-4 h-4 text-primary" />
-                    <span>Готовый скрипт ответа для HR:</span>
+                    <span>Ready-to-send response script for HR:</span>
                   </h4>
                   <Button
                     size="sm"
@@ -386,8 +385,8 @@ ${resumeText.slice(0, 1600)}
                     )}
                     <span>
                       {copiedKey === "top"
-                        ? "Скопировано в буфер!"
-                        : "📋 Скопировать готовый ответ для HR"}
+                        ? "Copied to clipboard!"
+                        : "📋 Copy ready-to-send HR response"}
                     </span>
                   </Button>
                 </div>
@@ -399,14 +398,14 @@ ${resumeText.slice(0, 1600)}
                       className="text-xs flex items-center gap-1.5 cursor-pointer font-semibold"
                     >
                       <MessageSquare className="w-3.5 h-3.5 text-primary" />
-                      <span>Сообщение в Telegram / Email</span>
+                      <span>Telegram / Email message</span>
                     </TabsTrigger>
                     <TabsTrigger
                       value="call"
                       className="text-xs flex items-center gap-1.5 cursor-pointer font-semibold"
                     >
                       <PhoneCall className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>Скрипт для звонка / Интервью</span>
+                      <span>Call / Interview script</span>
                     </TabsTrigger>
                   </TabsList>
 
@@ -435,7 +434,7 @@ ${resumeText.slice(0, 1600)}
             onClick={() => onOpenChange(false)}
             className="text-xs cursor-pointer text-muted-foreground"
           >
-            Закрыть
+            Close
           </Button>
 
           {negotiationData && (
@@ -451,8 +450,8 @@ ${resumeText.slice(0, 1600)}
               )}
               <span>
                 {copiedKey === "footer"
-                  ? "Скопировано в буфер!"
-                  : "📋 Скопировать готовый ответ для HR"}
+                  ? "Copied to clipboard!"
+                  : "📋 Copy ready-to-send HR response"}
               </span>
             </Button>
           )}
@@ -480,9 +479,9 @@ function parseSalaryResponse(
         return {
           arguments: parsed.arguments.slice(0, 3).map((a: any, idx: number) => ({
             id: a.id || idx + 1,
-            title: a.title || `Аргумент #${idx + 1}`,
+            title: a.title || `Argument #${idx + 1}`,
             description: a.description || "",
-            metricTag: a.metricTag || "+20% ценности",
+            metricTag: a.metricTag || "+20% value",
           })),
           telegramScript: parsed.telegramScript || getFallbackTelegramScript(company, position, target),
           callScript: parsed.callScript || getFallbackCallScript(company, position, target),
@@ -508,21 +507,21 @@ function getFallbackSalaryData(
     arguments: [
       {
         id: 1,
-        title: "Окупаемость инвестиций и оцифрованный финансовый эффект",
-        description: `На предыдущих проектах оптимизация рабочих процессов позволила сократить временные издержки на 30%+ и исключить финансовые риски. Повышение ставки на 20% полностью окупается в первый квартал за счёт предотвращения ошибок и скорости решения задач.`,
-        metricTag: "+30% к эффективности",
+        title: "Return on investment and quantified financial impact",
+        description: `On previous projects, process optimization reduced time costs by 30%+ and eliminated financial risks. A 20% rate increase fully pays for itself in the first quarter through error prevention and faster problem-solving.`,
+        metricTag: "+30% efficiency",
       },
       {
         id: 2,
-        title: "Полная автономия и экономия времени руководства",
-        description: `Глубокая экспертиза в профильном стеке позволяет включиться в боевые задачи со второй недели без многомесячного обучения, экономя от 15 до 20 часов времени руководства ${company} ежемесячно.`,
-        metricTag: "Экономия 20ч/мес",
+        title: "Full autonomy and time savings for leadership",
+        description: `Deep expertise in the relevant stack means I can contribute to production work from week two without months of onboarding, saving the ${company} leadership team 15 to 20 hours per month.`,
+        metricTag: "Saves 20h/month",
       },
       {
         id: 3,
-        title: "Готовность зафиксировать повышенные KPI на испытательный срок",
-        description: `Кандидат берет на себя наиболее ответственные участки в ${company} и соглашается привязать повышенную компенсацию к прозрачным измеримым бизнес-результатам.`,
-        metricTag: "100% привязка к KPI",
+        title: "Willingness to commit to elevated KPIs during probation",
+        description: `The candidate takes on the most critical areas at ${company} and agrees to tie the higher compensation to transparent, measurable business outcomes.`,
+        metricTag: "100% tied to KPIs",
       },
     ],
     telegramScript: getFallbackTelegramScript(company, position, target),
@@ -531,15 +530,15 @@ function getFallbackSalaryData(
 }
 
 function getFallbackTelegramScript(company: string, position: string, target: string): string {
-  return `Здравствуйте! Большое спасибо за оффер на позицию «${position}» и доверие к моему профессиональному уровню. Мне очень импонируют задачи компании ${company} и ваш подход к качеству — я искренне заинтересован в сотрудничестве и готов сразу включиться в ключевые проекты.
+  return `Hello! Thank you very much for the offer for the "${position}" role and for trusting my professional level. I really admire ${company}'s mission and your approach to quality — I am genuinely excited about working together and ready to dive into key projects right away.
 
-Внимательно изучил предложенные условия. С учётом масштаба стоящих передо мной задач, а также моего практического опыта в оптимизации рабочих процессов (где удавалось повысить операционную эффективность на 30%+), для меня был бы комфортен фиксированный доход на уровне ${target} руб. на руки.
+I have carefully reviewed the proposed terms. Given the scope of the challenges ahead and my hands-on experience optimizing workflows (where I have improved operational efficiency by 30%+), a fixed compensation of $${target} per month would be comfortable for me.
 
-При таком уровне компенсации я готов зафиксировать повышенные KPI на испытательный срок и взять на себя наиболее сложные участки. Подскажите, есть ли у компании возможность согласовать эту планку?
+At that level of compensation, I am ready to commit to elevated KPIs during probation and take on the most complex areas. Could you let me know whether the company can approve this level?
 
-В любом случае очень ценю наш диалог и открыт к обсуждению структуры предложения!`;
+Either way, I truly value our conversation and am open to discussing the structure of the offer!`;
 }
 
 function getFallbackCallScript(company: string, position: string, target: string): string {
-  return `«Я внимательно проанализировал объем задач на позиции «${position}» и вижу, как могу принести компании ощутимый результат уже в первые месяцы за счет оптимизации процессов. Чтобы мы оба были на 100% довольны условиями, готов ли бизнес рассмотреть планку ${target} руб. net? С моей стороны гарантирую полную отдачу, закрытие задач без микроменеджмента и выполнение всех ключевых KPI».`;
+  return `"I have carefully analyzed the scope of work for the "${position}" role and I can see how I would deliver tangible results for the company in the first months through process optimization. So that we are both fully satisfied with the terms, would the business be open to considering $${target} net? On my side, I guarantee full commitment, completing tasks without micromanagement, and meeting all key KPIs."`;
 }

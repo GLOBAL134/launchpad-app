@@ -21,26 +21,24 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { SEO_RESUME_EXAMPLES, ResumeCategory } from "@/data/seo-resume-examples";
-import { useApp } from "@/context/AppContext";
 
 export default function ExamplesCatalogPage() {
-  const { lang, setLang } = useApp();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<ResumeCategory>("all");
 
-  const categories: { id: ResumeCategory; labelRu: string; labelEn: string; icon: string }[] = [
-    { id: "all", labelRu: "Все сферы", labelEn: "All Fields", icon: "✨" },
-    { id: "sales", labelRu: "Продажи и Коммерция", labelEn: "Sales & Commercial", icon: "📈" },
-    { id: "marketing", labelRu: "Маркетинг и PR", labelEn: "Marketing & PR", icon: "🎯" },
-    { id: "finance_legal", labelRu: "Финансы, Бухгалтерия и Юристы", labelEn: "Finance, Accounting & Legal", icon: "💼" },
-    { id: "management_hr_logistics", labelRu: "Управление, HR и Логистика", labelEn: "Management, HR & Logistics", icon: "🚛" },
-    { id: "it", labelRu: "IT и Разработка", labelEn: "IT & Software Engineering", icon: "💻" },
+  const categories: { id: ResumeCategory; label: string; icon: string }[] = [
+    { id: "all", label: "All Fields", icon: "✨" },
+    { id: "sales", label: "Sales & Commercial", icon: "📈" },
+    { id: "marketing", label: "Marketing & PR", icon: "🎯" },
+    { id: "finance_legal", label: "Finance, Accounting & Legal", icon: "💼" },
+    { id: "management_hr_logistics", label: "Management, HR & Logistics", icon: "🚛" },
+    { id: "it", label: "IT & Software Engineering", icon: "💻" },
   ];
 
   const filtered = SEO_RESUME_EXAMPLES.filter((ex) => {
     const matchesCategory = selectedCategory === "all" || ex.category === selectedCategory;
     const q = searchQuery.toLowerCase();
-    const title = lang === "ru" ? ex.roleRu.toLowerCase() : ex.roleEn.toLowerCase();
+    const title = ex.roleEn.toLowerCase();
     const skills = ex.targetSkills.join(" ").toLowerCase();
     const matchesSearch = !q || title.includes(q) || skills.includes(q);
     return matchesCategory && matchesSearch;
@@ -67,23 +65,15 @@ export default function ExamplesCatalogPage() {
             </Link>
             <span className="text-xs text-muted-foreground hidden sm:inline-block">/</span>
             <span className="text-xs font-semibold text-primary px-2 py-0.5 rounded bg-primary/10 border border-primary/20">
-              {lang === "ru" ? "Библиотека резюме 94% ATS" : "94% ATS Resume Library"}
+              94% ATS Resume Library
             </span>
           </div>
 
           <div className="flex items-center gap-3">
-            {/* Language toggle */}
-            <button
-              onClick={() => setLang(lang === "ru" ? "en" : "ru")}
-              className="px-2.5 py-1 text-xs font-medium rounded-lg border border-border bg-card hover:bg-muted transition text-muted-foreground hover:text-foreground cursor-pointer"
-            >
-              {lang === "ru" ? "🇷🇺 RU" : "🇬🇧 EN"}
-            </button>
-
             <Link href="/scanner">
               <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-semibold shadow-md cursor-pointer">
                 <Sparkles className="w-3.5 h-3.5 mr-1.5" />
-                {lang === "ru" ? "Сканировать своё резюме" : "Scan My Resume"}
+                Scan My Resume
               </Button>
             </Link>
           </div>
@@ -97,35 +87,18 @@ export default function ExamplesCatalogPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
             <TrendingUp className="w-3.5 h-3.5" />
-            <span>
-              {lang === "ru"
-                ? "Проверено на Workday, Taleo, Greenhouse, E-Staff и Поток"
-                : "Tested across Workday, Taleo, Greenhouse, and Enterprise ATS"}
-            </span>
+            <span>Tested across Workday, Taleo, Greenhouse, and Enterprise ATS</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-            {lang === "ru" ? (
-              <>
-                Библиотека эталонных резюме с рейтингом{" "}
-                <span className="bg-gradient-to-r from-emerald-400 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
-                  94%+ в ATS
-                </span>
-              </>
-            ) : (
-              <>
-                Benchmark IT Resume Library with{" "}
-                <span className="bg-gradient-to-r from-emerald-400 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
-                  94%+ ATS Match
-                </span>
-              </>
-            )}
+            Benchmark Resume Library with{" "}
+            <span className="bg-gradient-to-r from-emerald-400 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
+              94%+ ATS Match
+            </span>
           </h1>
 
           <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            {lang === "ru"
-              ? "Детальные кейсы «До и После» для всех ключевых профессий: Бухгалтерия, Продажи, Маркетинг, Юристы, Логистика, HR и IT. Узнайте, как формула 55/15/15/15 и X-Y-Z поднимают рейтинг до 95%+."
-              : "In-depth Before & After case studies across all major industries: Accounting, Sales, Marketing, Legal, Logistics, HR, and IT. See how the 55/15/15/15 formula and XYZ lifts ATS match to 95%+."}
+            In-depth Before & After case studies across all major industries: Accounting, Sales, Marketing, Legal, Logistics, HR, and IT. See how the 55/15/15/15 formula and XYZ lifts ATS match to 95%+.
           </p>
 
           {/* Search Box */}
@@ -135,7 +108,7 @@ export default function ExamplesCatalogPage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={lang === "ru" ? "Поиск по должности или навыку (Бухгалтер, 1С, B2B, AmoCRM, SEO)..." : "Search by role or skill (Accountant, 1C, Sales, CRM, SEO)..."}
+              placeholder="Search by role or skill (Accountant, QuickBooks, Sales, CRM, SEO)..."
               className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-border bg-card/80 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40 shadow-inner"
             />
           </div>
@@ -155,7 +128,7 @@ export default function ExamplesCatalogPage() {
                   }`}
                 >
                   <span>{cat.icon}</span>
-                  <span>{lang === "ru" ? cat.labelRu : cat.labelEn}</span>
+                  <span>{cat.label}</span>
                 </button>
               );
             })}
@@ -167,9 +140,9 @@ export default function ExamplesCatalogPage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-1">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
           {filtered.map((item) => {
-            const role = lang === "ru" ? item.roleRu : item.roleEn;
-            const salary = lang === "ru" ? item.salaryRangeRu : item.salaryRangeEn;
-            const metaDesc = lang === "ru" ? item.metaDescriptionRu : item.metaDescriptionEn;
+            const role = item.roleEn;
+            const salary = item.salaryRangeEn;
+            const metaDesc = item.metaDescriptionEn;
 
             return (
               <Card
@@ -206,26 +179,26 @@ export default function ExamplesCatalogPage() {
                       <div className="space-y-1">
                         <div className="text-xs text-rose-400 font-semibold flex items-center gap-1">
                           <AlertTriangle className="w-3 h-3" />
-                          <span>{lang === "ru" ? "До аудита:" : "Before audit:"}</span>
+                          <span>Before audit:</span>
                         </div>
                         <div className="text-xl font-black text-rose-400 font-mono">
                           {item.beforeScore}%
                         </div>
                         <div className="text-xs text-muted-foreground">
-                          {lang === "ru" ? "75% отсев роботами ATS" : "75% ATS drop rate"}
+                          75% ATS drop rate
                         </div>
                       </div>
 
                       <div className="space-y-1 border-l border-border/60 pl-3">
                         <div className="text-xs text-emerald-400 font-semibold flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" />
-                          <span>{lang === "ru" ? "После стандарта:" : "After Harvard ATS:"}</span>
+                          <span>After Harvard ATS:</span>
                         </div>
                         <div className="text-xl font-black text-emerald-400 font-mono">
                           {item.afterScore}%
                         </div>
                         <div className="text-xs text-emerald-400/80 font-medium">
-                          {lang === "ru" ? "Топ-3% в пуле кандидатов" : "Top 3% candidate pool"}
+                          Top 3% candidate pool
                         </div>
                       </div>
                     </div>
@@ -253,7 +226,7 @@ export default function ExamplesCatalogPage() {
                       href={`/examples/${item.slug}`}
                       className="text-xs font-semibold text-primary hover:underline flex items-center gap-1.5 cursor-pointer"
                     >
-                      <span>{lang === "ru" ? "Смотреть полный разбор" : "View Full Case Study"}</span>
+                      <span>View Full Case Study</span>
                       <ChevronRight className="w-3.5 h-3.5" />
                     </Link>
 
@@ -261,15 +234,15 @@ export default function ExamplesCatalogPage() {
                       size="sm"
                       onClick={() => {
                         if (typeof window !== "undefined") {
-                          localStorage.setItem("launchpad_scanner_resume", item.afterResumeTextRu);
-                          localStorage.setItem("launchpad_scanner_job", item.sampleJobSnippetRu);
+                          localStorage.setItem("launchpad_scanner_resume", item.afterResumeTextEn);
+                          localStorage.setItem("launchpad_scanner_job", item.sampleJobSnippetEn);
                           window.location.href = "/scanner";
                         }
                       }}
                       className="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs shadow cursor-pointer"
                     >
                       <Sparkles className="w-3.5 h-3.5 mr-1" />
-                      {lang === "ru" ? "В сканер" : "Use in ATS"}
+                      Use in ATS
                     </Button>
                   </div>
                 </CardContent>
@@ -283,22 +256,18 @@ export default function ExamplesCatalogPage() {
       <section className="border-t border-border/60 py-16 bg-muted/20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
           <Badge variant="outline" className="text-primary border-primary/30 bg-primary/10">
-            {lang === "ru" ? "Формула 55/15/15/15" : "55/15/15/15 Standard"}
+            55/15/15/15 Standard
           </Badge>
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            {lang === "ru"
-              ? "Хотите такой же рейтинг 94%+ для своего резюме?"
-              : "Ready to achieve a 94%+ match for your personal resume?"}
+            Ready to achieve a 94%+ match for your personal resume?
           </h2>
           <p className="text-sm text-muted-foreground max-w-xl mx-auto">
-            {lang === "ru"
-              ? "Загрузите свой текст или PDF в сканер прямо сейчас и получите автоматический построчный разбор с формулой XYZ."
-              : "Upload your resume into our scanner now to receive real-time XYZ bullet recommendations and verified skill quotes."}
+            Upload your resume into our scanner now to receive real-time XYZ bullet recommendations and verified skill quotes.
           </p>
           <Link href="/scanner">
             <Button size="lg" className="bg-primary text-primary-foreground font-bold shadow-xl shadow-primary/25 cursor-pointer">
               <Sparkles className="w-4 h-4 mr-2" />
-              {lang === "ru" ? "Запустить бесплатный ATS-аудит" : "Start Free ATS Audit"}
+              Start Free ATS Audit
               <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </Link>
@@ -307,7 +276,7 @@ export default function ExamplesCatalogPage() {
 
       {/* Footer */}
       <footer className="border-t border-border/60 py-8 bg-background text-xs text-muted-foreground text-center">
-        <p>© 2026 LaunchPad AI PRO. Все права защищены. Эталонные стандарты резюме для международных и РФ компаний.</p>
+        <p>© 2026 LaunchPad AI PRO. All rights reserved. Benchmark resume standards for international companies.</p>
       </footer>
     </div>
   );

@@ -9,29 +9,29 @@ export function cn(...inputs: ClassValue[]) {
 const REFERENCE_TIME = new Date("2026-10-28T00:00:00Z").getTime();
 
 /**
- * Format a date string relative to now (in Russian)
+ * Format a date string relative to now (in English)
  */
 export function relativeTime(dateStr: string): string {
-  if (!dateStr) return "Недавно";
+  if (!dateStr) return "Recently";
   const date = new Date(dateStr);
   const diffMs = REFERENCE_TIME - date.getTime();
   const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
 
-  if (diffDays < 0) return `через ${Math.abs(diffDays)} дн.`;
-  if (diffDays === 0) return "Сегодня";
-  if (diffDays === 1) return "Вчера";
-  if (diffDays < 7) return `${diffDays} дн. назад`;
-  if (diffDays < 30) return `${Math.floor(diffDays / 7)} нед. назад`;
-  return `${Math.floor(diffDays / 30)} мес. назад`;
+  if (diffDays < 0) return `in ${Math.abs(diffDays)} days`;
+  if (diffDays === 0) return "Today";
+  if (diffDays === 1) return "Yesterday";
+  if (diffDays < 7) return `${diffDays} days ago`;
+  if (diffDays < 30) return `${Math.floor(diffDays / 7)} weeks ago`;
+  return `${Math.floor(diffDays / 30)} months ago`;
 }
 
 /**
- * Format a date for display (in Russian)
+ * Format a date for display (in English)
  */
 export function formatDate(dateStr: string): string {
   if (!dateStr) return "";
   const d = new Date(dateStr);
-  return `${d.toLocaleDateString("ru-RU", { month: "short", day: "numeric", year: "numeric" })}`;
+  return `${d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`;
 }
 
 /**
@@ -68,20 +68,20 @@ export function stringToColor(str: string): string {
 export function cleanAIMarkdownArtifacts(text: string): string {
   if (!text) return '';
   return text
-    // 1. Убираем двойные и одинарные звёздочки жирного/курсивного выделения (**текст** -> текст)
+    // 1. Strip bold/italic asterisks (**text** -> text)
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/\*([^*]+)\*/g, '$1')
-    // 2. Убираем нижние подчёркивания (__текст__ -> текст)
+    // 2. Strip underscores (__text__ -> text)
     .replace(/__([^_]+)__/g, '$1')
-    // 3. Убираем Markdown-заголовки (### Заголовок -> Заголовок)
+    // 3. Strip Markdown headings (### Heading -> Heading)
     .replace(/^#{1,6}\s+/gm, '')
-    // 4. Заменяем списки со звёздочками в начале строки на аккуратное тире
+    // 4. Turn leading asterisk bullets into a clean en dash
     .replace(/^\s*\*\s+/gm, '— ')
-    // 5. Убираем обратные кавычки (`код` -> код) в сопроводительных письмах
+    // 5. Strip backticks (`code` -> code) in cover letters
     .replace(/`([^`]+)`/g, '$1')
-    // 6. Убираем шаблонные заглушки вроде [Ваше Имя] или [Компания], если они остались
-    .replace(/\[Ваше имя\]|\[Your Name\]/gi, '')
-    // 8. Убираем случайные мета-заголовки вроде «Компания: ...» или «Тема: ...» в начале текста
-    .replace(/^(?:Компания|Company|Тема|Subject|Кому|To)[:\s]+[^\n]*\n+/gi, '')
+    // 6. Strip template placeholders such as [Your Name] or [Company] if any remain
+    .replace(/\[Your Name\]|\[Company\]/gi, '')
+    // 7. Strip stray meta headers such as "Company: ..." or "Subject: ..." at the start of the text
+    .replace(/^(?:Company|Subject|To)[:\s]+[^\n]*\n+/gi, '')
     .trim();
 }

@@ -1,6 +1,6 @@
 /**
  * Follow-Up Templates Library & Dynamic Interpolation
- * 6 High-Converting Scenarios in Russian & English
+ * 6 High-Converting Scenarios in English
  * Strictly clean of Markdown artifacts (**, ###)
  */
 
@@ -21,23 +21,23 @@ export interface FollowUpScenario {
 export const FOLLOW_UP_SCENARIOS: FollowUpScenario[] = [
   {
     id: "sc-1-classic",
-    titleRu: "Сценарий 1. Классический Follow-Up через 5-7 дней",
+    titleRu: "Scenario 1. Classic 5-7 Days Follow-Up",
     titleEn: "Scenario 1. Classic 5-7 Days Follow-Up",
-    badgeRu: "+34% к шансу на интервью",
+    badgeRu: "+34% interview chance",
     badgeEn: "+34% interview chance",
-    subjectRu: "Уточнение статуса рассмотрения резюме: {Должность} в {Компания}",
+    subjectRu: "Application status check: {Position} at {Company}",
     subjectEn: "Application status check: {Position} at {Company}",
-    templateRu: `Здравствуйте, команда {Компания}!
+    templateRu: `Dear {Company} Hiring Team,
 
-Я направлял отклик на позицию {Должность} ровно неделю назад и хотел подтвердить свою высокую заинтересованность в работе над вашими продуктами.
+I submitted my application for the {Position} position last week and wanted to reiterate my strong enthusiasm for joining your team.
 
-Мой опыт сфокусирован на ключевых требованиях вашей роли — в частности, {Главный_подтвержденный_навык}. На предыдущих проектах моим главным результатом стало: {Главная_метрика_из_резюме}.
+My background aligns closely with your core requirements, particularly around {Top_Skill}. In my previous role, I delivered measurable business impact, notably: {Key_Metric}.
 
-Буду признателен за краткую обратную связь: удалось ли нанимающему менеджеру ознакомиться с резюме и требуются ли какие-либо дополнительные материалы?
+Could you kindly share an update on the hiring timeline and whether any further information is needed from my end?
 
-С уважением,
-{Имя_соискателя}
-{Телефон} | {Email}`,
+Best regards,
+{Candidate_Name}
+{Phone} | {Email}`,
     templateEn: `Dear {Company} Hiring Team,
 
 I submitted my application for the {Position} position last week and wanted to reiterate my strong enthusiasm for joining your team.
@@ -52,22 +52,22 @@ Best regards,
   },
   {
     id: "sc-2-hiring-manager",
-    titleRu: "Сценарий 2. Пинг напрямую нанимающему тимлиду / Hiring Manager",
-    titleEn: "Scenario 2. Direct Ping to Hiring Manager (Telegram / LinkedIn)",
-    badgeRu: "Прямой контакт без очередей HR",
+    titleRu: "Scenario 2. Direct Ping to Hiring Manager (LinkedIn)",
+    titleEn: "Scenario 2. Direct Ping to Hiring Manager (LinkedIn)",
+    badgeRu: "Direct reach out without HR queue",
     badgeEn: "Direct reach out without HR queue",
-    subjectRu: "Отклик на роль {Должность} в вашей команде ({Компания})",
+    subjectRu: "Re: {Position} in your team at {Company}",
     subjectEn: "Re: {Position} in your team at {Company}",
-    templateRu: `Приветствую!
+    templateRu: `Hi there,
 
-Пишу напрямую, так как знаю, насколько плотный график у нанимающих лидеров. Обратил внимание на открытую позицию {Должность} в вашей инженерной команде {Компания}.
+Reaching out directly as I know how busy engineering leaders are. I noticed the open {Position} role on your team at {Company} and wanted to introduce myself.
 
-У меня за плечами сильный трек в {Главный_подтвержденный_навык}. Один из свежих результатов: {Главная_метрика_из_резюме}. Уверен, что смогу с первой недели снять с вас рутину по архитектуре и ускорить деливери спринтов.
+I have extensive hands-on expertise in {Top_Skill}. Recently, I achieved: {Key_Metric}. I am confident I can step in immediately and accelerate your team's delivery velocity.
 
-Резюме уже отправлено через форму, но буду рад ответить на пару вопросов в переписке, чтобы сэкономить ваше время.
+My application is in the system, but I would welcome a brief 5-minute chat to discuss how I can help your team achieve its upcoming milestones.
 
-С уважением,
-{Имя_соискателя}
+Best regards,
+{Candidate_Name}
 {Email}`,
     templateEn: `Hi there,
 
@@ -83,23 +83,23 @@ Best regards,
   },
   {
     id: "sc-3-after-tech",
-    titleRu: "Сценарий 3. Follow-Up после технического интервью",
+    titleRu: "Scenario 3. Post-Tech Interview Follow-Up",
     titleEn: "Scenario 3. Post-Tech Interview Follow-Up",
-    badgeRu: "Закрепление сильных сторон",
+    badgeRu: "Solidifying technical strengths",
     badgeEn: "Solidifying technical strengths",
-    subjectRu: "Благодарность за техническое интервью: {Должность} в {Компания}",
+    subjectRu: "Thank you for the technical interview: {Position} at {Company}",
     subjectEn: "Thank you for the technical interview: {Position} at {Company}",
-    templateRu: `Здравствуйте!
+    templateRu: `Dear Interview Team,
 
-Большое спасибо за содержательное техническое собеседование и интересную дискуссию о масштабировании архитектуры {Компания}! Разбор кейсов ещё раз подтвердил, что задачи вашей команды идеально совпадают с моими компетенциями.
+Thank you for the insightful technical discussion today regarding architecture scalability at {Company}. The engineering challenges we discussed strongly resonated with my background.
 
-В продолжение нашего обсуждения {Главный_подтвержденный_навык}: ещё раз проанализировал вопрос отказоустойчивости и убедился, что аналогичный подход помог нам достичь {Главная_метрика_из_резюме}.
+Following up on our conversation about {Top_Skill}: I reflected further on the design constraints and believe the exact pattern we used to achieve {Key_Metric} will directly address your throughput targets.
 
-Буду с нетерпением ждать итогов секции и следующего этапа!
+Looking forward to hearing the feedback and discussing next steps!
 
-С наилучшими пожеланиями,
-{Имя_соискателя}
-{Телефон}`,
+Best regards,
+{Candidate_Name}
+{Phone}`,
     templateEn: `Dear Interview Team,
 
 Thank you for the insightful technical discussion today regarding architecture scalability at {Company}. The engineering challenges we discussed strongly resonated with my background.
@@ -114,22 +114,22 @@ Best regards,
   },
   {
     id: "sc-4-referral",
-    titleRu: "Сценарий 4. Запрос рефералки у действующего сотрудника",
+    titleRu: "Scenario 4. Employee Referral Request",
     titleEn: "Scenario 4. Employee Referral Request",
-    badgeRu: "Канал с конверсией 67%",
+    badgeRu: "67% conversion channel",
     badgeEn: "67% conversion channel",
-    subjectRu: "Вопрос о вакансии {Должность} в {Компания} / Рекомендация",
+    subjectRu: "Quick question on {Position} at {Company} / Referral",
     subjectEn: "Quick question on {Position} at {Company} / Referral",
-    templateRu: `Привет!
+    templateRu: `Hi!
 
-Увидел твой профиль и обратил внимание, что ты работаешь в {Компания}. Давно слежу за развитием ваших технологических продуктов и сейчас планирую откликнуться на вакансию {Должность}.
+Hope you are doing well. I came across your profile and noticed you are at {Company}. I have been following your team's engineering releases and am looking to apply for the {Position} opening.
 
-Мой стек и опыт отлично закрывают требования: глубоко практикую {Главный_подтвержденный_навык}, а из измеримых достижений — {Главная_метрика_из_резюме}.
+My background is a direct match: specialized in {Top_Skill}, with proven achievements like: {Key_Metric}.
 
-Подскажи, готов ли ты закинуть моё резюме через внутреннюю реферальную программу компании? Буду очень признателен за содействие, а тебе будет начислен бонус за успешный наём!
+Would you be open to submitting my profile through your internal employee referral portal? Would truly appreciate the connection, and you'll be eligible for the referral bonus upon hire!
 
-Спасибо большое,
-{Имя_соискателя}`,
+Thanks so much,
+{Candidate_Name}`,
     templateEn: `Hi!
 
 Hope you are doing well. I came across your profile and noticed you are at {Company}. I have been following your team's engineering releases and am looking to apply for the {Position} opening.
@@ -143,24 +143,24 @@ Thanks so much,
   },
   {
     id: "sc-5-counter-offer",
-    titleRu: "Сценарий 5. Ответ на заниженный оффер / Торг по зарплате",
+    titleRu: "Scenario 5. Salary Negotiation & Offer Counter",
     titleEn: "Scenario 5. Salary Negotiation & Offer Counter",
-    badgeRu: "Опора на цифры и достижения",
+    badgeRu: "Grounded in quantified impact",
     badgeEn: "Grounded in quantified impact",
-    subjectRu: "Оффер на позицию {Должность} в {Компания}: обсуждение условий",
+    subjectRu: "Offer details for {Position} at {Company}: follow-up",
     subjectEn: "Offer details for {Position} at {Company}: follow-up",
-    templateRu: `Здравствуйте, команда {Компания}!
+    templateRu: `Dear {Company} Hiring Team,
 
-Огромное спасибо за предложение о работе на позиции {Должность}! Культура компании и масштабы предстоящих задач вызывают у меня искренний энтузиазм.
+Thank you so much for extending the offer for the {Position} role! I am genuinely excited about the company vision and the team's roadmap.
 
-Внимательно изучив структуру компенсации, я хотел бы обсудить базовую ставку. Учитывая мою глубокую экспертизу в {Главный_подтвержденный_навык} и доказанный результат ({Главная_метрика_из_резюме}), я готов сразу взять на себя повышенную зону ответственности.
+After careful review of the overall package, I would love to discuss the base compensation component. Given my proven track record in {Top_Skill} and measurable accomplishments such as {Key_Metric}, I am prepared to take on immediate senior ownership.
 
-Сможем ли мы скорректировать фиксированную часть до рыночного уровня, чтобы мы с уверенностью зафиксировали соглашение?
+Would there be flexibility to align the base salary closer to market benchmark to finalize our mutual agreement?
 
-Готов созвониться в удобное для вас время для краткого обсуждения.
+I welcome a quick call at your earliest convenience.
 
-С уважением,
-{Имя_соискателя}`,
+Best regards,
+{Candidate_Name}`,
     templateEn: `Dear {Company} Hiring Team,
 
 Thank you so much for extending the offer for the {Position} role! I am genuinely excited about the company vision and the team's roadmap.
@@ -176,22 +176,22 @@ Best regards,
   },
   {
     id: "sc-6-reanimator",
-    titleRu: "Сценарий 6. Вежливый реаниматор диалога (HR замолчал)",
+    titleRu: "Scenario 6. Polite Dialogue Reanimator (Post-Screening Silence)",
     titleEn: "Scenario 6. Polite Dialogue Reanimator (Post-Screening Silence)",
-    badgeRu: "Возврат в активную воронку",
+    badgeRu: "Reactivating cold applications",
     badgeEn: "Reactivating cold applications",
-    subjectRu: "Продолжение диалога по вакансии {Должность} в {Компания}",
+    subjectRu: "Following up: {Position} discussion at {Company}",
     subjectEn: "Following up: {Position} discussion at {Company}",
-    templateRu: `Здравствуйте!
+    templateRu: `Hi there,
 
-Надеюсь, у вас всё отлично! На прошлой неделе мы общались по поводу роли {Должность} в {Компания}, после чего я ожидал апдейт по согласованию с нанимающим руководителем.
+Hope you are having a productive week! Following our screening discussion for the {Position} role at {Company}, I wanted to check in on the team's feedback.
 
-Понимаю, что поиск кандидата — процесс интенсивный. Хотел подтвердить, что открыт к предложениям и вакансия остаётся для меня в топе приоритетов.
+I know how demanding hiring cycles can be. Just wanted to confirm that this role remains my top priority and I am enthusiastic about the opportunity.
 
-Подскажите, пожалуйста, продолжается ли отбор и есть ли новости по моему кандидату?
+Could you let me know if the team has reached a decision on next steps?
 
-Хорошего дня,
-{Имя_соискателя}`,
+Have a wonderful week,
+{Candidate_Name}`,
     templateEn: `Hi there,
 
 Hope you are having a productive week! Following our screening discussion for the {Position} role at {Company}, I wanted to check in on the team's feedback.
@@ -220,21 +220,21 @@ export function interpolateFollowUpTemplate(
     email?: string;
   }
 ): string {
-  const comp = variables.company || "Компания";
-  const pos = variables.position || "Специалист";
-  const skill = variables.topSkill || "современный стек технологий и системный дизайн";
-  const metric = variables.keyMetric || "сокращение времени отклика API на 35% и повышение надёжности";
-  const name = variables.candidateName || "Соискатель";
-  const phone = variables.phone || "+7 (999) 000-00-00";
-  const email = variables.email || "candidate@email.ru";
+  const comp = variables.company || "Company";
+  const pos = variables.position || "Specialist";
+  const skill = variables.topSkill || "modern technology stack and system design";
+  const metric = variables.keyMetric || "reduced API response time by 35% and improved reliability";
+  const name = variables.candidateName || "Candidate";
+  const phone = variables.phone || "+1 (555) 000-0000";
+  const email = variables.email || "candidate@email.com";
 
   let result = template
-    .replace(/\{Компания\}|\{Company\}/g, comp)
-    .replace(/\{Должность\}|\{Position\}/g, pos)
-    .replace(/\{Главный_подтвержденный_навык\}|\{Top_Skill\}/g, skill)
-    .replace(/\{Главная_метрика_из_резюме\}|\{Key_Metric\}/g, metric)
-    .replace(/\{Имя_соискателя\}|\{Candidate_Name\}/g, name)
-    .replace(/\{Телефон\}|\{Phone\}/g, phone)
+    .replace(/\{Company\}/g, comp)
+    .replace(/\{Position\}/g, pos)
+    .replace(/\{Top_Skill\}/g, skill)
+    .replace(/\{Key_Metric\}/g, metric)
+    .replace(/\{Candidate_Name\}/g, name)
+    .replace(/\{Phone\}/g, phone)
     .replace(/\{Email\}/g, email);
 
   return cleanAIMarkdownArtifacts(result);
@@ -259,7 +259,7 @@ export function generateIcsCalendarFile(job: {
 
   return `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//LaunchPad AI PRO//Job Search Follow-Up//RU
+PRODID:-//LaunchPad AI PRO//Job Search Follow-Up//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
@@ -267,14 +267,14 @@ UID:${Date.now()}@launchpad-app-ashy.vercel.app
 DTSTAMP:${nowStr}
 DTSTART:${startStr}
 DTEND:${endStr}
-SUMMARY:Follow-Up отклика: ${job.company} (${job.position})
-DESCRIPTION:Пора отправить вежливый Follow-Up рекрутеру ${job.company}. По статистике, напоминание на 5-7 день увеличивает шанс на интервью на +34%.\\nГотовые шаблоны: https://launchpad-app-ashy.vercel.app/follow-ups
+SUMMARY:Follow-up: ${job.company} (${job.position})
+DESCRIPTION:Time to send a polite follow-up to the recruiter at ${job.company}. A reminder on day 5-7 increases your interview chances by 34%.\\nTemplates: https://launchpad-app-ashy.vercel.app/follow-ups
 LOCATION:Online / Email
 STATUS:CONFIRMED
 BEGIN:VALARM
 TRIGGER:-PT15M
 ACTION:DISPLAY
-DESCRIPTION:Напоминание: пора отправить Follow-Up в ${job.company}
+DESCRIPTION:Reminder: it is time to send a follow-up to ${job.company}
 END:VALARM
 END:VEVENT
 END:VCALENDAR`;
@@ -297,10 +297,10 @@ export function generateGoogleCalendarUrl(job: {
   const startStr = formatDate(reminderDate);
   const endStr = formatDate(new Date(reminderDate.getTime() + 30 * 60 * 1000));
 
-  const title = `Отправить Follow-Up в ${job.company} (${job.position})`;
+  const title = `Send a follow-up to ${job.company} (${job.position})`;
   const details = job.messageText
-    ? `Текст напоминания:\n\n${job.messageText}\n\nLaunchPad AI: https://launchpad-app-ashy.vercel.app/follow-ups`
-    : `Пора вежливо напомнить о своем резюме на позицию ${job.position} в компании ${job.company}.\nШаблоны: https://launchpad-app-ashy.vercel.app/follow-ups`;
+    ? `Reminder message:\n\n${job.messageText}\n\nLaunchPad AI: https://launchpad-app-ashy.vercel.app/follow-ups`
+    : `It is time to politely follow up on your application for the ${job.position} role at ${job.company}.\nTemplates: https://launchpad-app-ashy.vercel.app/follow-ups`;
 
   const params = new URLSearchParams({
     action: "TEMPLATE",

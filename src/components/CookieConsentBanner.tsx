@@ -45,10 +45,10 @@ export default function CookieConsentBanner() {
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="text-xs leading-relaxed text-muted-foreground">
-            <span className="text-foreground font-semibold">152-ФЗ РФ и локальное хранилище:</span>{" "}
-            Мы используем локальное хранилище браузера (localStorage и cookies) для сохранения вашего резюме только на вашем устройстве. Данные не передаются на внешние серверы.{" "}
+            <span className="text-foreground font-semibold">Local storage and privacy:</span>{" "}
+            We use your browser&apos;s local storage (localStorage and cookies) to keep your resume on your device only. Your data is never sent to external servers.{" "}
             <Link href="/privacy" className="text-primary underline hover:text-primary/80">
-              Подробнее о защите данных
+              Learn more about data protection
             </Link>
           </div>
         </div>
@@ -59,7 +59,7 @@ export default function CookieConsentBanner() {
           className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-xs h-8 px-4 cursor-pointer shrink-0 w-full sm:w-auto shadow-sm shadow-primary/20"
         >
           <Check className="w-3.5 h-3.5 mr-1" />
-          Понятно
+          Got it
         </Button>
       </div>
     </div>

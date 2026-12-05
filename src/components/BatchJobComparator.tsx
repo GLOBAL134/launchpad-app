@@ -27,40 +27,40 @@ interface BatchJobComparatorProps {
 const DEFAULT_BATCH_JOBS: BatchJobItem[] = [
   {
     id: "batch-1",
-    company: "Торговый Холдинг «Лидер»",
-    title: "Ведущий специалист / Менеджер",
-    text: `Ведущий специалист направления
-Компания: Торговый Холдинг «Лидер»
-Обязанности:
-• Управление ключевыми рабочими процессами, планирование и сдача регулярной отчетности.
-• Контроль первичных документов, работа в 1С и CRM-системах, координация смежных отделов.
-• Выполнение квартальных нормативов и KPI.
-Требования:
-• Опыт от 3 лет, знание отраслевых стандартов, внимание к деталям, системность.`,
+    company: "Stripe",
+    title: "Lead Specialist / Manager",
+    text: `Lead Specialist, Growth
+Company: Stripe
+Responsibilities:
+• Manage key operational processes, plan and deliver regular reporting.
+• Review source documents, work in CRM systems, and coordinate cross-functional teams.
+• Meet quarterly targets and KPIs.
+Requirements:
+• 3+ years of experience, knowledge of industry standards, attention to detail, systematic thinking.`,
   },
   {
     id: "batch-2",
-    company: "ГК «Ресурс-Плюс»",
-    title: "Руководитель направления",
-    text: `Руководитель направления
-Компания: ГК «Ресурс-Плюс»
-Обязанности:
-• Организация работы подразделения, оптимизация затрат, перестройка регламентов.
-• Развитие команды, внедрение автоматизации, переговоры с ключевыми партнерами.
-Требования:
-• Стрессоустойчивость, готовность к ненормированному дню, доход без потолка по результатам KPI.`,
+    company: "Shopify",
+    title: "Head of Department",
+    text: `Head of Department
+Company: Shopify
+Responsibilities:
+• Organize department operations, optimize costs, and redesign processes.
+• Grow the team, implement automation, and negotiate with key partners.
+Requirements:
+• Resilience under pressure, willingness to work flexible hours, uncapped earnings based on KPI results.`,
   },
   {
     id: "batch-3",
-    company: "Инновационная группа «Вектор»",
-    title: "Эксперт проекта",
-    text: `Эксперт направления
-Компания: Инновационная группа «Вектор»
-Обязанности:
-• Анализ данных, контроль качества, управление рисками, ведение проектной документации.
-• Соблюдение дедлайнов, подготовка презентаций руководству, командное взаимодействие.
-Требования:
-• Высшее образование, грамотная речь, навыки анализа и оцифровки результатов. Белая зарплата, ДМС со стоматологией.`,
+    company: "Airbnb",
+    title: "Project Expert",
+    text: `Project Expert
+Company: Airbnb
+Responsibilities:
+• Data analysis, quality control, risk management, and project documentation.
+• Meet deadlines, prepare presentations for leadership, and collaborate across teams.
+Requirements:
+• Bachelor's degree, strong communication skills, and the ability to analyze and quantify results. Competitive salary and full health benefits.`,
   },
 ];
 
@@ -69,7 +69,7 @@ export function BatchJobComparator({
   onSelectJobForScanner,
   onToast,
 }: BatchJobComparatorProps) {
-  const { addApplication } = useApp();
+  const { addApplication, activeJobDesc } = useApp();
   const [jobs, setJobs] = useState<BatchJobItem[]>(DEFAULT_BATCH_JOBS);
   const [isComparing, setIsComparing] = useState(false);
   const [comparedResults, setComparedResults] = useState<
@@ -84,15 +84,42 @@ export function BatchJobComparator({
     }> | null
   >(null);
 
+  const handleImportScannerJob = () => {
+    if (!activeJobDesc) {
+      onToast("No active job in the ATS scanner.");
+      return;
+    }
+    const lines = activeJobDesc.split("\n");
+    let pos = "Current job from scanner";
+    let comp = "Employer from scanner";
+    for (const l of lines) {
+      if (l.toLowerCase().startsWith("job:") || l.toLowerCase().startsWith("position:")) {
+        pos = l.split(":")[1]?.trim() || pos;
+      }
+      if (l.toLowerCase().startsWith("company:")) {
+        comp = l.split(":")[1]?.trim() || comp;
+      }
+    }
+    const updated = [...jobs];
+    updated[0] = {
+      id: updated[0]?.id || "batch-1",
+      company: comp,
+      title: pos,
+      text: activeJobDesc,
+    };
+    setJobs(updated);
+    onToast("✓ Job from the ATS scanner placed in slot 1 for comparison!");
+  };
+
   const handleAddJobSlot = () => {
     if (jobs.length >= 5) {
-      onToast("Максимум 5 вакансий для одновременного сравнения.");
+      onToast("You can compare up to 5 jobs at once.");
       return;
     }
     const newJob: BatchJobItem = {
       id: "batch-" + Date.now(),
-      company: `Компания №${jobs.length + 1}`,
-      title: "Целевая должность",
+      company: `Company #${jobs.length + 1}`,
+      title: "Target role",
       text: "",
     };
     setJobs([...jobs, newJob]);
@@ -100,7 +127,7 @@ export function BatchJobComparator({
 
   const handleRemoveJob = (id: string) => {
     if (jobs.length <= 2) {
-      onToast("Для сравнения нужно как минимум 2 вакансии.");
+      onToast("You need at least 2 jobs to compare.");
       return;
     }
     setJobs(jobs.filter((j) => j.id !== id));
@@ -117,8 +144,8 @@ export function BatchJobComparator({
 
     setTimeout(() => {
       const results = jobs.map((j) => {
-        const fullJobText = `${j.title} в компании ${j.company}\n\n${j.text}`;
-        const atsSim = simulateAtsParser(resumeText, fullJobText, "ru");
+        const fullJobText = `${j.title} at ${j.company}\n\n${j.text}`;
+        const atsSim = simulateAtsParser(resumeText, fullJobText, "en");
         const redFlags = analyzeJobRedFlags(fullJobText);
 
         // Overall formula: 70% ATS Match + 30% Adequacy
@@ -140,7 +167,7 @@ export function BatchJobComparator({
 
       setComparedResults(results);
       setIsComparing(false);
-      onToast("✓ Рейтинг вакансий рассчитан!");
+      onToast("✓ Job ranking calculated!");
     }, 400);
   };
 
@@ -155,7 +182,7 @@ export function BatchJobComparator({
         resume_version: `${r.atsScore}% ATS Match`,
       });
     }
-    onToast(`✓ Все ${comparedResults.length} вакансии сохранены в Канбан-трекер!`);
+    onToast(`✓ All ${comparedResults.length} jobs saved to the Kanban tracker!`);
   };
 
   return (
@@ -168,15 +195,28 @@ export function BatchJobComparator({
             </div>
             <div>
               <CardTitle className="text-sm font-bold flex items-center gap-2">
-                <span>Пакетное сравнение вакансий: «Куда откликаться в первую очередь»</span>
+                <span>Batch job comparison: &quot;Where should you apply first?&quot;</span>
               </CardTitle>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Сравните до 5 предложений по ATS-совпадению и прозрачности условий, чтобы не тратить время на токсичные варианты
+                Compare up to 5 offers by ATS match and transparency of terms so you don&apos;t waste time on toxic options
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {activeJobDesc && (
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={handleImportScannerJob}
+                className="text-xs h-8 cursor-pointer border-primary/30 text-primary hover:bg-primary/10"
+                title="Insert the current active job from the ATS scanner"
+              >
+                <Sparkles className="w-3.5 h-3.5 mr-1 text-primary" />
+                Insert from scanner
+              </Button>
+            )}
+
             <Button
               size="sm"
               variant="outline"
@@ -185,7 +225,7 @@ export function BatchJobComparator({
               className="text-xs h-8 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5 mr-1" />
-              Добавить вакансию ({jobs.length}/5)
+              Add job ({jobs.length}/5)
             </Button>
 
             <Button
@@ -199,7 +239,7 @@ export function BatchJobComparator({
               ) : (
                 <Sparkles className="w-3.5 h-3.5 text-amber-300" />
               )}
-              <span>Сравнить шансы</span>
+              <span>Compare chances</span>
             </Button>
           </div>
         </div>
@@ -214,10 +254,10 @@ export function BatchJobComparator({
                 <Trophy className="w-6 h-6 text-amber-400 shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-bold text-sm text-foreground">
-                    Победитель рейтинга: Вакансия №1 — «{comparedResults[0].job.company}»
+                    Top-ranked: Job #1 — &quot;{comparedResults[0].job.company}&quot;
                   </h4>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    Наивысший шанс на оффер: совпадение резюме <strong>{comparedResults[0].atsScore}%</strong> при индексе адекватности <strong>{comparedResults[0].adequacyScore}%</strong>. Рекомендуем откликаться сюда в первую очередь!
+                    Highest chance of an offer: resume match <strong>{comparedResults[0].atsScore}%</strong> with an adequacy index of <strong>{comparedResults[0].adequacyScore}%</strong>. We recommend applying here first!
                   </p>
                 </div>
               </div>
@@ -225,10 +265,10 @@ export function BatchJobComparator({
               <div className="flex items-center gap-2 shrink-0">
                 <Button
                   size="sm"
-                  onClick={() => onSelectJobForScanner(`${comparedResults[0].job.title} в компании ${comparedResults[0].job.company}\n\n${comparedResults[0].job.text}`)}
+                  onClick={() => onSelectJobForScanner(`${comparedResults[0].job.title} at ${comparedResults[0].job.company}\n\n${comparedResults[0].job.text}`)}
                   className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm shadow-emerald-600/20 cursor-pointer"
                 >
-                  Выбрать в сканер
+                  Select in scanner
                 </Button>
 
                 <Button
@@ -238,7 +278,7 @@ export function BatchJobComparator({
                   className="text-xs border-indigo-500/30 text-indigo-300 hover:bg-indigo-500/10 cursor-pointer"
                 >
                   <Kanban className="w-3.5 h-3.5 mr-1" />
-                  Все в Канбан
+                  All to Kanban
                 </Button>
               </div>
             </div>
@@ -246,11 +286,11 @@ export function BatchJobComparator({
             {/* Comparison Table */}
             <div className="border border-border/80 rounded-xl overflow-hidden bg-card/40">
               <div className="grid grid-cols-12 p-3 bg-muted/60 border-b border-border text-xs font-bold text-muted-foreground uppercase tracking-wider">
-                <div className="col-span-1 text-center">Ранг</div>
-                <div className="col-span-4">Вакансия и компания</div>
+                <div className="col-span-1 text-center">Rank</div>
+                <div className="col-span-4">Job and company</div>
                 <div className="col-span-2 text-center">ATS Match</div>
-                <div className="col-span-2 text-center">Адекватность</div>
-                <div className="col-span-3 text-right">Действие</div>
+                <div className="col-span-2 text-center">Adequacy</div>
+                <div className="col-span-3 text-right">Action</div>
               </div>
 
               <div className="divide-y divide-border/60">
@@ -310,12 +350,12 @@ export function BatchJobComparator({
                         variant="ghost"
                         onClick={() =>
                           onSelectJobForScanner(
-                            `${item.job.title} в компании ${item.job.company}\n\n${item.job.text}`
+                            `${item.job.title} at ${item.job.company}\n\n${item.job.text}`
                           )
                         }
                         className="h-7 text-xs text-primary hover:bg-primary/10 cursor-pointer"
                       >
-                        Выбрать
+                        Select
                       </Button>
                     </div>
                   </div>
@@ -338,14 +378,14 @@ export function BatchJobComparator({
                     <span className="w-4 h-4 rounded bg-primary/20 text-primary flex items-center justify-center text-xs">
                       {idx + 1}
                     </span>
-                    <span>Вакансия #{idx + 1}</span>
+                    <span>Job #{idx + 1}</span>
                   </span>
 
                   {jobs.length > 2 && (
                     <button
                       onClick={() => handleRemoveJob(job.id)}
                       className="text-muted-foreground hover:text-rose-400 p-1 transition cursor-pointer"
-                      title="Удалить слот"
+                      title="Delete slot"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -356,13 +396,13 @@ export function BatchJobComparator({
                   <Input
                     value={job.company}
                     onChange={(e) => handleUpdateJob(job.id, "company", e.target.value)}
-                    placeholder="Компания"
+                    placeholder="Company"
                     className="h-7 text-xs"
                   />
                   <Input
                     value={job.title}
                     onChange={(e) => handleUpdateJob(job.id, "title", e.target.value)}
-                    placeholder="Должность"
+                    placeholder="Role"
                     className="h-7 text-xs"
                   />
                 </div>
@@ -370,7 +410,7 @@ export function BatchJobComparator({
                 <Textarea
                   value={job.text}
                   onChange={(e) => handleUpdateJob(job.id, "text", e.target.value)}
-                  placeholder="Вставьте текст обязанностей и требований..."
+                  placeholder="Paste the responsibilities and requirements..."
                   rows={4}
                   className="text-xs font-mono resize-none bg-background/50"
                 />

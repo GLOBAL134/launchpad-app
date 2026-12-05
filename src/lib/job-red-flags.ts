@@ -33,85 +33,85 @@ const RED_FLAG_DICTIONARY: Array<{
   advice: string;
 }> = [
   {
-    regex: /(?:стрессоустойчивост|стрессоустойчив)/i,
+    regex: /(?:stress[- ]toleran|thick[- ]skinned|high[- ]pressure environment)/i,
     category: "overwork",
-    categoryRu: "Переработки и хаос",
+    categoryRu: "Overwork & Chaos",
     severity: "high",
-    keyword: "Стрессоустойчивость",
-    translation: "Регулярный хаос в процессах, токсичное давление руководства или постоянный поток недовольных клиентов без нормальной поддержки.",
-    advice: "Спросите: «С какими конкретно стрессовыми ситуациями чаще всего сталкивается специалист на этой позиции?»",
+    keyword: "Stress Tolerance",
+    translation: "Regular process chaos, toxic pressure from management, or a constant stream of unhappy customers without proper support.",
+    advice: "Ask: “What specific stressful situations does this role face most often?”",
   },
   {
-    regex: /(?:ненормированн|ненормированный рабочий|готовность к переработк|быть на связи 24\/7|на связи в выходн)/i,
+    regex: /(?:unlimited overtime|work overtime|24\/7|on[- ]call|weekend availability|willing to work late)/i,
     category: "overwork",
-    categoryRu: "Режим работы",
+    categoryRu: "Working Hours",
     severity: "high",
-    keyword: "Ненормированный рабочий день / 24/7",
-    translation: "Переработки воспринимаются как должное и, скорее всего, не оплачиваются. Границы личного времени будут регулярно нарушаться.",
-    advice: "Уточните: «Как часто сотрудники задерживаются после окончания рабочего дня и как эти часы компенсируются?»",
+    keyword: "Unlimited Working Hours / 24/7",
+    translation: "Overtime is treated as expected and is likely unpaid. Your personal time boundaries will be regularly crossed.",
+    advice: "Ask: “How often do employees stay late, and how are those extra hours compensated?”",
   },
   {
-    regex: /(?:многозадачност|умение работать в режиме многозадачности)/i,
+    regex: /(?:multitask|multiple hats|wear many hats)/i,
     category: "scope",
-    categoryRu: "Размытые обязанности",
+    categoryRu: "Unclear Responsibilities",
     severity: "medium",
-    keyword: "Многозадачность",
-    translation: "Совмещение обязанностей 2-3 сотрудников без дополнительной оплаты. Приоритеты будут меняться несколько раз в день.",
-    advice: "Спросите: «Какие 3 главные метрики или задачи будут ключевыми для оценки моей работы в первые 3 месяца?»",
+    keyword: "Multitasking",
+    translation: "You will cover the responsibilities of 2-3 employees without extra pay. Priorities will change several times a day.",
+    advice: "Ask: “What are the 3 main metrics or goals used to evaluate my work in the first 3 months?”",
   },
   {
-    regex: /(?:доход без потолка|высокий % с продаж|только процент|без оклада|оклад по договоренност)/i,
+    regex: /(?:unlimited income|uncapped commission|commission[- ]only|no base salary|OTE only|percentage only)/i,
     category: "compensation",
-    categoryRu: "Финансовая стабильность",
+    categoryRu: "Financial Stability",
     severity: "high",
-    keyword: "Доход без потолка / Высокий %",
-    translation: "Гарантированный фиксированный оклад отсутствует или минимален (МРОТ). Весь обещанный доход привязан к жесткому труднодостижимому плану.",
-    advice: "Обязательно спросите: «Каков гарантированный фиксированный оклад до вычета налогов и какой % сотрудников реально выполняет план на 100%?»",
+    keyword: "Unlimited Income / Uncapped Commission",
+    translation: "There is no guaranteed base salary, or it is minimal. All promised income depends on an aggressive, hard-to-reach target.",
+    advice: "Definitely ask: “What is the guaranteed base salary before taxes, and what percentage of employees actually hit 100% of target?”",
   },
   {
-    regex: /(?:мы как семья|семейная атмосфера|коллектив как семья)/i,
+    regex: /(?:we are a family|family atmosphere|work family)/i,
     category: "culture",
-    categoryRu: "Культура компании",
+    categoryRu: "Company Culture",
     severity: "medium",
-    keyword: "Мы как семья",
-    translation: "В «семьях» не принято просить прибавку к зарплате, требовать оплаты переработок или соблюдать строгие должностные инструкции. Манипуляции чувством долга.",
-    advice: "Спросите: «Как в компании устроены процессы регулярного пересмотра зарплаты и грейдов?»",
+    keyword: "We Are a Family",
+    translation: "In “families,” it is not customary to ask for a raise, demand overtime pay, or follow strict job descriptions. Guilt-based manipulation is common.",
+    advice: "Ask: “How are salary reviews and leveling processes structured at the company?”",
   },
   {
-    regex: /(?:молодой дружный коллектив|печеньки и кофе|чай, печеньки)/i,
+    regex: /(?:young and dynamic team|ping pong|free snacks|beer fridge|foosball)/i,
     category: "culture",
-    categoryRu: "Офисная культура",
+    categoryRu: "Office Culture",
     severity: "low",
-    keyword: "Молодой дружный коллектив / Печеньки",
-    translation: "Часто используется как замена достойному соцпакету, ДМС или нормальной рыночной зарплате, либо указывает на высокую текучесть кадров.",
-    advice: "Спросите: «Какая средняя продолжительность работы специалистов в этом отделе?»",
+    keyword: "Young Dynamic Team / Free Snacks",
+    translation: "Often used as a substitute for a solid benefits package, health insurance, or a fair market salary — or it signals high turnover.",
+    advice: "Ask: “What is the average tenure of specialists in this department?”",
   },
   {
-    regex: /(?:работа на результат без оправданий|жесткий контроль|штраф|система штрафов)/i,
+    regex: /(?:no excuses|strict control|fines|penalty system|results[- ]only)/i,
     category: "management",
-    categoryRu: "Стиль управления",
+    categoryRu: "Management Style",
     severity: "high",
-    keyword: "Штрафы / Работа без оправданий",
-    translation: "Авторитарный стиль руководства, поиск виноватых вместо исправления системных ошибок, незаконные депремирования.",
-    advice: "Спросите: «Как руководство реагирует на объективные сложности и форс-мажоры при выполнении проекта?»",
+    keyword: "Penalties / No Excuses",
+    translation: "Authoritarian management, blame-seeking instead of fixing systemic issues, and possibly unlawful pay deductions.",
+    advice: "Ask: “How does leadership respond to legitimate obstacles and force majeure during a project?”",
   },
   {
-    regex: /(?:мастер на все руки|широкий круг задач|от чайника до стратегии|универсальный солдат)/i,
+    regex: /(?:jack of all trades|wide range of tasks|from admin to strategy|universal soldier)/i,
     category: "scope",
-    categoryRu: "Размытая зона ответственности",
+    categoryRu: "Unclear Scope",
     severity: "medium",
-    keyword: "Широкий круг задач / Мастер на все руки",
-    translation: "Компания экономит на специализированных сотрудниках и ждёт, что один человек закроет функции целого отдела.",
-    advice: "Спросите: «Есть ли в компании профильные специалисты по смежным задачам или вся ответственность на мне?»",
+    keyword: "Wide Range of Tasks / Jack of All Trades",
+    translation: "The company is saving on specialized hires and expects one person to cover an entire department's functions.",
+    advice: "Ask: “Are there dedicated specialists for adjacent work, or does all of that responsibility fall on me?”",
   },
   {
-    regex: /(?:динамично развивающаяся|стартап в стадии|высокая неопределенность)/i,
+    regex: /(?:fast[- ]paced|dynamic startup|high uncertainty|startup environment)/i,
     category: "management",
-    categoryRu: "Стабильность процессов",
+    categoryRu: "Process Stability",
     severity: "low",
-    keyword: "Высокая динамика / Неопределенность",
-    translation: "Процессы не выстроены, регламентов нет, вам придется самостоятельно тушить пожары и на ходу изобретать регламенты.",
-    advice: "Спросите: «Кто будет принимать решения по моим предложениям и насколько выстроена субординация?»",
+    keyword: "High Pace / Uncertainty",
+    translation: "Processes are not established and there are no playbooks. You will be putting out fires and inventing procedures on the fly.",
+    advice: "Ask: “Who will make decisions on my proposals, and how clear is the reporting structure?”",
   },
 ];
 
@@ -119,14 +119,14 @@ export function analyzeJobRedFlags(jobText: string): JobRedFlagsAnalysis {
   if (!jobText || jobText.trim().length < 30) {
     return {
       adequacyScore: 90,
-      verdictTitle: "Слишком короткий текст для полного рентгена",
-      verdictDescription: "Вставьте полное описание вакансии (обязанности, условия, требования) для глубокого поиска скрытых рисков.",
+      verdictTitle: "Text is too short for a full X-ray",
+      verdictDescription: "Paste the full job description (responsibilities, conditions, requirements) to search for hidden risks in depth.",
       verdictTone: "safe",
       triggers: [],
       recommendedQuestions: [
-        "Каковы точные критерии успешности прохождения испытательного срока?",
-        "Каков размер гарантированного фиксированного оклада на руки?",
-        "Каковы причины открытия данной вакансии — расширение штата или замена сотрудника?",
+        "What are the exact criteria for successfully passing the probation period?",
+        "What is the guaranteed base salary after taxes?",
+        "Why is this role open — team expansion or replacing a departing employee?",
       ],
     };
   }
@@ -137,7 +137,7 @@ export function analyzeJobRedFlags(jobText: string): JobRedFlagsAnalysis {
   for (const item of RED_FLAG_DICTIONARY) {
     if (item.regex.test(jobText)) {
       triggers.push({
-        id: "rf-" + item.keyword.toLowerCase().replace(/[^a-zа-я0-9]/gi, "-"),
+        id: "rf-" + item.keyword.toLowerCase().replace(/[^a-z0-9]/gi, "-"),
         category: item.category,
         categoryRu: item.categoryRu,
         severity: item.severity,
@@ -155,17 +155,17 @@ export function analyzeJobRedFlags(jobText: string): JobRedFlagsAnalysis {
   // Calculate adequacy score (100 - penalties, capped at 100, min 25)
   const adequacyScore = Math.max(25, Math.min(100, 100 - penaltyPoints));
 
-  let verdictTitle = "Безопасная и прозрачная вакансия";
-  let verdictDescription = "Критичных скрытых ловушек в тексте не обнаружено. Обязанности и условия сформулированы профессионально.";
+  let verdictTitle = "Safe and transparent job posting";
+  let verdictDescription = "No critical hidden traps were found in the text. Responsibilities and conditions are described professionally.";
   let verdictTone: "safe" | "warning" | "danger" = "safe";
 
   if (adequacyScore < 60 || penaltyPoints >= 35) {
-    verdictTitle = "Высокий риск токсичности и переработок";
-    verdictDescription = "В тексте найдены маркеры жесткого давления, размытых обязанностей или нестабильной оплаты. Будьте предельно внимательны на интервью.";
+    verdictTitle = "High risk of toxicity and overwork";
+    verdictDescription = "The text contains markers of intense pressure, unclear responsibilities, or unstable pay. Be extremely careful during the interview.";
     verdictTone = "danger";
   } else if (adequacyScore < 85 || penaltyPoints > 0) {
-    verdictTitle = "Есть риски переработок и размытых зон";
-    verdictDescription = "Вакансия рабочая, но требует обязательного прояснения зон ответственности и финансовой фиксации на собеседовании.";
+    verdictTitle = "Some overwork and scope risks";
+    verdictDescription = "The role is viable, but you should clarify the scope of responsibility and lock in compensation details during the interview.";
     verdictTone = "warning";
   }
 
@@ -173,15 +173,15 @@ export function analyzeJobRedFlags(jobText: string): JobRedFlagsAnalysis {
   const recommendedQuestions: string[] = [];
   if (triggers.length > 0) {
     for (const t of triggers.slice(0, 3)) {
-      recommendedQuestions.push(t.advice.replace(/^Спросите:\s*«|»$/g, ""));
+      recommendedQuestions.push(t.advice.replace(/^Ask:\s*[“"]|[”"]$/g, ""));
     }
   }
 
   // Fill up to 3 questions if needed
   const fallbackQuestions = [
-    "Каковы точные критерии успешности прохождения испытательного срока на этой позиции?",
-    "Какой процент сотрудников в вашем отделе стабильно выполняет установленный KPI?",
-    "Почему открылась эта позиция: это расширение команды или уход предыдущего специалиста?",
+    "What are the exact criteria for successfully passing the probation period in this role?",
+    "What percentage of employees in your department consistently meet their KPIs?",
+    "Why is this position open: is it team growth or did the previous specialist leave?",
   ];
 
   for (const q of fallbackQuestions) {

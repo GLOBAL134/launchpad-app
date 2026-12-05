@@ -5,6 +5,7 @@ import { analyzeATSDeterministically } from '@/lib/ats-engine';
 
 const SYSTEM_PROMPT = `You are a world-class Applicant Tracking System (ATS) auditor and executive career strategist.
 Write plain human text only. NEVER use Markdown asterisks (**), hashtags (#), or backticks in the output.
+Respond in English by default. If a desired language is specified, respond in that language.
 
 Compare the provided candidate resume with the target job description.
 Return a STRICT raw JSON response (no backticks, no code fence, no Markdown) adhering to this schema:
@@ -30,19 +31,21 @@ export async function POST(req: NextRequest) {
     const {
       resumeText,
       jobDescription,
-      jobTitle = 'Специалист',
-      companyName = 'Компания',
-      language = 'ru',
+      jobTitle = 'Professional',
+      companyName = 'Company',
+      language = 'en',
     } = body;
 
     if (!resumeText || !jobDescription) {
       return NextResponse.json(
-        { error: 'Необходимо передать текст резюме и описание вакансии' },
+        { error: 'Resume text and job description are required' },
         { status: 400 }
       );
     }
 
     const apiKey = process.env.GEMINI_API_KEY;
+    const languageName =
+      language === 'en' ? 'English' : language === 'ru' ? 'Russian' : language;
 
     if (apiKey && apiKey.trim().length > 10 && !apiKey.includes('placeholder')) {
       try {
@@ -59,7 +62,7 @@ export async function POST(req: NextRequest) {
 
 Target Job Title: ${jobTitle}
 Company: ${companyName}
-Desired Language: ${language}
+Desired Language: ${languageName}
 
 RESUME:
 ${resumeText}
@@ -108,7 +111,7 @@ ${jobDescription}`;
   } catch (error) {
     console.error('[Analyze API Error]:', error);
     return NextResponse.json(
-      { error: 'Внутренняя ошибка сервера при анализе резюме' },
+      { error: 'Internal server error while analyzing the resume' },
       { status: 500 }
     );
   }

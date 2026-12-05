@@ -64,7 +64,7 @@ export default function DashboardOverviewPage() {
 
   const openFollowUpModal = (item: FollowUpItem) => {
     setSelectedFollowUp(item);
-    const customized = `${item.template}\n\nС уважением,\n${userProfile.name}\n${userProfile.phone}`;
+    const customized = `${item.template}\n\nBest regards,\n${userProfile.name}\n${userProfile.phone}`;
     setTemplateText(customized);
     setCopied(false);
   };
@@ -72,7 +72,7 @@ export default function DashboardOverviewPage() {
   const handleCopy = () => {
     navigator.clipboard.writeText(templateText);
     setCopied(true);
-    showToast("Скопировано в буфер обмена!");
+    showToast("Copied to clipboard!");
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -92,22 +92,22 @@ export default function DashboardOverviewPage() {
           <div>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary/20 text-primary border border-primary/30 mb-2">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Активный поиск • Неделя 4</span>
+              <span>Active search • Week 4</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
               {authSession?.isFirstTime
-                ? `Добро пожаловать, ${userProfile.name.trim().split(/\s+/)[0]}! 👋`
-                : `С возвращением, ${userProfile.name.trim().split(/\s+/)[0]}! 👋`}
+                ? `Welcome, ${userProfile.name.trim().split(/\s+/)[0]}! 👋`
+                : `Welcome back, ${userProfile.name.trim().split(/\s+/)[0]}! 👋`}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
               {totalApps > 0 ? (
                 <>
-                  У вас <span className="text-foreground font-semibold">{interviewCount} назначенных интервью</span> и{" "}
-                  <span className="text-amber-400 font-semibold">{pendingFollowUps.length} напоминания</span> требуют отправки письма рекрутерам.
+                  You have <span className="text-foreground font-semibold">{interviewCount} scheduled interviews</span> and{" "}
+                  <span className="text-amber-400 font-semibold">{pendingFollowUps.length} reminders</span> that need a follow-up email to recruiters.
                 </>
               ) : (
                 <>
-                  Ваш персональный пайплайн готов. Добавьте первый отклик кнопкой «+ Добавить отклик» или проверьте резюме в ATS-сканере.
+                  Your personal pipeline is ready. Add your first application with the "+ Add Application" button or check your resume in the ATS scanner.
                 </>
               )}
             </p>
@@ -117,13 +117,13 @@ export default function DashboardOverviewPage() {
             <Link href="/scanner">
               <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-semibold shadow-md shadow-primary/20 cursor-pointer">
                 <ScanSearch className="w-4 h-4 mr-1.5" />
-                Проверить резюме
+                Check Resume
               </Button>
             </Link>
             <Link href="/cover-letter">
               <Button size="sm" variant="outline" className="text-xs font-semibold border-border cursor-pointer">
                 <PenTool className="w-4 h-4 mr-1.5 text-primary" />
-                Создать письмо
+                Create Letter
               </Button>
             </Link>
           </div>
@@ -136,7 +136,7 @@ export default function DashboardOverviewPage() {
         <Card className="bg-card/70 border-border/80">
           <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
             <CardTitle className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              В активном пайплайне
+              In Active Pipeline
             </CardTitle>
             <div className="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center">
               <Briefcase className="w-4 h-4" />
@@ -145,8 +145,8 @@ export default function DashboardOverviewPage() {
           <CardContent>
             <div className="text-2xl font-black">{activeCount}</div>
             <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
-              <span className="text-emerald-400 font-semibold">+{activeCount} откликов</span>
-              <span>в {new Set(applications.map((a) => a.company)).size} компаниях</span>
+              <span className="text-emerald-400 font-semibold">+{activeCount} applications</span>
+              <span>across {new Set(applications.map((a) => a.company)).size} companies</span>
             </p>
           </CardContent>
         </Card>
@@ -155,7 +155,7 @@ export default function DashboardOverviewPage() {
         <Card className="bg-card/70 border-border/80">
           <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
             <CardTitle className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Конверсия в ответ
+              Response Rate
             </CardTitle>
             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
               <TrendingUp className="w-4 h-4" />
@@ -164,8 +164,8 @@ export default function DashboardOverviewPage() {
           <CardContent>
             <div className="text-2xl font-black">{responseRate}%</div>
             <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
-              <span className="text-emerald-400 font-semibold">+18% выше</span>
-              <span>среднего по IT (22%)</span>
+              <span className="text-emerald-400 font-semibold">+18% above</span>
+              <span>the tech average (22%)</span>
             </p>
           </CardContent>
         </Card>
@@ -174,7 +174,7 @@ export default function DashboardOverviewPage() {
         <Card className="bg-card/70 border-border/80">
           <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
             <CardTitle className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Назначено интервью
+              Interviews Scheduled
             </CardTitle>
             <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center">
               <Calendar className="w-4 h-4" />
@@ -184,7 +184,7 @@ export default function DashboardOverviewPage() {
             <div className="text-2xl font-black">{interviewCount}</div>
             <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
               <span className="text-amber-400 font-semibold">
-                {interviewApps.length > 0 ? interviewApps.slice(0, 2).join(" и ") : "Ожидают этапа"}
+                {interviewApps.length > 0 ? interviewApps.slice(0, 2).join(" and ") : "Awaiting this stage"}
               </span>
             </p>
           </CardContent>
@@ -194,7 +194,7 @@ export default function DashboardOverviewPage() {
         <Card className="bg-card/70 border-border/80 bg-gradient-to-br from-emerald-500/5 to-card">
           <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
             <CardTitle className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Получено офферов
+              Offers Received
             </CardTitle>
             <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
               <CheckCircle2 className="w-4 h-4" />
@@ -206,12 +206,12 @@ export default function DashboardOverviewPage() {
               {offerApp ? (
                 <>
                   <span className="text-emerald-400 font-semibold">
-                    {offerApp.company} {offerApp.salary_max ? `(${offerApp.salary_max.toLocaleString("ru-RU")} ₽)` : ""}
+                    {offerApp.company} {offerApp.salary_max ? `($${offerApp.salary_max.toLocaleString("en-US")})` : ""}
                   </span>
-                  <span>• До 5 ноября</span>
+                  <span>• By November 5</span>
                 </>
               ) : (
-                <span className="text-muted-foreground">Пайплайн в работе</span>
+                <span className="text-muted-foreground">Pipeline in progress</span>
               )}
             </p>
           </CardContent>
@@ -222,9 +222,9 @@ export default function DashboardOverviewPage() {
       <Card className="bg-card/70 border-border/80">
         <CardContent className="p-4 sm:p-5">
           <div className="flex items-center justify-between mb-3 text-xs">
-            <span className="font-semibold text-foreground">Распределение откликов по воронке ({totalApps} всего)</span>
+            <span className="font-semibold text-foreground">Application distribution across the pipeline ({totalApps} total)</span>
             <Link href="/tracker" className="text-primary hover:underline flex items-center gap-1">
-              <span>Открыть Канбан</span>
+              <span>Open Kanban</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -232,12 +232,12 @@ export default function DashboardOverviewPage() {
           <div className="h-3 w-full bg-muted/60 rounded-full overflow-hidden flex">
             {totalApps > 0 ? (
               <>
-                <div style={{ width: `${(wishlistCount / totalApps) * 100}%` }} className="bg-slate-400" title={`Избранное: ${wishlistCount}`} />
-                <div style={{ width: `${(appliedCount / totalApps) * 100}%` }} className="bg-blue-500" title={`Отправлено: ${appliedCount}`} />
-                <div style={{ width: `${(screeningCount / totalApps) * 100}%` }} className="bg-cyan-500" title={`Скрининг: ${screeningCount}`} />
-                <div style={{ width: `${(interviewCount / totalApps) * 100}%` }} className="bg-amber-500" title={`Интервью: ${interviewCount}`} />
-                <div style={{ width: `${(offerCount / totalApps) * 100}%` }} className="bg-emerald-500" title={`Оффер: ${offerCount}`} />
-                <div style={{ width: `${(rejectedCount / totalApps) * 100}%` }} className="bg-rose-500" title={`Отказ: ${rejectedCount}`} />
+                <div style={{ width: `${(wishlistCount / totalApps) * 100}%` }} className="bg-slate-400" title={`Wishlist: ${wishlistCount}`} />
+                <div style={{ width: `${(appliedCount / totalApps) * 100}%` }} className="bg-blue-500" title={`Applied: ${appliedCount}`} />
+                <div style={{ width: `${(screeningCount / totalApps) * 100}%` }} className="bg-cyan-500" title={`Screening: ${screeningCount}`} />
+                <div style={{ width: `${(interviewCount / totalApps) * 100}%` }} className="bg-amber-500" title={`Interviewing: ${interviewCount}`} />
+                <div style={{ width: `${(offerCount / totalApps) * 100}%` }} className="bg-emerald-500" title={`Offer: ${offerCount}`} />
+                <div style={{ width: `${(rejectedCount / totalApps) * 100}%` }} className="bg-rose-500" title={`Rejected: ${rejectedCount}`} />
               </>
             ) : (
               <div style={{ width: "100%" }} className="bg-muted" />
@@ -245,12 +245,12 @@ export default function DashboardOverviewPage() {
           </div>
 
           <div className="mt-3 flex flex-wrap gap-4 text-xs text-muted-foreground">
-            <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-slate-400" /> Избранное ({wishlistCount})</div>
-            <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-blue-500" /> Отправлено ({appliedCount})</div>
-            <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-cyan-500" /> Скрининг ({screeningCount})</div>
-            <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-amber-500" /> Интервью ({interviewCount})</div>
-            <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-500" /> Оффер ({offerCount})</div>
-            <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-rose-500" /> Отказ ({rejectedCount})</div>
+            <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-slate-400" /> Wishlist ({wishlistCount})</div>
+            <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-blue-500" /> Applied ({appliedCount})</div>
+            <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-cyan-500" /> Screening ({screeningCount})</div>
+            <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-amber-500" /> Interviewing ({interviewCount})</div>
+            <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-emerald-500" /> Offer ({offerCount})</div>
+            <div className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-rose-500" /> Rejected ({rejectedCount})</div>
           </div>
         </CardContent>
       </Card>
@@ -265,15 +265,15 @@ export default function DashboardOverviewPage() {
               <div>
                 <CardTitle className="text-base font-bold flex items-center gap-2">
                   <BellRing className="w-4 h-4 text-amber-400" />
-                  <span>Требует действий: Очередь Follow-Up ({pendingFollowUps.length})</span>
+                  <span>Action Needed: Follow-Up Queue ({pendingFollowUps.length})</span>
                 </CardTitle>
                 <CardDescription className="text-xs">
-                  Рекрутеры получают сотни писем. Вежливое напоминание увеличивает шанс ответа на ~34%.
+                  Recruiters receive hundreds of emails. A polite reminder boosts your response chance by ~34%.
                 </CardDescription>
               </div>
               <Link href="/follow-ups">
                 <Button variant="ghost" size="sm" className="text-xs text-primary hover:text-primary cursor-pointer">
-                  Все напоминания
+                  All Reminders
                   <ChevronRight className="w-4 h-4 ml-1" />
                 </Button>
               </Link>
@@ -281,7 +281,7 @@ export default function DashboardOverviewPage() {
             <CardContent className="space-y-3">
               {pendingFollowUps.length === 0 ? (
                 <div className="p-6 text-center text-xs text-muted-foreground border border-dashed border-border rounded-xl">
-                  🎉 Отлично! Все активные напоминания отправлены. Новые появятся по мере откликов на вакансии.
+                  🎉 Great! All active reminders have been sent. New ones will appear as you apply to jobs.
                 </div>
               ) : (
                 pendingFollowUps.map((item) => (
@@ -301,7 +301,7 @@ export default function DashboardOverviewPage() {
                         <div className="flex items-center gap-2">
                           <span className="font-semibold text-sm text-foreground">{item.company}</span>
                           <Badge variant="outline" className="text-xs px-1.5 py-0 border-blue-500/40 text-blue-400">
-                            {item.urgency === "overdue" ? "Просрочено" : item.urgency === "today" ? "Сегодня" : "Скоро"}
+                            {item.urgency === "overdue" ? "Overdue" : item.urgency === "today" ? "Today" : "Soon"}
                           </Badge>
                         </div>
                         <p className="text-xs text-muted-foreground">{item.position}</p>
@@ -310,7 +310,7 @@ export default function DashboardOverviewPage() {
 
                     <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
                       <span className="text-xs text-amber-400/90 font-medium mr-1">
-                        Пора написать
+                        Time to reach out
                       </span>
                       <Button
                         size="sm"
@@ -318,13 +318,13 @@ export default function DashboardOverviewPage() {
                         onClick={() => openFollowUpModal(item)}
                         className="text-xs h-7 border-border cursor-pointer"
                       >
-                        Готовый шаблон
+                        Ready Template
                       </Button>
                       <Button
                         size="sm"
                         onClick={() => markFollowUpSent(item.id)}
                         className="text-xs h-7 bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer"
-                        title="Отметить отправленным"
+                        title="Mark as sent"
                       >
                         ✓
                       </Button>
@@ -344,21 +344,21 @@ export default function DashboardOverviewPage() {
               <div className="flex items-center justify-between">
                 <CardTitle className="text-sm font-bold flex items-center gap-2">
                   <ScanSearch className="w-4 h-4 text-primary" />
-                  <span>Последний ATS-аудит</span>
+                  <span>Latest ATS Audit</span>
                 </CardTitle>
                 <Badge variant="outline" className="text-xs text-emerald-400 border-emerald-500/30 bg-emerald-500/10">
-                  82% Совпадение
+                  82% Match
                 </Badge>
               </div>
               <CardDescription className="text-xs">
-                Аудит под вакансию: Senior Product Manager
+                Audit for: Senior Product Manager
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               <div className="space-y-1">
                 <div className="flex justify-between text-xs">
-                  <span className="text-muted-foreground">Ключевые навыки найдены:</span>
-                  <span className="font-bold text-foreground">11 из 14 распознано</span>
+                  <span className="text-muted-foreground">Key skills found:</span>
+                  <span className="font-bold text-foreground">11 of 14 recognized</span>
                 </div>
                 <Progress value={82} className="h-2" />
               </div>
@@ -366,10 +366,10 @@ export default function DashboardOverviewPage() {
               <div className="space-y-1.5 pt-2 border-t border-border/50 text-xs">
                 <div className="flex items-center gap-1.5 text-emerald-400 font-semibold text-xs">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Распознанные совпадения:</span>
+                  <span>Recognized matches:</span>
                 </div>
                 <div className="flex flex-wrap gap-1">
-                  {["CI/CD", "Agile", "A/B-тестирование", "Product Strategy", "Roadmap"].map((s, i) => (
+                  {["CI/CD", "Agile", "A/B Testing", "Product Strategy", "Roadmap"].map((s, i) => (
                     <span key={i} className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 text-xs border border-emerald-500/20">
                       ✓ {s}
                     </span>
@@ -380,7 +380,7 @@ export default function DashboardOverviewPage() {
               <div className="pt-2">
                 <Link href="/scanner">
                   <Button variant="outline" size="sm" className="w-full text-xs cursor-pointer">
-                    Открыть полный аудит и правки
+                    Open Full Audit and Fixes
                     <ChevronRight className="w-3.5 h-3.5 ml-1" />
                   </Button>
                 </Link>
@@ -396,7 +396,7 @@ export default function DashboardOverviewPage() {
           <DialogHeader>
             <DialogTitle className="text-base font-bold flex items-center gap-2">
               <Mail className="w-4 h-4 text-primary" />
-              <span>Шаблон напоминания рекрутеру</span>
+              <span>Recruiter Reminder Template</span>
             </DialogTitle>
           </DialogHeader>
 
@@ -404,17 +404,17 @@ export default function DashboardOverviewPage() {
             <div className="space-y-3 py-2 text-xs">
               <div className="flex justify-between p-2.5 rounded-lg bg-background/60 border border-border">
                 <div>
-                  <span className="text-muted-foreground">Компания: </span>
+                  <span className="text-muted-foreground">Company: </span>
                   <span className="font-semibold text-foreground">{selectedFollowUp.company}</span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground">Должность: </span>
+                  <span className="text-muted-foreground">Role: </span>
                   <span className="font-semibold text-foreground">{selectedFollowUp.position}</span>
                 </div>
               </div>
 
               <div>
-                <span className="text-muted-foreground block mb-1">Текст письма (доступен для редактирования):</span>
+                <span className="text-muted-foreground block mb-1">Email text (editable):</span>
                 <Textarea
                   value={templateText}
                   onChange={(e) => setTemplateText(e.target.value)}
@@ -433,12 +433,12 @@ export default function DashboardOverviewPage() {
                   {copied ? (
                     <>
                       <Check className="w-3.5 h-3.5 mr-1 text-emerald-400" />
-                      Скопировано!
+                      Copied!
                     </>
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5 mr-1" />
-                      Скопировать текст
+                      Copy Text
                     </>
                   )}
                 </Button>
@@ -448,7 +448,7 @@ export default function DashboardOverviewPage() {
                   className="text-xs bg-primary text-primary-foreground cursor-pointer"
                 >
                   <Mail className="w-3.5 h-3.5 mr-1" />
-                  Отправить по Email
+                  Send by Email
                 </Button>
                 <Button
                   size="sm"
@@ -459,7 +459,7 @@ export default function DashboardOverviewPage() {
                   }}
                   className="text-xs cursor-pointer"
                 >
-                  ✓ Отметить отправленным
+                  ✓ Mark as Sent
                 </Button>
               </DialogFooter>
             </div>

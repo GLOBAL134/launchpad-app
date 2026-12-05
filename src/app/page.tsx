@@ -70,7 +70,7 @@ export default function LandingPage() {
     if (activateKey && verifyAndActivateProKey(activateKey)) {
       setIsPro(true);
       setRemainingScans(Infinity);
-      showToast("🎉 Доступ PRO успешно активирован! Все функции и скачивания разблокированы.");
+      showToast("🎉 PRO access activated successfully! All features and downloads are unlocked.");
       const url = new URL(window.location.href);
       url.searchParams.delete("activate_pro");
       url.searchParams.delete("pro_key");
@@ -88,24 +88,24 @@ export default function LandingPage() {
 
   const faqs = [
     {
-      q: "Что такое ATS и почему 75% резюме отсеиваются роботами?",
-      a: "ATS (Applicant Tracking System) — это автоматизированное ПО (Workday, Taleo, Greenhouse, E-Staff, Поток и др.), которое парсит и фильтрует резюме соискателей до того, как их увидит человек. Если в тексте резюме не хватает точных ключевых слов из описания вакансии или используется несовместимое форматирование (таблицы, графика, многоколоночные блоки), кандидат автоматически получает низкий рейтинг соответствия и отсеивается.",
+      q: "What is an ATS, and why do robots reject 75% of resumes?",
+      a: "An ATS (Applicant Tracking System) is automated software (Workday, Taleo, Greenhouse, Lever, iCIMS, and others) that parses and filters candidate resumes before a human sees them. If the resume text is missing exact keywords from the job description or uses incompatible formatting (tables, graphics, multi-column blocks), the candidate automatically receives a low match score and is filtered out.",
     },
     {
-      q: "Как работает оплата тарифа PRO?",
-      a: "Мы подключены к официальному сертифицированному платежному шлюзу Tribute (Web + Telegram). Вы можете безопасно оплатить подписку любой банковской картой (МИР, Visa, Mastercard) в браузере или через Telegram Stars / приложение. После оплаты вы получаете ключ активации для мгновенного доступа ко всем безлимитным возможностям.",
+      q: "How does PRO plan payment work?",
+      a: "We are connected to the official certified Tribute payment gateway (Web + Telegram). You can securely pay for your subscription with any major bank card (Visa, Mastercard, American Express) in the browser or through Telegram Stars / the app. After payment, you receive an activation key for instant access to all unlimited features.",
     },
     {
-      q: "Безопасны ли мои персональные данные и файлы резюме?",
-      a: "Абсолютно. Ваши резюме и данные об откликах принадлежат только вам. Мы не передаем персональные данные сторонним рекрутинговым агентствам и не продаем базу резюме. Анализ текста осуществляется в изолированном контексте нейросети без обучения на ваших конфиденциальных данных.",
+      q: "Are my personal data and resume files safe?",
+      a: "Absolutely. Your resumes and application data belong only to you. We do not share personal data with third-party recruiting agencies and we do not sell resume databases. Text analysis runs in an isolated AI context without training on your confidential data.",
     },
     {
-      q: "Могу ли я полноценно использовать LaunchPad бесплатно?",
-      a: "Да! Базовый тариф Starter навсегда бесплатен. Вы получаете доступ к Канбан-доске откликов, до 15 активных вакансий в пайплайне, а также 2 бесплатным ATS-сканированиям резюме и генерациям сопроводительных писем. Этого достаточно, чтобы оценить всю силу сервиса.",
+      q: "Can I use LaunchPad fully for free?",
+      a: "Yes! The Starter plan is free forever. You get access to the application Kanban board, up to 15 active roles in your pipeline, plus 2 free ATS resume scans and cover letter generations. That is enough to experience the full power of the service.",
     },
     {
-      q: "Подходит ли сервис для международного поиска работы (FAANG, удаленка, релокация)?",
-      a: "Да, наш AI-сканер и модуль сопроводительных писем одинаково эффективно работают как с вакансиями на русском языке (hh.ru, Хабр Карьера, Т-Банк, Яндекс), так и на английском языке (LinkedIn, RemoteOK, Wellfound, Crunchbase) с учётом стандартов международного резюме формата US/EU.",
+      q: "Is the service suitable for international job searches (FAANG, remote, relocation)?",
+      a: "Yes. Our AI scanner and cover letter module work equally well with roles on LinkedIn, Indeed, Wellfound, Google, Stripe, and company career pages, following US/EU international resume standards.",
     },
   ];
 
@@ -153,22 +153,22 @@ export default function LandingPage() {
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 hover:text-white transition whitespace-nowrap"
             >
               <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-              <span>Примеры резюме (95%)</span>
+              <span>Resume examples (95%)</span>
             </Link>
             <a href="#features" className="hover:text-foreground transition-colors whitespace-nowrap">
-              Возможности
+              Features
             </a>
             <a href="#funnel-calculator" className="hover:text-foreground transition-colors whitespace-nowrap">
-              Калькулятор
+              Calculator
             </a>
             <a href="#pain-points" className="hover:text-foreground transition-colors whitespace-nowrap">
-              Проблема
+              The Problem
             </a>
             <a href="#workflow" className="hover:text-foreground transition-colors whitespace-nowrap">
-              Как это работает
+              How it works
             </a>
             <a href="#pricing" className="hover:text-foreground transition-colors whitespace-nowrap">
-              Тарифы
+              Pricing
             </a>
             <a href="#faq" className="hover:text-foreground transition-colors whitespace-nowrap">
               FAQ
@@ -197,7 +197,7 @@ export default function LandingPage() {
               <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <Link href="/dashboard" className="shrink-0">
                   <Button className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/20 font-medium text-xs sm:text-sm cursor-pointer whitespace-nowrap h-8 sm:h-9 px-2.5 sm:px-4">
-                    <span>Кабинет</span>
+                    <span>Dashboard</span>
                     <span className="max-w-[70px] sm:max-w-[110px] truncate hidden md:inline ml-1 opacity-80">
                       ({userProfile.name.trim().split(/\s+/)[0]})
                     </span>
@@ -206,7 +206,7 @@ export default function LandingPage() {
                 </Link>
                 <button
                   onClick={logout}
-                  title="Выйти из аккаунта (Logout)"
+                  title="Log out"
                   className="text-muted-foreground hover:text-rose-400 p-1.5 sm:p-2 rounded-lg hover:bg-muted/70 transition cursor-pointer shrink-0"
                 >
                   <LogOut className="w-4 h-4" />
@@ -219,14 +219,14 @@ export default function LandingPage() {
                   onClick={() => openAuthModal("login")}
                   className="text-xs text-muted-foreground hover:text-foreground cursor-pointer font-semibold whitespace-nowrap h-8 sm:h-9 px-2.5 sm:px-3"
                 >
-                  Войти
+                  Log in
                 </Button>
                 <Button
                   onClick={() => openAuthModal("register")}
                   className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-md shadow-primary/20 font-medium text-xs sm:text-sm cursor-pointer whitespace-nowrap h-8 sm:h-9 px-2.5 sm:px-4"
                 >
-                  <span className="hidden sm:inline">Запустить командный центр</span>
-                  <span className="sm:hidden">Начать</span>
+                  <span className="hidden sm:inline">Launch Command Center</span>
+                  <span className="sm:hidden">Start</span>
                   <ArrowRight className="w-3.5 h-3.5 ml-1 sm:ml-1.5 shrink-0" />
                 </Button>
               </div>
@@ -243,19 +243,19 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-xs font-semibold text-primary mb-6 animate-pulse">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Платформа поиска работы 2026 с поддержкой нейросетей</span>
+            <span>The 2026 AI-powered job search platform</span>
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight max-w-4xl mx-auto leading-[1.15]">
-            Проходите фильтры роботов ATS и получайте{" "}
+            Beat ATS robot filters and get{" "}
             <span className="bg-gradient-to-r from-primary via-indigo-400 to-sky-400 bg-clip-text text-transparent">
-              в 3 раза больше
+              3x more
             </span>{" "}
-            приглашений на интервью
+            interview invitations
           </h1>
 
           <p className="mt-6 text-base sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Автоматический аудит резюме алгоритмами ATS, генерация персонализированных сопроводительных писем без артефактов и Канбан-трекер откликов в едином командном центре.
+            Automated resume audits with ATS algorithms, personalized cover letters without AI artifacts, and a Kanban application tracker in one command center.
           </p>
 
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -270,12 +270,12 @@ export default function LandingPage() {
               }}
               className="w-full sm:w-auto h-12 px-8 text-base bg-primary text-primary-foreground hover:bg-primary/90 shadow-xl shadow-primary/25 font-bold cursor-pointer"
             >
-              Запустить ATS-аудит резюме
+              Start Free ATS Resume Audit
               <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
             <a href="#how-it-works">
               <Button size="lg" variant="outline" className="w-full sm:w-auto h-12 px-8 text-base border-border/80 hover:bg-muted/50 cursor-pointer">
-                Как это работает
+                How it works
               </Button>
             </a>
           </div>
@@ -283,15 +283,15 @@ export default function LandingPage() {
           <div className="mt-12 flex flex-wrap items-center justify-center gap-6 sm:gap-12 text-xs text-muted-foreground">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              <span>Бесплатные проверки на старте</span>
+              <span>Free scans to get started</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              <span>Оплата картами РФ и через Telegram</span>
+              <span>Pay by card or through Telegram</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              <span>Без «нейрозвёздочек» и шаблонной воды</span>
+              <span>No AI artifacts or template fluff</span>
             </div>
           </div>
 
@@ -301,24 +301,24 @@ export default function LandingPage() {
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1.5">
                 <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-primary" />
-                  <span>Проверьте демо ATS-сканера для вашей сферы (1 клик):</span>
+                  <span>Try the ATS scanner demo for your field (1 click):</span>
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  Без регистрации • Мгновенный скоринг 55/15/15/15
+                  No signup • Instant 55/15/15/15 scoring
                 </span>
               </div>
 
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:flex-wrap no-scrollbar">
                 {[
-                  { role: "accountant", label: "💼 Бухгалтер" },
-                  { role: "sales", label: "📈 Продажи / РОП" },
-                  { role: "marketing", label: "🎯 Маркетинг" },
-                  { role: "lawyer", label: "⚖️ Юрист" },
-                  { role: "hr", label: "👥 HR / Рекрутер" },
-                  { role: "engineer", label: "⚙️ Инженер / ГИП" },
-                  { role: "logistics", label: "🚛 Логист / ВЭД" },
-                  { role: "executive", label: "👔 Руководитель" },
-                  { role: "it", label: "💻 IT-специалист" },
+                  { role: "accountant", label: "💼 Accountant" },
+                  { role: "sales", label: "📈 Sales / Sales Lead" },
+                  { role: "marketing", label: "🎯 Marketing" },
+                  { role: "lawyer", label: "⚖️ Lawyer" },
+                  { role: "hr", label: "👥 HR / Recruiter" },
+                  { role: "engineer", label: "⚙️ Engineer / Project Lead" },
+                  { role: "logistics", label: "🚛 Logistics / Trade" },
+                  { role: "executive", label: "👔 Executive" },
+                  { role: "it", label: "💻 IT Specialist" },
                 ].map((item) => (
                   <Link
                     key={item.role}
@@ -343,10 +343,10 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              Почему 75% резюме отклоняются роботами до того, как их увидит рекрутер?
+              Why do robots reject 75% of resumes before a recruiter ever sees them?
             </h2>
             <p className="mt-4 text-muted-foreground text-sm sm:text-base">
-              Современные компании используют системы автоматического скрининга (ATS), которые безжалостно отсеивают отличных кандидатов.
+              Modern companies use automated screening systems (ATS) that ruthlessly filter out excellent candidates.
             </p>
           </div>
 
@@ -355,9 +355,9 @@ export default function LandingPage() {
               <div className="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 flex items-center justify-center font-bold text-lg">
                 ✕
               </div>
-              <h3 className="text-lg font-bold">Отсутствие точных ключевых слов</h3>
+              <h3 className="text-lg font-bold">Missing exact keywords</h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                Если в вашем резюме нет специфических терминов из описания вакансии, алгоритм ставит резюме оценку 40% и отправляет в архив.
+                If your resume lacks the specific terms from the job description, the algorithm scores it 40% and sends it to the archive.
               </p>
             </div>
 
@@ -365,9 +365,9 @@ export default function LandingPage() {
               <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-lg">
                 ⚠️
               </div>
-              <h3 className="text-lg font-bold">Несовместимое форматирование</h3>
+              <h3 className="text-lg font-bold">Incompatible formatting</h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                Таблицы, колонки, графические шкалы навыков и иконки «ломают» парсеры, превращая текст резюме в нечитаемую кашу.
+                Tables, columns, visual skill bars, and icons break parsers, turning your resume text into unreadable mush.
               </p>
             </div>
 
@@ -375,9 +375,9 @@ export default function LandingPage() {
               <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-lg">
                 📉
               </div>
-              <h3 className="text-lg font-bold">Размытые результаты без цифр</h3>
+              <h3 className="text-lg font-bold">Vague results without numbers</h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                Описания вроде «занимался разработкой» вместо оцифрованных результатов снижают шансы выделиться среди сотен других откликов.
+                Descriptions like "worked on development" instead of quantified results reduce your chances of standing out among hundreds of applications.
               </p>
             </div>
           </div>
@@ -389,35 +389,35 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <Badge variant="outline" className="mb-3 text-primary border-primary/30 bg-primary/10">
-              Командный центр
+              Command Center
             </Badge>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              Всё необходимое для оффера мечты в одной экосистеме
+              Everything you need for your dream offer in one ecosystem
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="bg-card/70 border border-border p-6 rounded-2xl space-y-3">
               <ScanSearch className="w-8 h-8 text-primary" />
-              <h3 className="text-lg font-bold">AI ATS-сканер резюме</h3>
+              <h3 className="text-lg font-bold">AI ATS Resume Scanner</h3>
               <p className="text-xs sm:text-sm text-muted-foreground">
-                Моментальный расчёт коэффициента совпадения с вакансией, выявление упущенных ключевых навыков и конкретные советы по усилению.
+                Instant match score against the job, detection of missing key skills, and specific recommendations to strengthen your resume.
               </p>
             </div>
 
             <div className="bg-card/70 border border-border p-6 rounded-2xl space-y-3">
               <PenTool className="w-8 h-8 text-primary" />
-              <h3 className="text-lg font-bold">Студия сопроводительных писем</h3>
+              <h3 className="text-lg font-bold">Cover Letter Studio</h3>
               <p className="text-xs sm:text-sm text-muted-foreground">
-                Генерация живых текстов под культуру компании без шаблонных заглушек и нейрозвёздочек, готовых к отправке в 1 клик.
+                Generate authentic copy tailored to company culture, free of template placeholders and AI artifacts, ready to send in 1 click.
               </p>
             </div>
 
             <div className="bg-card/70 border border-border p-6 rounded-2xl space-y-3">
               <Kanban className="w-8 h-8 text-primary" />
-              <h3 className="text-lg font-bold">Канбан-трекер откликов</h3>
+              <h3 className="text-lg font-bold">Kanban Application Tracker</h3>
               <p className="text-xs sm:text-sm text-muted-foreground">
-                Наглядное управление этапами (Избранное, Отправлено, Скрининг, Интервью, Оффер) и своевременные напоминания о повторных письмах.
+                Visual stage management (Saved, Applied, Screening, Interview, Offer) with timely follow-up reminders.
               </p>
             </div>
           </div>
@@ -429,13 +429,13 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <Badge variant="outline" className="mb-3 text-primary border-primary/30 bg-primary/10">
-              Честные и прозрачные тарифы
+              Honest, transparent pricing
             </Badge>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              Инвестируйте в карьеру с гарантией результата
+              Invest in your career with a results guarantee
             </h2>
             <p className="mt-4 text-muted-foreground text-sm">
-              Официальная оплата через Tribute любыми российскими и зарубежными банковскими картами (МИР, Visa, Mastercard) или через Telegram.
+              Official payment through Tribute with any major bank card (Visa, Mastercard, American Express) or via Telegram.
             </p>
           </div>
 
@@ -443,56 +443,56 @@ export default function LandingPage() {
             {/* Free Tier */}
             <div className="bg-card border border-border rounded-2xl p-6 flex flex-col justify-between">
               <div>
-                <h3 className="text-lg font-bold mb-1">Базовый старт</h3>
-                <p className="text-xs text-muted-foreground mb-4">Для спокойного поиска и первого знакомства</p>
-                <div className="text-3xl font-bold mb-6">0 ₽ <span className="text-xs font-normal text-muted-foreground">/ навсегда</span></div>
+                <h3 className="text-lg font-bold mb-1">Starter</h3>
+                <p className="text-xs text-muted-foreground mb-4">For a relaxed search and a first look around</p>
+                <div className="text-3xl font-bold mb-6">Free <span className="text-xs font-normal text-muted-foreground">/ forever</span></div>
                 <ul className="space-y-3 text-xs text-muted-foreground">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" /> До 15 активных откликов в пайплайне
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Up to 15 active applications in your pipeline
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" /> 2 бесплатные AI ATS-проверки резюме
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400" /> 2 free AI ATS resume scans
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Генератор сопроводительных писем
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Cover letter generator
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Канбан-доска вакансий
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Kanban job board
                   </li>
                 </ul>
               </div>
               <Link href="/dashboard" className="mt-8">
-                <Button variant="outline" className="w-full cursor-pointer">Перейти в кабинет</Button>
+                <Button variant="outline" className="w-full cursor-pointer">Open Dashboard</Button>
               </Link>
             </div>
 
             {/* Pro Tier */}
             <div className="bg-card border-2 border-indigo-500 rounded-2xl p-6 flex flex-col justify-between relative shadow-xl shadow-indigo-500/10 bg-indigo-500/[0.02]">
               <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-indigo-600 text-white text-xs font-bold rounded-full uppercase tracking-wider">
-                Полный доступ
+                Full Access
               </div>
               <div>
                 <h3 className="text-lg font-bold mb-1">LaunchPad AI PRO</h3>
-                <p className="text-xs text-muted-foreground mb-4">Максимальная мощность для быстрого оффера</p>
-                <div className="text-3xl font-bold mb-6">PRO <span className="text-xs font-normal text-muted-foreground">/ Безлимит</span></div>
+                <p className="text-xs text-muted-foreground mb-4">Maximum power for a fast offer</p>
+                <div className="text-3xl font-bold mb-6">PRO <span className="text-xs font-normal text-muted-foreground">/ Unlimited</span></div>
                 <ul className="space-y-3 text-xs text-foreground">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-400" /> Безлимитный трекинг вакансий
+                    <CheckCircle2 className="w-4 h-4 text-indigo-400" /> Unlimited job tracking
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-400" /> Безлимитные AI ATS-проверки резюме
+                    <CheckCircle2 className="w-4 h-4 text-indigo-400" /> Unlimited AI ATS resume scans
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-400" /> Безлимитные сопроводительные письма
+                    <CheckCircle2 className="w-4 h-4 text-indigo-400" /> Unlimited cover letters
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-400" /> Точечное усиление строк резюме (XYZ)
+                    <CheckCircle2 className="w-4 h-4 text-indigo-400" /> Precise resume bullet optimization (XYZ)
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-400" /> Очистка от всех нейрозвёздочек и артефактов
+                    <CheckCircle2 className="w-4 h-4 text-indigo-400" /> Cleanup of every AI artifact
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-400" /> Оплата картой или Telegram Stars
+                    <CheckCircle2 className="w-4 h-4 text-indigo-400" /> Pay by card or Telegram Stars
                   </li>
                 </ul>
               </div>
@@ -500,7 +500,7 @@ export default function LandingPage() {
                 onClick={handleOpenUpgrade}
                 className="mt-8 w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shadow-md shadow-indigo-600/25 cursor-pointer"
               >
-                {isPro ? "✨ PRO уже активен" : "💎 Активировать PRO"}
+                {isPro ? "✨ PRO already active" : "💎 Activate PRO"}
               </Button>
             </div>
           </div>
@@ -512,10 +512,10 @@ export default function LandingPage() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <Badge variant="outline" className="mb-3 text-primary border-primary/30 bg-primary/10">
-              Вопросы и ответы
+              Questions & Answers
             </Badge>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              Часто задаваемые вопросы
+              Frequently asked questions
             </h2>
           </div>
 
@@ -563,19 +563,19 @@ export default function LandingPage() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <span>LaunchPad © 2026. Все права защищены. Интеллектуальный помощник для поиска работы.</span>
+            <span>LaunchPad © 2026. All rights reserved. Your intelligent job search assistant.</span>
           </div>
           <div className="flex flex-wrap items-center gap-4 sm:gap-5">
             <Link href="/privacy" className="text-xs text-muted-foreground hover:text-primary transition-colors underline">
-              Политика конфиденциальности (152-ФЗ)
+              Privacy Policy
             </Link>
             <Link href="/terms" className="text-xs text-muted-foreground hover:text-primary transition-colors underline">
-              Пользовательское соглашение
+              Terms of Service
             </Link>
-            <Link href="/examples" className="text-primary hover:underline font-semibold">Примеры 95% ATS</Link>
-            <Link href="/dashboard" className="hover:text-foreground transition-colors">Дашборд</Link>
-            <Link href="/scanner" className="hover:text-foreground transition-colors">ATS-сканер</Link>
-            <Link href="/cover-letter" className="hover:text-foreground transition-colors">Генератор писем</Link>
+            <Link href="/examples" className="text-primary hover:underline font-semibold">95% ATS Examples</Link>
+            <Link href="/dashboard" className="hover:text-foreground transition-colors">Dashboard</Link>
+            <Link href="/scanner" className="hover:text-foreground transition-colors">ATS Scanner</Link>
+            <Link href="/cover-letter" className="hover:text-foreground transition-colors">Cover Letter Generator</Link>
           </div>
         </div>
       </footer>
@@ -587,7 +587,7 @@ export default function LandingPage() {
         onActivated={() => {
           setIsPro(true);
           setRemainingScans(Infinity);
-          showToast("🎉 Тариф LaunchPad AI PRO успешно активирован!");
+          showToast("🎉 LaunchPad AI PRO activated successfully!");
         }}
       />
     </div>

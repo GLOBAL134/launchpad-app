@@ -9,7 +9,7 @@ export interface UserProfileContactInfo {
 /**
  * Accurately injects/replaces the candidate's real profile credentials (Full Name, Phone, Email)
  * into any resume text (presets, AI generated, or rewritten), completely preventing
- * hallucinated placeholder names like "Алексей Морозов", "Анна Смирнова", "Иван Иванов".
+ * hallucinated placeholder names like "Alex Morgan", "Anna Smith", "John Doe".
  */
 export function injectUserProfileIntoResume(
   resumeText: string,
@@ -31,7 +31,6 @@ export function injectUserProfileIntoResume(
     const l = lines[i].trim();
     if (
       l &&
-      !l.toUpperCase().includes("РЕЗЮМЕ") &&
       !l.toUpperCase().includes("RESUME") &&
       !l.includes("|") &&
       !l.startsWith("•") &&
@@ -98,7 +97,6 @@ export function extractCandidateName(resumeText: string): string {
     const l = lines[i];
     if (
       l &&
-      !l.toUpperCase().includes("РЕЗЮМЕ") &&
       !l.toUpperCase().includes("RESUME") &&
       !l.includes("|") &&
       !l.startsWith("•") &&

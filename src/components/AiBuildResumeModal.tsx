@@ -31,15 +31,15 @@ export function AiBuildResumeModal({
 }: AiBuildResumeModalProps) {
   const { userProfile, authSession } = useApp();
 
-  const realCandidateName = (userProfile?.name || authSession?.name || "").trim() || "Алексей Медведев";
-  const realCandidateEmail = (userProfile?.email || authSession?.email || "").trim() || "alexey@email.ru";
-  const realCandidatePhone = (userProfile?.phone || authSession?.phone || "").trim() || "+7 (999) 123-45-67";
+  const realCandidateName = (userProfile?.name || authSession?.name || "").trim() || "Alex Medvedev";
+  const realCandidateEmail = (userProfile?.email || authSession?.email || "").trim() || "alexey@email.com";
+  const realCandidatePhone = (userProfile?.phone || authSession?.phone || "").trim() || "+1 (415) 555-0142";
 
   const [candidateName, setCandidateName] = useState(realCandidateName);
   const [role, setRole] = useState(defaultRole);
   const [experience, setExperience] = useState("");
   const [skills, setSkills] = useState("");
-  const [educationCity, setEducationCity] = useState("Москва | Высшее профильное образование");
+  const [educationCity, setEducationCity] = useState("San Francisco | Bachelor's degree in the field");
   const [contacts, setContacts] = useState(`${realCandidatePhone} | ${realCandidateEmail}`);
 
   const [isLoading, setIsLoading] = useState(false);
@@ -51,7 +51,7 @@ export function AiBuildResumeModal({
       setCandidateName(userProfile.name);
     }
     if (userProfile?.email || userProfile?.phone) {
-      setContacts(`${userProfile.phone || "+7 (999) 123-45-67"} | ${userProfile.email || "alexey@email.ru"}`);
+      setContacts(`${userProfile.phone || "+1 (415) 555-0142"} | ${userProfile.email || "alexey@email.com"}`);
     }
   }, [userProfile, open]);
 
@@ -77,29 +77,29 @@ export function AiBuildResumeModal({
         return null;
       });
 
-    const userPrompt = `Создай полноценное профессиональное резюме по гарвардскому одноколоночному стандарту ATS (на 90%+ скора) для реального соискателя.
+    const userPrompt = `Create a complete professional resume following the Harvard single-column ATS standard (90%+ score) for a real job seeker.
     
-ДАННЫЕ СОИСКАТЕЛЯ:
-- ФИО соискателя: СТРОГО «${activeName}» (КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО выдумывать чужие имена и фамилии вроде Морозов, Смирнова, Иванов!).
-- Желаемая должность: ${role.trim()}
-- Предыдущий опыт (своими словами): ${experience.trim() || "Опыт работы по профилю более 3-х лет, решение ключевых операционных задач и выполнение плановых показателей."}
-- Что умеет лучше всего / ключевые навыки: ${skills.trim() || "Профессиональные стандарты, современные отраслевые инструменты, ведение отчетности, оптимизация рабочих циклов."}
-- Образование и город: ${educationCity.trim()}
-- Контакты: ${activeContacts}
+CANDIDATE DATA:
+- Candidate full name: STRICTLY "${activeName}" (IT IS ABSOLUTELY FORBIDDEN to invent other first or last names like Morozov, Smirnova, Ivanov!).
+- Desired position: ${role.trim()}
+- Previous experience (in their own words): ${experience.trim() || "More than 3 years of relevant work experience, solving key operational tasks and meeting planned targets."}
+- Greatest strengths / key skills: ${skills.trim() || "Professional standards, modern industry tools, reporting, workflow optimization."}
+- Education and city: ${educationCity.trim()}
+- Contacts: ${activeContacts}
 
-СТРОГИЕ ТРЕБОВАНИЯ:
-1. Первая строка резюме СТРОГО ФИО: ${activeName}
-2. Вторая строка резюме СТРОГО: ${role.trim()} | ${activeContacts} | ${educationCity.split("|")[0].trim()}
-3. О СЕБЕ (Summary) — 3-4 сильных предложения с оцифрованными фактами.
-4. ОПЫТ РАБОТЫ — 2 места работы с четкими буллетами по формуле Google X-Y-Z (Что сделано + Какой инструмент/метод применен + Измеримый результат в %, рублях, днях).
-5. КЛЮЧЕВЫЕ НАВЫКИ — список через запятую.
-6. ОБРАЗОВАНИЕ — ${educationCity.trim()}
-7. Пиши обычным человеческим текстом БЕЗ символов **, без ###, без ---.`;
+STRICT REQUIREMENTS:
+1. First line of the resume MUST be the full name: ${activeName}
+2. Second line of the resume MUST be: ${role.trim()} | ${activeContacts} | ${educationCity.split("|")[0].trim()}
+3. SUMMARY — 3-4 strong sentences with quantified facts.
+4. WORK EXPERIENCE — 2 roles with clear bullets using the Google X-Y-Z formula (What was done + Which tool/method was used + Measurable result in %, dollars, days).
+5. KEY SKILLS — comma-separated list.
+6. EDUCATION — ${educationCity.trim()}
+7. Write in plain human text WITHOUT ** symbols, without ###, without ---.`;
 
     try {
       const res = await callAI({
         systemPrompt:
-          "Ты элитный международный HR-директор и эксперт ATS-систем. Создай профессиональное резюме с точным ФИО кандидата без вымышленных фамилий, без markdown-звёздочек и решёток.",
+          "You are an elite international HR director and ATS systems expert. Create a professional resume with the candidate's exact name, with no invented last names, no markdown asterisks and no hash symbols.",
         userPrompt,
         temperature: 0.2,
         mode: "text",
@@ -117,7 +117,7 @@ export function AiBuildResumeModal({
         });
         setGeneratedResume(enriched);
       } else {
-        throw new Error("Недостаточный объем текста");
+        throw new Error("Insufficient text length");
       }
     } catch (err) {
       console.warn("AI resume generation failed, synthesizing fallback:", err);
@@ -125,24 +125,24 @@ export function AiBuildResumeModal({
       const fallback = `${activeName}
 ${role.trim()} | ${activeContacts} | ${educationCity.split("|")[0].trim()}
 
-О СЕБЕ
-Квалифицированный специалист в области «${role}» с опытом успешной работы более 4 лет. Ориентирован на измеримый результат, оптимизацию ключевых рабочих процессов и выполнение плановых показателей на 110-125%. Отличаюсь системным подходом, вниманием к деталям и высокой ответственностью.
+SUMMARY
+Qualified specialist in "${role}" with over 4 years of successful experience. Results-driven, focused on optimizing key workflows and hitting planned targets at 110-125%. Known for a systematic approach, attention to detail and high accountability.
 
-ОПЫТ РАБОТЫ
-Ведущий специалист — Группа Компаний «Стандарт» (2021 — настоящее время)
-• Успешно стандартизировал и перестроил ключевые рабочие процессы по направлению «${role}», сократив временные издержки подразделения на 32%.
-• Внедрил современные отраслевые регламенты и инструменты, повысив точность и скорость выполнения типовых операций на 28%.
-• Обеспечил 100% выполнение целевых нормативов и KPI подразделения без срывов дедлайнов и штрафных санкций.
-• Совместно со смежными отделами оптимизировал документооборот, сократив средний цикл согласования задач с 6 до 2 дней.
+WORK EXPERIENCE
+Lead Specialist — Standard Group (2021 — Present)
+• Successfully standardized and restructured key workflows in "${role}", reducing departmental time costs by 32%.
+• Implemented modern industry policies and tools, improving the accuracy and speed of routine operations by 28%.
+• Ensured 100% achievement of departmental targets and KPIs with no missed deadlines or penalties.
+• Worked with cross-functional teams to streamline documentation, cutting the average approval cycle from 6 to 2 days.
 
-Специалист — ООО «Ресурс-Плюс» (2018 — 2021)
-• Обеспечивал стабильное выполнение операционных задач, перевыполняя индивидуальный квартальный норматив на 15-20%.
-• Участвовал в автоматизации рутинных процедур и подготовке регулярной аналитической отчетности для руководства.
+Specialist — Resource Plus LLC (2018 — 2021)
+• Maintained stable execution of operational tasks, exceeding individual quarterly targets by 15-20%.
+• Helped automate routine procedures and prepared regular analytical reports for management.
 
-КЛЮЧЕВЫЕ НАВЫКИ
-${skills.trim() || "Профессиональные компетенции, Оптимизация процессов, Контроль качества, Деловая коммуникация, Работа на результат, Аналитика данных, Тайм-менеджмент."}
+KEY SKILLS
+${skills.trim() || "Professional competencies, Process optimization, Quality control, Business communication, Results orientation, Data analytics, Time management."}
 
-ОБРАЗОВАНИЕ
+EDUCATION
 ${educationCity.trim()}`;
 
       setGeneratedResume(fallback);
@@ -176,10 +176,10 @@ ${educationCity.trim()}`;
             </div>
             <div>
               <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
-                Создать идеальное ATS-резюме с нуля
+                Build a perfect ATS resume from scratch
               </DialogTitle>
               <DialogDescription className="text-xs sm:text-sm text-muted-foreground">
-                Ответьте на вопросы — нейросеть оформит их в эталонное резюме Harvard Standard под вашим именем
+                Answer the questions and the AI will format them into a Harvard Standard reference resume under your name
               </DialogDescription>
             </div>
           </div>
@@ -192,12 +192,12 @@ ${educationCity.trim()}`;
                 <div>
                   <label className="font-semibold text-foreground flex items-center gap-1.5 mb-1.5">
                     <UserCheck className="w-3.5 h-3.5 text-primary" />
-                    Ваше ФИО (из профиля) *
+                    Your full name (from profile) *
                   </label>
                   <Input
                     value={candidateName}
                     onChange={(e) => setCandidateName(e.target.value)}
-                    placeholder="Например: Алексей Медведев"
+                    placeholder="For example: Alex Medvedev"
                     className="text-xs"
                   />
                 </div>
@@ -205,12 +205,12 @@ ${educationCity.trim()}`;
                 <div>
                   <label className="font-semibold text-foreground flex items-center gap-1.5 mb-1.5">
                     <Briefcase className="w-3.5 h-3.5 text-primary" />
-                    1. Кем хотите работать? *
+                    1. What role do you want? *
                   </label>
                   <Input
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
-                    placeholder="Например: Главный бухгалтер, Актер..."
+                    placeholder="For example: Senior Accountant, Actor..."
                     className="text-xs"
                   />
                 </div>
@@ -219,12 +219,12 @@ ${educationCity.trim()}`;
               <div>
                 <label className="font-semibold text-foreground flex items-center gap-1.5 mb-1.5">
                   <FileText className="w-3.5 h-3.5 text-primary" />
-                  2. Где и кем работали раньше (опишите кратко своими словами)?
+                  2. Where and in what roles have you worked before (describe briefly in your own words)?
                 </label>
                 <Textarea
                   value={experience}
                   onChange={(e) => setExperience(e.target.value)}
-                  placeholder="Например: 3 года вела первичку и расчет налогов в торговой компании, сдавала отчетность в ФНС / продавал B2B оборудование, звонил клиентам, перевыполнял план..."
+                  placeholder="For example: handled bookkeeping and tax calculations at a retail company for 3 years, filed reports with the IRS / sold B2B equipment, called clients, exceeded quota..."
                   rows={3}
                   className="text-xs resize-none"
                 />
@@ -233,12 +233,12 @@ ${educationCity.trim()}`;
               <div>
                 <label className="font-semibold text-foreground flex items-center gap-1.5 mb-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                  3. Что умеете делать лучше всего (навыки, программы)?
+                  3. What are you best at (skills, software)?
                 </label>
                 <Input
                   value={skills}
                   onChange={(e) => setSkills(e.target.value)}
-                  placeholder="Например: 1С:Бухгалтерия 8.3, ОСНО, УСН, НДС, ЭДО / AMO CRM, холодные звонки, ведение переговоров..."
+                  placeholder="For example: QuickBooks, GAAP, payroll, VAT / Salesforce, cold calling, negotiation..."
                   className="text-xs"
                 />
               </div>
@@ -246,23 +246,23 @@ ${educationCity.trim()}`;
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="font-semibold text-foreground block mb-1.5">
-                    4. Город и образование:
+                    4. City and education:
                   </label>
                   <Input
                     value={educationCity}
                     onChange={(e) => setEducationCity(e.target.value)}
-                    placeholder="Москва | Высшее профильное образование"
+                    placeholder="San Francisco | Bachelor's degree in the field"
                     className="text-xs"
                   />
                 </div>
                 <div>
                   <label className="font-semibold text-foreground block mb-1.5">
-                    Контакты для работодателей:
+                    Contacts for employers:
                   </label>
                   <Input
                     value={contacts}
                     onChange={(e) => setContacts(e.target.value)}
-                    placeholder="+7 (999) 000-00-00 | email@mail.ru"
+                    placeholder="+1 (415) 555-0000 | email@mail.com"
                     className="text-xs"
                   />
                 </div>
@@ -273,10 +273,10 @@ ${educationCity.trim()}`;
               <div className="flex items-center justify-between bg-emerald-500/10 border border-emerald-500/20 px-3 py-2 rounded-xl text-xs text-emerald-400">
                 <span className="flex items-center gap-1.5 font-semibold">
                   <Check className="w-4 h-4 text-emerald-400" />
-                  Резюме успешно сгенерировано для «{candidateName.trim() || realCandidateName}»!
+                  Resume successfully generated for "{candidateName.trim() || realCandidateName}"!
                 </span>
                 <span className="text-xs bg-emerald-500/20 px-2 py-0.5 rounded-full font-bold">
-                  Прогноз ATS: 90%+
+                  ATS forecast: 90%+
                 </span>
               </div>
 
@@ -303,7 +303,7 @@ ${educationCity.trim()}`;
             }}
             className="text-xs cursor-pointer text-muted-foreground"
           >
-            {generatedResume ? "← Изменить ответы" : "Отмена"}
+            {generatedResume ? "← Edit answers" : "Cancel"}
           </Button>
 
           {!generatedResume ? (
@@ -316,12 +316,12 @@ ${educationCity.trim()}`;
               {isLoading ? (
                 <>
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  Нейросеть генерирует резюме...
+                  AI is generating your resume...
                 </>
               ) : (
                 <>
                   <Sparkles className="w-3.5 h-3.5" />
-                  Собрать резюме с ИИ (1 клик)
+                  Build resume with AI (1 click)
                 </>
               )}
             </Button>
@@ -332,7 +332,7 @@ ${educationCity.trim()}`;
               className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md shadow-emerald-500/25 cursor-pointer flex items-center gap-1.5"
             >
               <Check className="w-3.5 h-3.5" />
-              Вставить в ATS-сканер и рассчитать скор
+              Insert into ATS scanner and calculate score
             </Button>
           )}
         </div>

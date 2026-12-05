@@ -3,7 +3,7 @@ import { cleanAIMarkdownArtifacts } from "@/lib/monetization";
 
 /**
  * Universal Resume File Parser (PDF, DOCX, TXT, MD)
- * Extracts pristine clean text with full Cyrillic (Russian) unicode support.
+ * Extracts pristine clean text with full Unicode support.
  */
 export async function POST(req: NextRequest) {
   try {
@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
 
     if (!file) {
       return NextResponse.json(
-        { error: "Файл не прикреплен. Загрузите резюме в формате PDF, DOCX или TXT." },
+        { error: "No file attached. Upload a resume in PDF, DOCX, or TXT format." },
         { status: 400 }
       );
     }
@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
           return NextResponse.json(
             {
               error:
-                "Не удалось извлечь текст из PDF (возможно, это сканированная картинка без текстового слоя). Скопируйте и вставьте текст вручную.",
+                "Could not extract text from the PDF (it may be a scanned image without a text layer). Copy and paste the text manually.",
             },
             { status: 422 }
           );
@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
       } catch (docxErr) {
         console.error("Mammoth DOCX error:", docxErr);
         return NextResponse.json(
-          { error: "Ошибка чтения .docx файла. Проверьте, что документ не поврежден." },
+          { error: "Error reading the .docx file. Check that the document is not corrupted." },
           { status: 422 }
         );
       }
@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
         extractedText = buffer.toString("utf-8");
       } catch {
         return NextResponse.json(
-          { error: "Неподдерживаемый формат. Используйте PDF, DOCX, TXT или MD." },
+          { error: "Unsupported format. Use PDF, DOCX, TXT, or MD." },
           { status: 400 }
         );
       }
@@ -91,7 +91,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           error:
-            "В файле обнаружено слишком мало текста. Проверьте содержимое документа или вставьте резюме текстом.",
+            "Too little text was found in the file. Check the document contents or paste the resume as text.",
         },
         { status: 422 }
       );
@@ -107,7 +107,7 @@ export async function POST(req: NextRequest) {
   } catch (err: unknown) {
     console.error("Resume file parse error:", err);
     return NextResponse.json(
-      { error: "Ошибка при обработке файла: " + (err instanceof Error ? err.message : String(err)) },
+      { error: "File processing error: " + (err instanceof Error ? err.message : String(err)) },
       { status: 500 }
     );
   }

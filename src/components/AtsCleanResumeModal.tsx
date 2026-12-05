@@ -37,10 +37,10 @@ export default function AtsCleanResumeModal({
   onClose,
   rawResumeText,
   candidateName,
-  candidateEmail = "alex.morozov@email.ru",
-  candidatePhone = "+7 (999) 123-45-67",
+  candidateEmail = "alex.morozov@email.com",
+  candidatePhone = "+1 (415) 555-0142",
   targetRole = "Senior Product Manager",
-  language = "ru",
+  language = "en",
 }: AtsCleanResumeModalProps) {
   const { showToast } = useApp();
   const [copied, setCopied] = useState(false);
@@ -62,9 +62,9 @@ export default function AtsCleanResumeModal({
     const bodyText = bodyLines.join("\n\n");
 
     return {
-      name: candidateName || "Алексей Морозов",
+      name: candidateName || "Alex Morozov",
       role: targetRole || "Senior Specialist",
-      contacts: `${candidateEmail} • ${candidatePhone} • Москва / Remote`,
+      contacts: `${candidateEmail} • ${candidatePhone} • San Francisco, CA / Remote`,
       content: bodyText,
     };
   }, [rawResumeText, candidateName, candidateEmail, candidatePhone, targetRole]);
@@ -77,7 +77,7 @@ export default function AtsCleanResumeModal({
     const textContent = `${formattedData.name.toUpperCase()}
 ${formattedData.role}
 ${formattedData.contacts}
-================================================================================
+--------------------------------------------------------------------------------
 
 ${formattedData.content}
 
@@ -91,7 +91,7 @@ Formatted by LaunchPad AI PRO • Harvard/BigTech Single-Column ATS Standard`;
     link.download = `${formattedData.name.replace(/\s+/g, "_")}_ATS_Clean_Resume.txt`;
     link.click();
     URL.revokeObjectURL(url);
-    showToast("✓ Чистый текстовый файл (.txt) успешно скачан!");
+    showToast("✓ Clean text file (.txt) downloaded successfully!");
   };
 
   const handleDownloadMarkdown = () => {
@@ -113,7 +113,7 @@ ${formattedData.content}
     link.download = `${formattedData.name.replace(/\s+/g, "_")}_ATS_Resume.md`;
     link.click();
     URL.revokeObjectURL(url);
-    showToast("✓ Markdown (.md) файл успешно скачан!");
+    showToast("✓ Markdown (.md) file downloaded successfully!");
   };
 
   const handleCopy = () => {
@@ -125,7 +125,7 @@ ${formattedData.content}`;
 
     navigator.clipboard.writeText(text);
     setCopied(true);
-    showToast("✓ Текст эталонного резюме скопирован в буфер!");
+    showToast("✓ Reference resume text copied to clipboard!");
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -138,13 +138,13 @@ ${formattedData.content}`;
             <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" />
             <div>
               <DialogTitle className="text-sm sm:text-base font-bold flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                <span>Эталонное ATS-резюме</span>
+                <span>Clean ATS Resume</span>
                 <Badge variant="outline" className="text-xs text-emerald-400 border-emerald-500/30 bg-emerald-500/10">
                   Harvard Standard
                 </Badge>
               </DialogTitle>
               <p className="text-xs sm:text-sm text-muted-foreground">
-                100% совместимость с Workday, Taleo, Greenhouse, E-Staff и Поток
+                100% compatible with Workday, Taleo, Greenhouse, Lever and iCIMS
               </p>
             </div>
           </div>
@@ -157,7 +157,7 @@ ${formattedData.content}`;
               className="text-xs border-border flex items-center gap-1.5 cursor-pointer"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copied ? "Скопировано" : "Копировать"}</span>
+              <span>{copied ? "Copied" : "Copy"}</span>
             </Button>
 
             <Button
@@ -186,7 +186,7 @@ ${formattedData.content}`;
               className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-bold shadow-md shadow-primary/25 flex items-center gap-1.5 cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>Печать / PDF</span>
+              <span>Print / PDF</span>
             </Button>
           </div>
         </DialogHeader>

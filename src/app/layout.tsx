@@ -29,28 +29,28 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://launchpad-app-ashy.vercel.app"),
-  title: "LaunchPad — AI-система управления поиском работы и ATS-сканер",
+  title: "LaunchPad — AI Job Search Command Center and ATS Scanner",
   description:
-    "Проходите фильтры роботов ATS, получайте на 300% больше приглашений на интервью, генерируйте сопроводительные письма и управляйте откликами в едином командном центре.",
+    "Beat ATS filters, get 3x more interview invitations, generate cover letters, and manage every application from one command center.",
   keywords: [
-    "поиск работы",
-    "ATS сканер",
-    "резюме онлайн",
-    "сопроводительное письмо AI",
-    "канбан трекер вакансий",
-    "Яндекс вакансии",
-    "Т-Банк вакансии",
-    "подготовка к интервью",
-    "проверка резюме",
+    "job search",
+    "ATS scanner",
+    "resume checker",
+    "AI cover letter",
+    "job application tracker",
+    "LinkedIn jobs",
+    "Indeed jobs",
+    "interview preparation",
+    "resume review",
   ],
   authors: [{ name: "LaunchPad AI" }],
   openGraph: {
-    title: "LaunchPad — AI-система поиска работы и прохождения фильтров ATS",
+    title: "LaunchPad — AI Job Search System and ATS Filter Bypass",
     description:
-      "Узнайте, почему роботы ATS отклоняют 75% резюме. Проверьте своё резюме онлайн бесплатно и получайте в 3 раза больше интервью!",
+      "Learn why ATS robots reject 75% of resumes. Check your resume online for free and get 3x more interviews!",
     url: "https://launchpad-app-ashy.vercel.app",
     siteName: "LaunchPad AI",
-    locale: "ru_RU",
+    locale: "en_US",
     type: "website",
     images: [
       {
@@ -63,9 +63,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "LaunchPad — AI Командный центр поиска работы",
+    title: "LaunchPad — AI Job Search Command Center",
     description:
-      "Проверьте резюме через AI ATS-сканер бесплатно и перестаньте терять вакансии в черных дырах алгоритмов.",
+      "Run a free AI ATS resume scan and stop losing opportunities in algorithmic black holes.",
     images: ["/price-list.png"],
   },
   icons: {
@@ -88,12 +88,12 @@ const jsonLdSoftware = {
   "name": "LaunchPad AI PRO",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web, iOS, Android, macOS, Windows",
-  "description": "Интеллектуальная система управления поиском работы: детерминированный ATS-сканер резюме 55/15/15/15, генератор сопроводительных писем без нейрозвёздочек и Канбан-трекер с центром напоминаний.",
+  "description": "Intelligent job search management system: deterministic 55/15/15/15 ATS resume scanner, cover letter generator without AI artifacts, and a Kanban tracker with a reminders hub.",
   "offers": {
     "@type": "Offer",
     "price": "0",
-    "priceCurrency": "RUB",
-    "description": "Бесплатный стартовый тариф с 2 проверками и Канбан-трекером"
+    "priceCurrency": "USD",
+    "description": "Free starter plan with 2 scans and a Kanban tracker"
   },
   "aggregateRating": {
     "@type": "AggregateRating",
@@ -108,26 +108,26 @@ const jsonLdFaq = {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Что такое ATS и почему 75% резюме отсеиваются роботами?",
+      "name": "What is an ATS, and why do robots reject 75% of resumes?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "ATS (Applicant Tracking System) — это автоматизированное ПО (Workday, Taleo, Greenhouse, E-Staff, Поток и др.), которое парсит и фильтрует резюме соискателей до того, как их увидит человек. Если в тексте резюме не хватает точных ключевых слов из описания вакансии или используется несовместимое форматирование, кандидат автоматически получает низкий рейтинг соответствия и отсеивается."
+        "text": "An ATS (Applicant Tracking System) is automated software (Workday, Taleo, Greenhouse, Lever, iCIMS, and others) that parses and filters candidate resumes before a human sees them. If the resume text is missing exact keywords from the job description or uses incompatible formatting, the candidate automatically receives a low match score and is filtered out."
       }
     },
     {
       "@type": "Question",
-      "name": "Как работает формула оценки 55/15/15/15 в LaunchPad AI PRO?",
+      "name": "How does the 55/15/15/15 scoring formula work in LaunchPad AI PRO?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Формула оценивает резюме по 4 объективным критериям: 55% точные цитируемые Hard Skills, 15% оцифрованные метрики по формуле Google XYZ, 15% Soft Skills и 15% одноколоночный формат Harvard ATS Layout."
+        "text": "The formula scores a resume against 4 objective criteria: 55% exact, quotable hard skills, 15% quantified metrics using the Google XYZ formula, 15% soft skills, and 15% single-column Harvard ATS layout."
       }
     },
     {
       "@type": "Question",
-      "name": "Как активировать скидку 30% по промокоду START30?",
+      "name": "How do I activate the 30% discount with promo code START30?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "В окне активации PRO введите промокод START30 для получения мгновенной скидки 30% на безлимитный доступ к ATS-сканеру и всем инструментам."
+        "text": "In the PRO activation window, enter promo code START30 to get an instant 30% discount on unlimited access to the ATS scanner and every tool."
       }
     }
   ]
@@ -140,7 +140,7 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="ru"
+      lang="en"
       className={`${inter.variable} ${geistMono.variable} h-full antialiased dark overflow-x-hidden`}
     >
       <head>

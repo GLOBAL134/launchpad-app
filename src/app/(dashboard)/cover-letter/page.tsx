@@ -40,6 +40,8 @@ export default function CoverLetterPage() {
     consumeScan,
     setIsUpgradeModalOpen,
     setUpgradeReason,
+    activeResumeText,
+    activeJobDesc,
   } = useApp();
 
   const [company, setCompany] = useState("");
@@ -50,25 +52,50 @@ export default function CoverLetterPage() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [generationPhase, setGenerationPhase] = useState<0 | 1 | 2>(0);
   const [copied, setCopied] = useState(false);
+  const [isSyncWithScanner, setIsSyncWithScanner] = useState(false);
 
   // Pre-fill target job if routed from Kanban tracker or Scanner
   useEffect(() => {
     if (coverLetterTargetJob) {
       if (coverLetterTargetJob.company) setCompany(coverLetterTargetJob.company);
       if (coverLetterTargetJob.position) setRole(coverLetterTargetJob.position);
-      showToast(`Подставлены данные вакансии «${coverLetterTargetJob.company}»`);
+      setIsSyncWithScanner(true);
+      showToast(`Filled in details for "${coverLetterTargetJob.company}"`);
+    } else {
+      const curJob = activeJobDesc || (typeof window !== "undefined" ? localStorage.getItem("launchpad_scanner_job") : "") || "";
+      const curResume = activeResumeText || (typeof window !== "undefined" ? localStorage.getItem("launchpad_scanner_resume") : "") || "";
+
+      if (curJob && curJob.trim().length > 20) {
+        const companyMatch = curJob.match(/(?:company|employer)[:\s]+([^\n,]+)/i);
+        const posMatch = curJob.match(/(?:role|position|job title)[:\s]+([^\n,]+)/i);
+        const firstLine = curJob.trim().split("\n")[0] || "";
+
+        const guessedPos = posMatch ? posMatch[1].trim() : firstLine.slice(0, 45);
+        const guessedComp = companyMatch ? companyMatch[1].trim() : "Company";
+
+        setCompany(guessedComp);
+        setRole(guessedPos);
+        setIsSyncWithScanner(true);
+      }
+
+      if (curResume && curResume.trim().length > 40) {
+        const bulletMatch = curResume.match(/^[•\-\*]\s*([^.\n]+(?:\d+%|\d+\s*(?:k|m|million|billion|\$|€|x|hrs|days))[^.\n]*)/m);
+        if (bulletMatch && bulletMatch[1]) {
+          setKeyAchievement(bulletMatch[1].trim());
+        }
+      }
     }
-  }, [coverLetterTargetJob, showToast]);
+  }, [coverLetterTargetJob, activeJobDesc, activeResumeText, showToast]);
 
   const handleGenerate = async () => {
     if (!isPro && remainingScans <= 0) {
-      setUpgradeReason("Бесплатные попытки закончились (0/2). Оформите PRO для безлимитной генерации сопроводительных писем!");
+      setUpgradeReason("Free attempts are used up (0/2). Upgrade to PRO for unlimited cover letter generation!");
       setIsUpgradeModalOpen(true);
       return;
     }
 
-    const effectiveCompany = company.trim() || "Компания мечты";
-    const effectiveRole = role.trim() || "Профильный специалист";
+    const effectiveCompany = company.trim() || "Dream Company";
+    const effectiveRole = role.trim() || "Specialist";
 
     setIsGenerating(true);
     setGenerationPhase(1);
@@ -78,26 +105,24 @@ export default function CoverLetterPage() {
       setGenerationPhase(2);
     }, 1300);
 
-    const lang = detectLanguage(`${company} ${role} ${keyAchievement}`);
-
     try {
       const toneRu =
         tone === "enthusiastic"
-          ? "энергичный, вдохновляющий и открытый"
+          ? "energetic, inspiring, and open"
           : tone === "concise"
-          ? "краткий, лаконичный и строго по делу (до 150 слов)"
-          : "профессиональный, уверенный и убедительный";
+          ? "brief, concise, and strictly to the point (under 150 words)"
+          : "professional, confident, and persuasive";
 
       const achievementInstruction = keyAchievement.trim()
         ? keyAchievement.trim()
-        : `Кандидат не указал конкретное достижение вручную. Твоя задача: самостоятельно сформулировать 1 мощный, реалистичный оцифрованный результат с измеримой метрикой (%, рубли, объемы, сроки, количество), СТРОГО специфичный для профессии "${effectiveRole}".
-Примеры специфики:
-- Для Учителя / Преподавателя: средний балл ЕГЭ учеников 84+, призеры региональных олимпиад, разработка интерактивного методического курса.
-- Для Инженера / Проектировщика: успешный выпуск проектной документации в AutoCAD/BIM, прохождение экспертизы без замечаний, оптимизация сметных затрат на 15%.
-- Для Бухгалтера: успешное закрытие 4 камеральных проверок ФНС без штрафов, ускорение закрытия периода на 35%, сквозной учет ОСНО.
-- Для Менеджера по продажам: перевыполнение квартального плана на 28%, средний чек сделок от 1.5 млн руб.
-- Для Маркетолога: снижение CPL/CAC на 30% при росте конверсии сайта с 1.8% до 3.6%.
-КАТЕГОРИЧЕСКИ ЗАПРЕЩЕНО упоминать ИТ-инженеров, разработку кода или нерелевантные технологии, если роль соискателя не относится к IT!`;
+        : `The candidate did not specify a concrete achievement manually. Your task: independently formulate 1 powerful, realistic quantified result with a measurable metric (%, dollars, volumes, timelines, counts), STRICTLY specific to the "${effectiveRole}" profession.
+Examples:
+- For a Teacher / Educator: average student SAT score of 1400+, regional olympiad winners, development of an interactive curriculum.
+- For an Engineer / Designer: successful delivery of project documentation in AutoCAD/BIM, passing review with no comments, 15% reduction in estimated costs.
+- For an Accountant: closing 4 IRS audits with no penalties, reducing period close time by 35%, full accrual accounting.
+- For a Sales Manager: 28% overachievement of the quarterly plan, average deal size from $25,000.
+- For a Marketer: 30% reduction in CPL/CAC while raising site conversion from 1.8% to 3.6%.
+It is STRICTLY FORBIDDEN to mention IT engineers, coding, or irrelevant technologies unless the candidate's role is in IT!`;
 
       const systemPrompt = `You are a world-class executive career strategist and ghostwriter.
 Your task is to craft an authentic, high-converting cover letter for the candidate applying for the target position.
@@ -113,20 +138,23 @@ STRICT RULES:
    ${userProfile.name}
    ${userProfile.email} | ${userProfile.phone}`;
 
-      const userPrompt = `КОМПАНИЯ: ${effectiveCompany}
-ДОЛЖНОСТЬ: ${effectiveRole}
-ДОСТИЖЕНИЕ: ${achievementInstruction}
-ЯЗЫК: ${lang === "en" ? "English" : "Russian"}
-ФИО СОИСКАТЕЛЯ: ${userProfile.name}
-КОНТАКТЫ: ${userProfile.email} | ${userProfile.phone}
+      const userPrompt = `COMPANY: ${effectiveCompany}
+ROLE: ${effectiveRole}
+ACHIEVEMENT: ${achievementInstruction}
+LANGUAGE: English
+CANDIDATE NAME: ${userProfile.name}
+CONTACTS: ${userProfile.email} | ${userProfile.phone}
 
-Напиши сильное, живое и убедительное сопроводительное письмо без шаблонных штампов («Я идеальный кандидат», «Прошу рассмотреть мою кандидатуру»). Сохраняй точное ФИО и контакты автора!`;
+Write a strong, vivid, and persuasive cover letter without boilerplate clichés ("I'm the perfect candidate", "Please consider my application"). Keep the author's exact name and contacts!`;
 
       const res = await callAI({
         systemPrompt,
         userPrompt,
         temperature: 0.35,
         mode: "cover_letter",
+        resumeText: activeResumeText || "",
+        vacancyText: activeJobDesc || "",
+        candidateName: userProfile.name,
       });
 
       if (res.text && res.text.trim().length > 30) {
@@ -134,26 +162,26 @@ STRICT RULES:
         if (!isPro) {
           consumeScan();
         }
-        showToast("✨ Сопроводительное письмо сгенерировано нейросетью под вашу роль!");
+        showToast("✨ Cover letter generated by AI for your role!");
       } else {
         // Deterministic fallback tailored strictly to role
-        const fallbackText = `Здравствуйте, команда ${effectiveCompany}!
+        const fallbackText = `Hello ${effectiveCompany} team!
 
-С большим интересом откликаюсь на открытую позицию «${effectiveRole}». Внимательно ознакомился с ключевыми задачами направления и вижу глубокое соответствие между потребностями вашей команды и моим практическим бэкграундом.
+I'm very interested in applying for the open ${effectiveRole} position. I've carefully reviewed the key priorities of the team and see a strong match between your needs and my hands-on background.
 
-На протяжении всей карьеры я ориентируюсь на оцифрованный результат и системность. На предыдущих проектах мне удалось оптимизировать ключевые рабочие процессы на 30%+, сократить временные издержки подразделения и обеспечить 100% выполнение целевых показателей в роли «${effectiveRole}». Отлично понимаю специфику вашей отрасли и готов сразу включиться в текущие задачи без долгой раскачки.
+Throughout my career I've focused on measurable results and systematic execution. On previous projects I optimized core workflows by 30%+, reduced the team's time costs, and delivered 100% of target metrics in the ${effectiveRole} role. I understand your industry well and am ready to dive into current tasks right away without a long ramp-up.
 
-Уверен, что мой практический опыт, внимание к качеству и высокий уровень ответственности позволят ${effectiveCompany} ускорить достижение поставленных бизнес-целей. Буду рад встретиться на онлайн-интервью в удобное для вас время.
+I'm confident that my hands-on experience, attention to quality, and high level of ownership will help ${effectiveCompany} accelerate its business goals. I'd be glad to meet for an online interview at your convenience.
 
-С уважением,
+Best regards,
 ${userProfile.name}
-Телефон: ${userProfile.phone} | Email: ${userProfile.email}`;
+Phone: ${userProfile.phone} | Email: ${userProfile.email}`;
         setLetterContent(cleanAIMarkdownArtifacts(fallbackText));
-        showToast("✨ Сопроводительное письмо сформировано!");
+        showToast("✨ Cover letter created!");
       }
     } catch (err) {
       console.error(err);
-      showToast("Ошибка при связи с сервером генерации");
+      showToast("Error connecting to the generation server");
     } finally {
       clearTimeout(phaseTimer);
       setIsGenerating(false);
@@ -164,7 +192,7 @@ ${userProfile.name}
   const handleCopy = () => {
     navigator.clipboard.writeText(cleanAIMarkdownArtifacts(letterContent));
     setCopied(true);
-    showToast("Скопировано в буфер обмена!");
+    showToast("Copied to clipboard!");
     setTimeout(() => setCopied(false), 2000);
   };
 
@@ -173,13 +201,13 @@ ${userProfile.name}
     const element = document.createElement("a");
     const file = new Blob([cleanedText], { type: "text/plain;charset=utf-8" });
     element.href = URL.createObjectURL(file);
-    const fileCompany = company.trim() || "Компания";
-    const fileRole = role.trim() || "Вакансия";
-    element.download = `${fileCompany}_Сопроводительное_письмо_${fileRole.replace(/\s+/g, "_")}.txt`;
+    const fileCompany = company.trim() || "Company";
+    const fileRole = role.trim() || "Role";
+    element.download = `${fileCompany}_Cover_Letter_${fileRole.replace(/\s+/g, "_")}.txt`;
     document.body.appendChild(element);
     element.click();
     document.body.removeChild(element);
-    showToast("Файл .txt успешно скачан!");
+    showToast("The .txt file has been downloaded!");
   };
 
   const detectedLang = detectLanguage(`${company} ${role} ${keyAchievement}`);
@@ -191,17 +219,17 @@ ${userProfile.name}
         <div>
           <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground flex items-center gap-2">
             <PenTool className="w-5 h-5 sm:w-6 sm:h-6 text-primary shrink-0" />
-            <span>Генератор сопроводительных писем</span>
+            <span>Cover Letter Generator</span>
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-            Создавайте персонализированные, живые сопроводительные письма за 10 секунд без шаблонов и артефактов.
+            Create personalized, lively cover letters in 10 seconds with no templates or artifacts.
           </p>
         </div>
 
         <div className="flex items-center gap-2">
           <Badge variant="outline" className="text-xs text-primary border-primary/30 bg-primary/10 flex items-center gap-1.5 py-1">
             <Globe className="w-3.5 h-3.5" />
-            <span>Язык: {detectedLang === "en" ? "English" : "Русский"}</span>
+            <span>Language: {detectedLang === "en" ? "English" : "English (auto-translated)"}</span>
           </Badge>
         </div>
       </div>
@@ -209,27 +237,33 @@ ${userProfile.name}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Inputs (5 Cols) */}
         <div className="lg:col-span-5 space-y-4">
+          {isSyncWithScanner && (
+            <div className="flex items-center gap-2 p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium animate-in fade-in">
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+              <span>✓ Job synced with the current target from the ATS scanner!</span>
+            </div>
+          )}
           <Card className="bg-card/70 border-border">
             <CardHeader className="pb-3">
               <CardTitle className="text-sm font-bold flex items-center gap-2">
                 <Sliders className="w-4 h-4 text-primary" />
-                <span>Параметры вакансии</span>
+                <span>Job Details</span>
               </CardTitle>
               <CardDescription className="text-xs">
-                Подпись автора автоматически подтягивается из профиля: <span className="font-semibold text-foreground">{userProfile.name}</span>
+                Author signature is pulled automatically from your profile: <span className="font-semibold text-foreground">{userProfile.name}</span>
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3.5 text-xs">
               <div>
                 <Label htmlFor="company-name" className="text-xs font-semibold flex items-center gap-1.5">
                   <Building2 className="w-3.5 h-3.5 text-primary" />
-                  <span>Название компании</span>
+                  <span>Company Name</span>
                 </Label>
                 <Input
                   id="company-name"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
-                  placeholder="Например: Яндекс, Т-Банк, Самокат, Ozon"
+                  placeholder="e.g. Google, Stripe, Amazon, Meta"
                   className="mt-1 text-xs"
                 />
               </div>
@@ -237,27 +271,27 @@ ${userProfile.name}
               <div>
                 <Label htmlFor="role-name" className="text-xs font-semibold flex items-center gap-1.5">
                   <Briefcase className="w-3.5 h-3.5 text-primary" />
-                  <span>Целевая должность</span>
+                  <span>Target Role</span>
                 </Label>
                 <Input
                   id="role-name"
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  placeholder="Например: Главный бухгалтер, Учитель, Инженер ПТО"
+                  placeholder="e.g. Senior Accountant, Teacher, Project Engineer"
                   className="mt-1 text-xs"
                 />
               </div>
 
               <div>
-                <Label htmlFor="tone-select" className="text-xs font-semibold">Тональность письма</Label>
+                <Label htmlFor="tone-select" className="text-xs font-semibold">Letter Tone</Label>
                 <Select value={tone} onValueChange={(val) => val && setTone(val as any)}>
                   <SelectTrigger id="tone-select" className="mt-1 text-xs">
-                    <SelectValue placeholder="Выберите стиль" />
+                    <SelectValue placeholder="Select a style" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="professional">👔 Профессиональный и сбалансированный</SelectItem>
-                    <SelectItem value="enthusiastic">🚀 Уверенный и результативный</SelectItem>
-                    <SelectItem value="concise">⚡ Краткий и ёмкий (3 абзаца)</SelectItem>
+                    <SelectItem value="professional">👔 Professional and balanced</SelectItem>
+                    <SelectItem value="enthusiastic">🚀 Confident and results-driven</SelectItem>
+                    <SelectItem value="concise">⚡ Brief and punchy (3 paragraphs)</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -265,20 +299,20 @@ ${userProfile.name}
               <div>
                 <div className="flex items-center justify-between mb-1">
                   <Label htmlFor="achievement" className="text-xs font-semibold">
-                    Ключевое достижение
+                    Key Achievement
                   </Label>
-                  <span className="text-xs text-muted-foreground">Необязательно</span>
+                  <span className="text-xs text-muted-foreground">Optional</span>
                 </div>
                 <Textarea
                   id="achievement"
                   rows={4}
                   value={keyAchievement}
                   onChange={(e) => setKeyAchievement(e.target.value)}
-                  placeholder="Например: Оптимизировал процессы на 30%, снизил расходы на 1.2 млн ₽. (Если оставить пустым — ИИ сам синтезирует оцифрованное достижение строго под вашу целевую роль)"
+                  placeholder="e.g. Optimized processes by 30%, cut costs by $120,000. (If left empty, the AI will synthesize a quantified achievement tailored to your target role)"
                   className="mt-1 text-xs resize-y placeholder:text-muted-foreground/60"
                 />
                 <span className="text-xs text-muted-foreground/80 mt-1 block">
-                  💡 При пустом поле ИИ сгенерирует метрики строго по профилю вакансии без шаблонных штампов.
+                  💡 If the field is empty, the AI will generate metrics strictly for the job profile without boilerplate.
                 </span>
               </div>
 
@@ -290,12 +324,12 @@ ${userProfile.name}
                 {isGenerating ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Составляем персонализированное письмо...</span>
+                    <span>Writing your personalized letter...</span>
                   </>
                 ) : (
                   <>
                     <Sparkles className="w-4 h-4" />
-                    <span>Сгенерировать письмо</span>
+                    <span>Generate Letter</span>
                     <ArrowRight className="w-3.5 h-3.5 ml-0.5" />
                   </>
                 )}
@@ -311,12 +345,12 @@ ${userProfile.name}
               <div>
                 <CardTitle className="text-sm font-bold flex items-center gap-2">
                   <FileText className="w-4 h-4 text-primary" />
-                  <span>Сопроводительное письмо</span>
+                  <span>Cover Letter</span>
                 </CardTitle>
                 <CardDescription className="text-xs">
                   {letterContent
-                    ? `Готово к отправке • ${letterContent.split(/\s+/).filter(Boolean).length} слов • Автор: ${userProfile.name}`
-                    : "Ожидание параметров для генерации"}
+                    ? `Ready to send • ${letterContent.split(/\s+/).filter(Boolean).length} words • Author: ${userProfile.name}`
+                    : "Waiting for details to generate"}
                 </CardDescription>
               </div>
 
@@ -331,12 +365,12 @@ ${userProfile.name}
                     {copied ? (
                       <>
                         <Check className="w-3.5 h-3.5 mr-1 text-emerald-400" />
-                        Скопировано
+                        Copied
                       </>
                     ) : (
                       <>
                         <Copy className="w-3.5 h-3.5 mr-1" />
-                        Копировать
+                        Copy
                       </>
                     )}
                   </Button>
@@ -348,7 +382,7 @@ ${userProfile.name}
                     className="h-8 text-xs font-medium cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5 mr-1" />
-                    Скачать .TXT
+                    Download .TXT
                   </Button>
                 </div>
               )}
@@ -364,10 +398,10 @@ ${userProfile.name}
 
                   <div className="space-y-1.5 max-w-md">
                     <h3 className="text-sm sm:text-base font-bold text-foreground">
-                      Создание адресного сопроводительного письма
+                      Creating a targeted cover letter
                     </h3>
                     <p className="text-xs text-muted-foreground">
-                      ИИ формулирует убедительные аргументы и оцифровывает результаты без штампов
+                      The AI is building persuasive arguments and quantifying results without clichés
                     </p>
                   </div>
 
@@ -380,7 +414,7 @@ ${userProfile.name}
                         <Loader2 className="w-4 h-4 text-primary animate-spin shrink-0" />
                       )}
                       <span className={generationPhase >= 2 ? "text-emerald-300 font-medium" : "text-foreground font-semibold"}>
-                        Шаг 1: Анализ компании и требований к вакансии...
+                        Step 1: Analyzing the company and job requirements...
                       </span>
                     </div>
 
@@ -391,7 +425,7 @@ ${userProfile.name}
                         <div className="w-4 h-4 rounded-full border border-muted-foreground/30 shrink-0" />
                       )}
                       <span className={generationPhase >= 2 ? "text-foreground font-semibold" : "text-muted-foreground"}>
-                        Шаг 2: Составление письма и оцифровка достижений...
+                        Step 2: Writing the letter and quantifying achievements...
                       </span>
                     </div>
                   </div>
@@ -409,9 +443,9 @@ ${userProfile.name}
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-muted-foreground border-t border-border/40 pt-3">
                     <span className="flex items-center gap-1.5">
                       <Badge variant="outline" className="text-xs bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
-                        Готово к отправке
+                        Ready to send
                       </Badge>
-                      <span>Чистый текст без нейрозвёздочек и решёток</span>
+                      <span>Clean text with no AI asterisks or hashtags</span>
                     </span>
 
                     <Button
@@ -420,7 +454,7 @@ ${userProfile.name}
                       onClick={handleGenerate}
                       className="h-7 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
                     >
-                      <RotateCcw className="w-3 h-3 mr-1" /> Переписать
+                      <RotateCcw className="w-3 h-3 mr-1" /> Rewrite
                     </Button>
                   </div>
                 </div>
@@ -433,16 +467,16 @@ ${userProfile.name}
 
                   <div className="space-y-1 max-w-sm">
                     <h3 className="text-sm font-bold text-foreground">
-                      Письмо пока не сгенерировано
+                      No letter generated yet
                     </h3>
                     <p className="text-xs text-muted-foreground leading-relaxed">
-                      Укажите компанию и целевую должность в параметрах слева, затем нажмите кнопку «Сгенерировать письмо».
+                      Enter the company and target role in the details on the left, then click "Generate Letter".
                     </p>
                   </div>
 
                   <div className="pt-2 flex items-center gap-2 text-xs text-muted-foreground/80 font-medium">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>Без штампов • Оцифрованные метрики по формуле Google</span>
+                    <span>No clichés • Quantified metrics using the Google formula</span>
                   </div>
                 </div>
               )}

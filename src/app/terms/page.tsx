@@ -5,8 +5,8 @@ import { ArrowLeft, FileText, AlertTriangle, Scale, CheckCircle2, ShieldAlert } 
 import { Button } from "@/components/ui/button";
 
 export const metadata = {
-  title: "Пользовательское соглашение и Отказ от ответственности — LaunchPad AI PRO",
-  description: "Пользовательское соглашение сервиса LaunchPad AI PRO. Условия использования аналитических инструментов, AI-аудита и ограничение ответственности.",
+  title: "Terms of Service and Disclaimer — LaunchPad AI PRO",
+  description: "LaunchPad AI PRO terms of service. Conditions for using the analytical tools, AI audits, and limitation of liability.",
 };
 
 export default function TermsPage() {
@@ -33,7 +33,7 @@ export default function TermsPage() {
           <Link href="/dashboard">
             <Button variant="outline" size="sm" className="text-xs cursor-pointer border-border">
               <ArrowLeft className="w-3.5 h-3.5 mr-1.5" />
-              В личный кабинет
+              Back to Dashboard
             </Button>
           </Link>
         </div>
@@ -44,13 +44,13 @@ export default function TermsPage() {
         <div className="space-y-3 border-b border-border/60 pb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-xs font-semibold text-indigo-400">
             <Scale className="w-3.5 h-3.5" />
-            <span>Публичная оферта и правила использования</span>
+            <span>Public offer and terms of use</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-            Пользовательское соглашение и отказ от ответственности
+            Terms of Service and Disclaimer
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-            Редакция от 29 октября 2026 г. • Использование сервиса означает принятие условий настоящего соглашения.
+            Effective October 29, 2026 • Using the Service means accepting the terms of this agreement.
           </p>
         </div>
 
@@ -58,39 +58,39 @@ export default function TermsPage() {
         <div className="p-5 sm:p-6 rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-card to-card space-y-3">
           <div className="flex items-center gap-2 text-amber-400 font-bold text-sm sm:text-base">
             <AlertTriangle className="w-5 h-5" />
-            <span>Принцип «Как есть» (AS IS) и рекомендательный характер</span>
+            <span>"As Is" Principle and Advisory Nature</span>
           </div>
           <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-            LaunchPad AI PRO предоставляет информационно-аналитические инструменты для содействия в поиске работы. Скоринг ATS (по формуле 55/15/15/15), результаты аудита резюме и автоматически сгенерированные тексты носят <strong>исключительно рекомендательный характер</strong>. Администрация не гарантирует обязательное трудоустройство, приглашение на собеседование или получение оффера, поскольку итоговые решения всегда принимаются конкретными работодателями и их нанимающими менеджерами.
+            LaunchPad AI PRO provides informational and analytical tools to support your job search. ATS scoring (using the 55/15/15/15 formula), resume audit results, and automatically generated text are <strong>advisory only</strong>. The administration does not guarantee employment, an interview invitation, or an offer, since final decisions are always made by individual employers and their hiring managers.
           </p>
         </div>
 
         {/* Section 1 */}
         <section className="space-y-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
           <h2 className="text-base sm:text-lg font-bold text-foreground">
-            1. Предмет соглашения
+            1. Subject of the Agreement
           </h2>
           <p>
-            1.1. Настоящее Пользовательское соглашение (далее — «Соглашение») регулирует отношения между Администрацией сервиса LaunchPad AI PRO (далее — «Администрация») и любым физическим лицом, использующим возможности Сервиса (далее — «Пользователь»).
+            1.1. This Terms of Service (hereinafter "Agreement") governs the relationship between the administration of the LaunchPad AI PRO service (hereinafter "Administration") and any individual using the Service's capabilities (hereinafter "User").
           </p>
           <p>
-            1.2. Сервис представляет собой комплекс программных инструментов для подготовки резюме под стандарты Applicant Tracking Systems (ATS), автоматического расчета соответствия ключевым требованиям вакансий, формирования сопроводительных писем и ведения Канбан-воронки откликов.
+            1.2. The Service is a suite of software tools for preparing resumes to Applicant Tracking System (ATS) standards, automatically calculating match against key job requirements, generating cover letters, and maintaining a Kanban application funnel.
           </p>
         </section>
 
         {/* Section 2 */}
         <section className="space-y-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
           <h2 className="text-base sm:text-lg font-bold text-foreground">
-            2. Условия использования и права на материалы
+            2. Terms of Use and Rights to Materials
           </h2>
           <p>
-            2.1. Пользователь сохраняет за собой все исключительные авторские права на свои оригинальные резюме, портфолио и сопроводительные материалы, загружаемые в Сервис.
+            2.1. The User retains all exclusive copyright in their original resumes, portfolios, and cover materials uploaded to the Service.
           </p>
           <p>
-            2.2. Тексты, созданные с участием генеративных AI-модулей Сервиса, передаются в распоряжение Пользователя для свободного некоммерческого и коммерческого использования при откликах на вакансии.
+            2.2. Texts created with the Service's generative AI modules are made available to the User for free non-commercial and commercial use when applying for jobs.
           </p>
           <p>
-            2.3. Пользователь обязуется проверять достоверность сведений в сгенерированных резюме (даты работы, названия компаний, факты образования) перед отправкой реальным работодателям. Пользователь самостоятельно несет ответственность за предоставление недостоверной информации третьим лицам.
+            2.3. The User agrees to verify the accuracy of information in generated resumes (employment dates, company names, education facts) before sending them to real employers. The User is solely responsible for providing inaccurate information to third parties.
           </p>
         </section>
 
@@ -98,60 +98,60 @@ export default function TermsPage() {
         <section className="space-y-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
           <h2 className="text-base sm:text-lg font-bold text-foreground flex items-center gap-2">
             <ShieldAlert className="w-4 h-4 text-amber-400" />
-            <span>3. Ограничение ответственности</span>
+            <span>3. Limitation of Liability</span>
           </h2>
           <p>
-            3.1. Администрация Сервиса прилагает все разумные усилия для обеспечения корректности работы ATS-сканера и генератора писем, однако не несет ответственности за:
+            3.1. The Service Administration makes all reasonable efforts to ensure the ATS scanner and letter generator operate correctly, but is not liable for:
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-foreground/90">
-            <li>Отказы работодателей в рассмотрении кандидатуры Пользователя;</li>
-            <li>Изменения во внутренних алгоритмах внешних рекрутинговых систем (Workday, Taleo, HeadHunter, Greenhouse, E-Staff);</li>
-            <li>Временные сбои в работе сторонних AI-провайдеров и каналов связи интернет-провайдеров;</li>
-            <li>Утерю данных, вызванную принудительной ручной очисткой Пользователем кэша своего браузера без создания резервной копии (Export Backup).</li>
+            <li>Employers declining to consider the User's candidacy;</li>
+            <li>Changes to the internal algorithms of external recruiting systems (Workday, Taleo, Greenhouse, Lever, iCIMS);</li>
+            <li>Temporary outages of third-party AI providers and internet service provider channels;</li>
+            <li>Data loss caused by the User manually clearing their browser cache without creating a backup (Export Backup).</li>
           </ul>
         </section>
 
         {/* Section 4 */}
         <section className="space-y-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
           <h2 className="text-base sm:text-lg font-bold text-foreground">
-            4. Тарифы, промокоды и платные функции
+            4. Plans, Promo Codes, and Paid Features
           </h2>
           <p>
-            4.1. Базовый функционал Сервиса (Канбан-трекер, базовые проверки резюме) предоставляется Пользователю бесплатно.
+            4.1. The core functionality of the Service (Kanban tracker, basic resume checks) is provided to the User free of charge.
           </p>
           <p>
-            4.2. Расширенный тариф LaunchPad AI PRO предоставляет безлимитный доступ к ATS-сканеру, автоматической перегенерации резюме по формуле Google X-Y-Z и генератору сопроводительных писем.
+            4.2. The LaunchPad AI PRO plan provides unlimited access to the ATS scanner, automatic resume regeneration using the Google X-Y-Z formula, and the cover letter generator.
           </p>
           <p>
-            4.3. Активация тарифа может производиться с использованием промокодов (включая акционный промокод <code>START30</code> на скидку 30%), лицензионных ключей либо встроенных платежных шлюзов.
+            4.3. Plan activation may use promo codes (including the promotional code <code>START30</code> for a 30% discount), license keys, or integrated payment gateways.
           </p>
         </section>
 
         {/* Section 5 */}
         <section className="space-y-3 text-xs sm:text-sm text-muted-foreground leading-relaxed">
           <h2 className="text-base sm:text-lg font-bold text-foreground">
-            5. Заключительные положения
+            5. Final Provisions
           </h2>
           <p>
-            5.1. К настоящему Соглашению и отношениям между Пользователем и Администрацией применяется законодательство Российской Федерации.
+            5.1. This Agreement and the relationship between the User and the Administration are governed by the laws of the State of California, United States.
           </p>
           <p>
-            5.2. Если какое-либо условие настоящего Соглашения будет признано недействительным, это не влияет на юридическую силу остальных положений.
+            5.2. If any provision of this Agreement is held invalid, that does not affect the legal force of the remaining provisions.
           </p>
           <p>
-            5.3. Все вопросы и предложения по функционалу сервиса принимаются по адресу: <a href="mailto:support@launchpad.pro" className="text-primary hover:underline">support@launchpad.pro</a>.
+            5.3. All questions and suggestions about the Service's functionality can be sent to: <a href="mailto:support@launchpad.pro" className="text-primary hover:underline">support@launchpad.pro</a>.
           </p>
         </section>
 
         {/* Footer links */}
         <div className="pt-8 border-t border-border/60 flex flex-wrap items-center justify-between gap-4 text-xs text-muted-foreground">
-          <span>© 2026 LaunchPad AI PRO. Все права защищены.</span>
+          <span>© 2026 LaunchPad AI PRO. All rights reserved.</span>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="hover:text-foreground underline">
-              Политика конфиденциальности (152-ФЗ)
+              Privacy Policy
             </Link>
             <Link href="/" className="hover:text-foreground">
-              Главная
+              Home
             </Link>
           </div>
         </div>

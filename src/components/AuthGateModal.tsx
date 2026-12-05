@@ -60,7 +60,7 @@ export default function AuthGateModal({
   // Form states
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [title, setTitle] = useState("Product Manager / IT-специалист");
+  const [title, setTitle] = useState("Product Manager / IT Specialist");
   const [password, setPassword] = useState("");
   const [seedDemoJobs, setSeedDemoJobs] = useState(true);
   const [legalAgreed, setLegalAgreed] = useState(true);
@@ -76,37 +76,37 @@ export default function AuthGateModal({
     setErrorMessage(null);
 
     if (!legalAgreed) {
-      setErrorMessage("Необходимо согласиться с Политикой конфиденциальности и Пользовательским соглашением");
+      setErrorMessage("You must agree to the Privacy Policy and Terms of Service");
       return;
     }
 
     const trimmedEmail = email.trim();
     if (!trimmedEmail || !trimmedEmail.includes("@")) {
-      setErrorMessage("Пожалуйста, укажите корректный рабочий Email");
+      setErrorMessage("Please enter a valid work email");
       return;
     }
 
     if (activeTab === "register") {
       const trimmedName = name.trim();
       if (!trimmedName || trimmedName.length < 2) {
-        setErrorMessage("Пожалуйста, укажите ваше имя и фамилию (например, Дмитрий Смирнов)");
+        setErrorMessage("Please enter your first and last name (for example, John Smith)");
         return;
       }
 
       login({
         name: trimmedName,
         email: trimmedEmail,
-        title: title.trim() || "Product Manager / IT-специалист",
+        title: title.trim() || "Product Manager / IT Specialist",
         seedDemoJobs: seedDemoJobs,
         isFirstTime: true,
       });
     } else {
       // Login mode
-      const trimmedName = name.trim() || trimmedEmail.split("@")[0] || "Пользователь";
+      const trimmedName = name.trim() || trimmedEmail.split("@")[0] || "User";
       login({
         name: trimmedName,
         email: trimmedEmail,
-        title: title.trim() || "Product Manager / IT-специалист",
+        title: title.trim() || "Product Manager / IT Specialist",
         seedDemoJobs: seedDemoJobs,
         isFirstTime: false,
       });
@@ -162,7 +162,7 @@ export default function AuthGateModal({
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-muted-foreground">
-                  Персональный командный центр соискателя
+                  Personal job seeker command center
                 </p>
               </div>
             </div>
@@ -170,7 +170,7 @@ export default function AuthGateModal({
             <button
               onClick={handleDismiss}
               className="w-7 h-7 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/60 transition cursor-pointer"
-              title={allowClose ? "Закрыть" : "Вернуться на главную"}
+              title={allowClose ? "Close" : "Back to home"}
             >
               <X className="w-4 h-4" />
             </button>
@@ -188,7 +188,7 @@ export default function AuthGateModal({
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Создать кабинет</span>
+              <span>Create account</span>
             </button>
             <button
               type="button"
@@ -200,7 +200,7 @@ export default function AuthGateModal({
               }`}
             >
               <Lock className="w-3.5 h-3.5" />
-              <span>Войти</span>
+              <span>Sign in</span>
             </button>
           </div>
         </div>
@@ -222,18 +222,18 @@ export default function AuthGateModal({
                 className="text-xs font-semibold flex items-center gap-1.5 mb-1.5 text-foreground"
               >
                 <User className="w-3.5 h-3.5 text-primary" />
-                <span>Ваше имя и фамилия *</span>
+                <span>Your first and last name *</span>
               </Label>
               <Input
                 id="auth-name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Например: Дмитрий Смирнов"
+                placeholder="For example: John Smith"
                 required
                 className="text-xs h-9 bg-background/60"
               />
               <span className="text-xs text-muted-foreground mt-1 block">
-                Будет использоваться в подписи писем и приветствии в дашборде
+                Used in email signatures and your dashboard greeting
               </span>
             </div>
           )}
@@ -245,14 +245,14 @@ export default function AuthGateModal({
               className="text-xs font-semibold flex items-center gap-1.5 mb-1.5 text-foreground"
             >
               <Mail className="w-3.5 h-3.5 text-primary" />
-              <span>Рабочий Email *</span>
+              <span>Work email *</span>
             </Label>
             <Input
               id="auth-email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="dmitry@company.ru"
+              placeholder="john@company.com"
               required
               className="text-xs h-9 bg-background/60"
             />
@@ -266,13 +266,13 @@ export default function AuthGateModal({
                 className="text-xs font-semibold flex items-center gap-1.5 mb-1.5 text-foreground"
               >
                 <Briefcase className="w-3.5 h-3.5 text-primary" />
-                <span>Целевая должность</span>
+                <span>Target role</span>
               </Label>
               <Input
                 id="auth-title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Product Manager / IT-специалист"
+                placeholder="Product Manager / IT Specialist"
                 className="text-xs h-9 bg-background/60"
               />
             </div>
@@ -285,7 +285,7 @@ export default function AuthGateModal({
               className="text-xs font-semibold flex items-center gap-1.5 mb-1.5 text-foreground"
             >
               <Lock className="w-3.5 h-3.5 text-primary" />
-              <span>Пароль для защиты профиля</span>
+              <span>Password to protect your profile</span>
             </Label>
             <Input
               id="auth-password"
@@ -309,19 +309,19 @@ export default function AuthGateModal({
                 />
                 <div className="text-xs">
                   <span className="font-semibold text-foreground block text-xs sm:text-sm">
-                    Загрузить примеры тестовых вакансий для знакомства с интерфейсом
+                    Load sample jobs to explore the interface
                   </span>
                   <span className="text-xs sm:text-sm text-muted-foreground block mt-0.5">
                     {seedDemoJobs
-                      ? "В Канбан будут добавлены 10 готовых карточек (Яндекс, Т-Банк, Авито, Ozon и др.)."
-                      : "Вы начнёте с полностью чистого собственного Канбан-трекера (0 карточек)."}
+                      ? "10 pre-built cards will be added to your Kanban (Stripe, Google, Meta, Amazon and more)."
+                      : "You will start with a completely clean Kanban tracker (0 cards)."}
                   </span>
                 </div>
               </label>
             </div>
           )}
 
-          {/* 152-ФЗ Consent Checkbox */}
+          {/* Consent Checkbox */}
           <div className="pt-0.5">
             <label className="flex items-start gap-2 cursor-pointer select-none">
               <input
@@ -332,23 +332,23 @@ export default function AuthGateModal({
                 required
               />
               <span className="text-xs sm:text-sm text-muted-foreground leading-snug">
-                Соглашаюсь с{" "}
+                I agree to the{" "}
                 <Link
                   href="/privacy"
                   target="_blank"
                   className="text-primary underline hover:text-primary/80"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  Политикой конфиденциальности (152-ФЗ)
+                  Privacy Policy
                 </Link>{" "}
-                и{" "}
+                and{" "}
                 <Link
                   href="/terms"
                   target="_blank"
                   className="text-primary underline hover:text-primary/80"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  Пользовательским соглашением
+                  Terms of Service
                 </Link>
               </span>
             </label>
@@ -359,7 +359,7 @@ export default function AuthGateModal({
             type="submit"
             className="w-full h-10 bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-xs shadow-lg shadow-primary/25 cursor-pointer flex items-center justify-center gap-2"
           >
-            <span>{activeTab === "register" ? "Создать личный кабинет" : "Войти в командный центр"}</span>
+            <span>{activeTab === "register" ? "Create my account" : "Enter command center"}</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
           </Button>
 
@@ -369,7 +369,7 @@ export default function AuthGateModal({
               <div className="w-full border-t border-border/60" />
             </div>
             <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-card px-2 text-muted-foreground font-semibold">или</span>
+              <span className="bg-card px-2 text-muted-foreground font-semibold">or</span>
             </div>
           </div>
 
@@ -381,17 +381,17 @@ export default function AuthGateModal({
             className="w-full h-auto py-2 px-3 border-border/80 hover:bg-muted/60 text-xs font-semibold cursor-pointer flex items-center justify-center gap-2 text-muted-foreground hover:text-foreground text-center whitespace-normal"
           >
             <Eye className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-            <span>👀 Демо-режим без регистрации (пример кабинета)</span>
+            <span>👀 Demo mode without registration (sample dashboard)</span>
           </Button>
         </form>
 
         {/* Footer Guarantee */}
         <div className="px-4 sm:px-6 py-2.5 sm:py-3 bg-muted/20 border-t border-border/40 text-xs text-muted-foreground text-center flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-          <span>Локальное хранение на вашем устройстве (152-ФЗ РФ)</span>
+          <span>Local storage on your device</span>
           <span>•</span>
-          <Link href="/privacy" target="_blank" className="underline hover:text-foreground">Политика</Link>
+          <Link href="/privacy" target="_blank" className="underline hover:text-foreground">Privacy</Link>
           <span>•</span>
-          <Link href="/terms" target="_blank" className="underline hover:text-foreground">Оферта</Link>
+          <Link href="/terms" target="_blank" className="underline hover:text-foreground">Terms</Link>
         </div>
       </DialogContent>
     </Dialog>

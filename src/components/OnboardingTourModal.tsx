@@ -74,110 +74,110 @@ export default function OnboardingTourModal() {
   const steps: Step[] = [
     {
       id: 0,
-      badge: "Шаг 1 из 4 • Знакомство",
+      badge: "Step 1 of 4 • Getting Started",
       badgeColor: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
-      title: "Добро пожаловать в LaunchPad AI PRO",
+      title: "Welcome to LaunchPad AI PRO",
       subtitle:
-        "Персональный командный центр соискателя, созданный для преодоления роботов-фильтров ATS и кратного роста приглашений на интервью.",
+        "A personal job seeker command center built to beat ATS resume filters and multiply your interview invitations.",
       icon: <Sparkles className="w-6 h-6 text-indigo-400" />,
       highlights: [
         {
-          title: "Почему роботы отсекают 75% резюме?",
-          desc: "ATS (Workday, Taleo, E-Staff) сканируют текст на ключевые Hard Skills и отклоняют двухколоночную верстку ещё до взгляда рекрутера.",
+          title: "Why do bots reject 75% of resumes?",
+          desc: "ATS platforms (Workday, Taleo, Greenhouse) scan text for key hard skills and reject two-column layouts before a recruiter ever sees them.",
           icon: <ShieldCheck className="w-4 h-4 text-rose-400" />,
         },
         {
-          title: "Формула аудита 55/15/15/15",
-          desc: "Объективная оценка соответствия: 55% точные навыки вакансии, 15% оцифрованные метрики, 15% Soft Skills и 15% гарвардская одноколоночная верстка.",
+          title: "The 55/15/15/15 audit formula",
+          desc: "An objective match score: 55% exact job skills, 15% quantified metrics, 15% soft skills, and 15% Harvard single-column layout.",
           icon: <Award className="w-4 h-4 text-emerald-400" />,
         },
         {
-          title: "Синхронизация профиля",
-          desc: "Ваше имя, контакты и отрасль автоматически внедряются во все генерируемые документы.",
+          title: "Profile sync",
+          desc: "Your name, contacts, and industry are automatically injected into every generated document.",
           icon: <Target className="w-4 h-4 text-amber-400" />,
         },
       ],
     },
     {
       id: 1,
-      badge: "Шаг 2 из 4 • Сканер резюме",
+      badge: "Step 2 of 4 • Resume Scanner",
       badgeColor: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30",
-      title: "AI ATS-Сканер и Улучшение до 90%+",
+      title: "AI ATS Scanner and Improvements up to 90%+",
       subtitle:
-        "Аудит любого резюме против любой вакансии в режиме реального времени с авто-внедрением недостающих навыков по формуле Google X-Y-Z.",
+        "Audit any resume against any job in real time, with automatic injection of missing skills using the Google X-Y-Z formula.",
       icon: <ScanSearch className="w-6 h-6 text-cyan-400" />,
       route: "/scanner",
-      routeLabel: "Перейти в Сканер",
+      routeLabel: "Go to Scanner",
       highlights: [
         {
-          title: "Быстрое сравнение текстов",
-          desc: "Вставьте текст резюме и вакансии либо выберите готовую профессию из пресетов (Бухгалтер, Продажи, IT, Учитель, Актер и др.).",
+          title: "Fast text comparison",
+          desc: "Paste your resume and job description, or pick a ready-made profession preset (Accounting, Sales, IT, Education, Acting, and more).",
           icon: <CheckCircle2 className="w-4 h-4 text-cyan-400" />,
         },
         {
-          title: "«Улучшить резюме с ИИ (до 90%+)»",
-          desc: "Нейросеть переписывает буллеты опыта работы, устраняет сиротские навыки и вплетает требования вакансии с сохранением вашего ФИО.",
+          title: "Improve Resume with AI (up to 90%+)",
+          desc: "The AI rewrites experience bullets, removes orphan skills, and weaves in job requirements while keeping your full name.",
           icon: <Flame className="w-4 h-4 text-amber-400" />,
         },
         {
-          title: "Экспорт в Harvard Standard",
-          desc: "Копируйте результат для HeadHunter в 1 клик или сохраняйте готовую карточку отклика прямо в Канбан.",
+          title: "Export to Harvard Standard",
+          desc: "Copy the result for LinkedIn in one click or save the ready application card straight to Kanban.",
           icon: <TrendingUp className="w-4 h-4 text-emerald-400" />,
         },
       ],
     },
     {
       id: 2,
-      badge: "Шаг 3 из 4 • Сопроводительные письма",
+      badge: "Step 3 of 4 • Cover Letters",
       badgeColor: "bg-purple-500/15 text-purple-300 border-purple-500/30",
-      title: "Генератор адресных писем без штампов",
+      title: "Targeted Cover Letter Generator",
       subtitle:
-        "Создавайте персонализированные сопроводительные письма с оцифрованными достижениями, строго релевантными вашей целевой роли.",
+        "Create personalized cover letters with quantified achievements, tightly aligned with your target role.",
       icon: <Mail className="w-6 h-6 text-purple-400" />,
       route: "/cover-letter",
-      routeLabel: "Перейти к письмам",
+      routeLabel: "Go to Cover Letters",
       highlights: [
         {
-          title: "Никаких шаблонных фраз",
-          desc: "Забудьте о штампах «Я коммуникабельный и стрессоустойчивый». Письмо строится вокруг болей работодателя и ваших фактов.",
+          title: "No boilerplate phrases",
+          desc: "Forget clichés like \"I'm a great communicator and work well under pressure.\" The letter is built around the employer's pain points and your facts.",
           icon: <CheckCircle2 className="w-4 h-4 text-purple-400" />,
         },
         {
-          title: "Умный синтез достижений",
-          desc: "Если поле ключевого достижения оставлено пустым — ИИ сам сформирует оцифрованный метрический факт строго под вашу профессию.",
+          title: "Smart achievement synthesis",
+          desc: "If the key achievement field is left empty, the AI generates a quantified metric tailored to your profession.",
           icon: <Sparkles className="w-4 h-4 text-amber-400" />,
         },
         {
-          title: "3 тональности на выбор",
-          desc: "Уверенный профи, ориентированный на цифры или тёплый дружелюбный тон под культуру стартапа.",
+          title: "3 tones to choose from",
+          desc: "Confident professional, data-driven, or a warm friendly tone to match startup culture.",
           icon: <Target className="w-4 h-4 text-sky-400" />,
         },
       ],
     },
     {
       id: 3,
-      badge: "Шаг 4 из 4 • Канбан и Воронка",
+      badge: "Step 4 of 4 • Kanban and Pipeline",
       badgeColor: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
-      title: "Канбан-трекер и Центр напоминаний",
+      title: "Kanban Tracker and Reminder Center",
       subtitle:
-        "Управляйте воронкой откликов, контролируйте конверсию каждого этапа и не теряйте контакт с рекрутерами.",
+        "Manage your application pipeline, track conversion at every stage, and never lose touch with recruiters.",
       icon: <Kanban className="w-6 h-6 text-emerald-400" />,
       route: "/tracker",
-      routeLabel: "Открыть Канбан",
+      routeLabel: "Open Kanban",
       highlights: [
         {
-          title: "Карточки со всеми материалами",
-          desc: "Каждая карточка хранит текст вакансии, адаптированное резюме, сгенерированное письмо и историю этапов.",
+          title: "Cards with all your materials",
+          desc: "Every card stores the job description, tailored resume, generated cover letter, and stage history.",
           icon: <Kanban className="w-4 h-4 text-emerald-400" />,
         },
         {
-          title: "Авто-напоминания (Follow-Up)",
-          desc: "Система подскажет, если рекрутер молчит более 3-5 дней, и составит вежливое письмо-напоминание для возобновления диалога.",
+          title: "Automatic follow-up reminders",
+          desc: "The system alerts you if a recruiter goes quiet for more than 3-5 days and drafts a polite follow-up to restart the conversation.",
           icon: <Clock className="w-4 h-4 text-amber-400" />,
         },
         {
-          title: "Чистый старт или примеры",
-          desc: "Демо-примеры наглядно показывают структуру воронки. Вы можете очистить их в 1 клик или начать добавлять свои реальные отклики.",
+          title: "Clean start or examples",
+          desc: "Demo examples show you the pipeline structure. You can clear them in one click or start adding your own real applications.",
           icon: <CheckCircle2 className="w-4 h-4 text-emerald-400" />,
         },
       ],
@@ -223,7 +223,7 @@ export default function OnboardingTourModal() {
             <button
               onClick={handleClose}
               className="w-7 h-7 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/60 transition cursor-pointer"
-              title="Закрыть обучение"
+              title="Close tutorial"
             >
               <X className="w-4 h-4" />
             </button>
@@ -257,7 +257,7 @@ export default function OnboardingTourModal() {
                     ? "w-4 bg-primary/40 hover:bg-primary/60"
                     : "w-3 bg-muted hover:bg-muted-foreground/40"
                 }`}
-                title={`Перейти к шагу ${idx + 1}`}
+                title={`Go to step ${idx + 1}`}
               />
             ))}
           </div>
@@ -296,7 +296,7 @@ export default function OnboardingTourModal() {
                 className="text-xs cursor-pointer h-9 px-3"
               >
                 <ArrowLeft className="w-3.5 h-3.5 mr-1" />
-                Назад
+                Back
               </Button>
             )}
 
@@ -320,7 +320,7 @@ export default function OnboardingTourModal() {
               onClick={handleClose}
               className="text-xs text-muted-foreground hover:text-foreground cursor-pointer h-9"
             >
-              Пропустить
+              Skip
             </Button>
 
             <Button
@@ -328,7 +328,7 @@ export default function OnboardingTourModal() {
               onClick={handleNext}
               className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-xs shadow-md shadow-primary/20 cursor-pointer h-9 px-4 flex-1 sm:flex-none"
             >
-              <span>{currentStep === steps.length - 1 ? "Завершить обучение" : "Далее"}</span>
+              <span>{currentStep === steps.length - 1 ? "Finish Tutorial" : "Next"}</span>
               <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
             </Button>
           </div>

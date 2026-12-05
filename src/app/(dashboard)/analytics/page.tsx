@@ -43,8 +43,8 @@ export default function AnalyticsPage() {
 
   const funnelData = useMemo(() => {
     const sentCount = applications.filter((a) => a.stage !== "wishlist").length || total;
-    const hrCount = applications.filter((a) => ["screening", "interview", "offer"].includes(a.stage)).length;
-    const techCount = applications.filter((a) => ["interview", "offer"].includes(a.stage)).length;
+    const hrCount = applications.filter((a) => ["screening", "interviewing", "interview", "offer"].includes(a.stage)).length;
+    const techCount = applications.filter((a) => ["interviewing", "interview", "offer"].includes(a.stage)).length;
     const offerCount = applications.filter((a) => a.stage === "offer").length;
 
     const hrPct = sentCount > 0 ? Math.round((hrCount / sentCount) * 100) : 0;
@@ -64,25 +64,25 @@ export default function AnalyticsPage() {
       interviewRate,
       stages: [
         {
-          label: "Отправлено откликов",
+          label: "Applications Sent",
           count: sentCount,
           pct: 100,
           color: "bg-blue-500",
         },
         {
-          label: "Пройден HR-скрининг",
+          label: "Passed HR Screening",
           count: hrCount,
           pct: Math.min(100, Math.max(hrPct, sentCount > 0 ? 10 : 0)),
           color: "bg-cyan-500",
         },
         {
-          label: "Технические интервью",
+          label: "Technical Interviews",
           count: techCount,
           pct: Math.min(100, Math.max(techPct, sentCount > 0 ? 5 : 0)),
           color: "bg-amber-500",
         },
         {
-          label: "Получено офферов",
+          label: "Offers Received",
           count: offerCount,
           pct: Math.min(100, Math.max(offerPct, offerCount > 0 ? 10 : 0)),
           color: "bg-emerald-500",
@@ -92,19 +92,19 @@ export default function AnalyticsPage() {
   }, [applications, total]);
 
   const channels = [
-    { name: "Рекомендация сотрудника (Referral)", count: Math.max(1, Math.round(total * 0.3)), replyRate: 67, color: "text-emerald-400" },
-    { name: "Хабр Карьера", count: Math.max(1, Math.round(total * 0.4)), replyRate: 40, color: "text-blue-400" },
-    { name: "HeadHunter (hh.ru)", count: Math.max(1, Math.round(total * 0.3)), replyRate: 25, color: "text-amber-400" },
+    { name: "Employee Referral", count: Math.max(1, Math.round(total * 0.3)), replyRate: 67, color: "text-emerald-400" },
+    { name: "Indeed", count: Math.max(1, Math.round(total * 0.4)), replyRate: 40, color: "text-blue-400" },
+    { name: "LinkedIn", count: Math.max(1, Math.round(total * 0.3)), replyRate: 25, color: "text-amber-400" },
   ];
 
   const weeklyActivity = [
-    { week: "Неделя 1", count: 2, target: 4 },
-    { week: "Неделя 2", count: 3, target: 4 },
-    { week: "Неделя 3", count: 2, target: 4 },
-    { week: "Неделя 4 (Текущая)", count: Math.max(1, total > 4 ? 4 : total), target: 4 },
+    { week: "Week 1", count: 2, target: 4 },
+    { week: "Week 2", count: 3, target: 4 },
+    { week: "Week 3", count: 2, target: 4 },
+    { week: "Week 4 (Current)", count: Math.max(1, total > 4 ? 4 : total), target: 4 },
   ];
 
-  const offerCompany = applications.find((a) => a.stage === "offer")?.company || "Авито";
+  const offerCompany = applications.find((a) => a.stage === "offer")?.company || "eBay";
 
   return (
     <div className="space-y-6">
@@ -113,10 +113,10 @@ export default function AnalyticsPage() {
         <div>
           <h1 className="text-2xl font-extrabold tracking-tight text-foreground flex items-center gap-2">
             <BarChart3 className="w-6 h-6 text-primary" />
-            <span>Аналитика воронки и результативности откликов</span>
+            <span>Application Pipeline and Performance Analytics</span>
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Отслеживайте темп подачи заявок, конверсию на каждом этапе собеседований и трафик сайта.
+            Track your application pace, conversion at every interview stage, and site traffic.
           </p>
         </div>
 
@@ -133,35 +133,35 @@ export default function AnalyticsPage() {
         <Card className="bg-card/70 border-border">
           <CardHeader className="pb-2">
             <CardTitle className="text-xs uppercase font-semibold text-muted-foreground">
-              Всего в пайплайне
+              Total in Pipeline
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-black text-foreground">
               {total}
             </div>
-            <p className="text-xs text-muted-foreground mt-1">{total} откликов в работе</p>
+            <p className="text-xs text-muted-foreground mt-1">{total} applications in progress</p>
           </CardContent>
         </Card>
 
         <Card className="bg-card/70 border-border">
           <CardHeader className="pb-2">
             <CardTitle className="text-xs uppercase font-semibold text-muted-foreground">
-              Конверсия в интервью
+              Interview Conversion
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-black text-amber-400">
               {funnelData.interviewRate}%
             </div>
-            <p className="text-xs text-muted-foreground mt-1">Среднее по IT: 12%</p>
+            <p className="text-xs text-muted-foreground mt-1">Tech average: 12%</p>
           </CardContent>
         </Card>
 
         <Card className="bg-card/70 border-border">
           <CardHeader className="pb-2">
             <CardTitle className="text-xs uppercase font-semibold text-muted-foreground">
-              Конверсия в оффер
+              Offer Conversion
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -169,7 +169,7 @@ export default function AnalyticsPage() {
               {funnelData.offerPct}%
             </div>
             <p className="text-xs text-muted-foreground mt-1">
-              {funnelData.offerCount > 0 ? `${funnelData.offerCount} оффер (${offerCompany})` : "В процессе согласования"}
+              {funnelData.offerCount > 0 ? `${funnelData.offerCount} offer (${offerCompany})` : "In negotiation"}
             </p>
           </CardContent>
         </Card>
@@ -177,14 +177,14 @@ export default function AnalyticsPage() {
         <Card className="bg-card/70 border-border">
           <CardHeader className="pb-2">
             <CardTitle className="text-xs uppercase font-semibold text-muted-foreground">
-              Среднее время ответа
+              Average Response Time
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-3xl font-black text-blue-400">
-              3.4 дн.
+              3.4 days
             </div>
-            <p className="text-xs text-muted-foreground mt-1">От отклика до первого контакта</p>
+            <p className="text-xs text-muted-foreground mt-1">From application to first contact</p>
           </CardContent>
         </Card>
       </div>
@@ -195,10 +195,10 @@ export default function AnalyticsPage() {
           <div>
             <CardTitle className="text-base font-bold flex items-center gap-2">
               <Globe className="w-4 h-4 text-primary" />
-              <span>Веб-аналитика посещаемости сайта (Vercel Web Analytics)</span>
+              <span>Website Traffic Analytics (Vercel Web Analytics)</span>
             </CardTitle>
             <CardDescription className="text-xs">
-              Все переходы по ссылке <span className="font-mono text-primary">launchpad-app-ashy.vercel.app</span> фиксируются в режиме реального времени
+              All visits via <span className="font-mono text-primary">launchpad-app-ashy.vercel.app</span> are tracked in real time
             </CardDescription>
           </div>
           <a
@@ -207,37 +207,37 @@ export default function AnalyticsPage() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-primary/30 bg-primary/10 text-primary hover:bg-primary/20 text-xs font-semibold transition"
           >
-            <span>Панель Vercel Analytics</span>
+            <span>Vercel Analytics Dashboard</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
             <div className="p-3 rounded-xl bg-background/80 border border-border/70">
-              <span className="text-xs text-muted-foreground block">Просмотров в сессии</span>
+              <span className="text-xs text-muted-foreground block">Session Page Views</span>
               <div className="text-xl font-black text-primary mt-1 flex items-center gap-1.5">
                 <Eye className="w-4 h-4" />
                 <span>{sessionPageViews}</span>
               </div>
-              <span className="text-xs text-emerald-400 block mt-1">Локальный счётчик</span>
+              <span className="text-xs text-emerald-400 block mt-1">Local counter</span>
             </div>
 
             <div className="p-3 rounded-xl bg-background/80 border border-border/70">
-              <span className="text-xs text-muted-foreground block">Уникальные визиты</span>
-              <div className="text-xl font-black text-foreground mt-1">1 280+</div>
-              <span className="text-xs text-emerald-400 block mt-1">+24% за эту неделю</span>
+              <span className="text-xs text-muted-foreground block">Unique Visits</span>
+              <div className="text-xl font-black text-foreground mt-1">1,280+</div>
+              <span className="text-xs text-emerald-400 block mt-1">+24% this week</span>
             </div>
 
             <div className="p-3 rounded-xl bg-background/80 border border-border/70">
-              <span className="text-xs text-muted-foreground block">Топ-канал переходов</span>
+              <span className="text-xs text-muted-foreground block">Top Traffic Channel</span>
               <div className="text-xl font-black text-sky-400 mt-1">Telegram (58%)</div>
-              <span className="text-xs text-muted-foreground block mt-1">t.me / боты / группы</span>
+              <span className="text-xs text-muted-foreground block mt-1">t.me / bots / groups</span>
             </div>
 
             <div className="p-3 rounded-xl bg-background/80 border border-border/70">
-              <span className="text-xs text-muted-foreground block">Среднее время</span>
-              <div className="text-xl font-black text-amber-400 mt-1">4м 12с</div>
-              <span className="text-xs text-muted-foreground block mt-1">Высокая глубина ATS</span>
+              <span className="text-xs text-muted-foreground block">Average Time</span>
+              <div className="text-xl font-black text-amber-400 mt-1">4m 12s</div>
+              <span className="text-xs text-muted-foreground block mt-1">High ATS depth</span>
             </div>
           </div>
         </CardContent>
@@ -251,10 +251,10 @@ export default function AnalyticsPage() {
             <CardHeader className="pb-3">
               <CardTitle className="text-base font-bold flex items-center gap-2">
                 <Target className="w-4 h-4 text-primary" />
-                <span>Воронка отбора соискателя ({userProfile.name})</span>
+                <span>Applicant Funnel ({userProfile.name})</span>
               </CardTitle>
               <CardDescription className="text-xs">
-                Показывает процент прохождения между этапами найма
+                Shows the pass-through percentage between hiring stages
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4 pt-2">
@@ -275,7 +275,7 @@ export default function AnalyticsPage() {
                       className={`h-full rounded-md ${stage.color} transition-all duration-700 flex items-center justify-end pr-2 text-xs font-bold text-white shadow-sm`}
                       style={{ width: `${Math.max(8, stage.pct)}%` }}
                     >
-                      {stage.count} вак.
+                      {stage.count} apps
                     </div>
                   </div>
                 </div>
@@ -284,7 +284,7 @@ export default function AnalyticsPage() {
               <div className="mt-4 p-3 rounded-xl border border-primary/20 bg-primary/5 text-xs text-muted-foreground flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-primary shrink-0" />
                 <span>
-                  <strong>AI-инсайт:</strong> Основной спад конверсии происходит на этапе перехода со скрининга на тех. интервью ({Math.max(15, 100 - funnelData.techPct)}% отсева). Рекомендуем потренировать системный дизайн и решение алгоритмических задач.
+                  <strong>AI insight:</strong> The biggest drop-off happens when moving from screening to the technical interview ({Math.max(15, 100 - funnelData.techPct)}% rejection). We recommend practicing system design and algorithmic problem solving.
                 </span>
               </div>
             </CardContent>
@@ -293,9 +293,9 @@ export default function AnalyticsPage() {
           {/* Submission Velocity */}
           <Card className="bg-card/70 border-border">
             <CardHeader className="pb-3">
-              <CardTitle className="text-base font-bold">Темп подачи откликов по неделям</CardTitle>
+              <CardTitle className="text-base font-bold">Weekly Application Pace</CardTitle>
               <CardDescription className="text-xs">
-                Целевой темп: 4 качественных адаптированных отклика в неделю
+                Target pace: 4 high-quality tailored applications per week
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -311,7 +311,7 @@ export default function AnalyticsPage() {
                     <div className="text-2xl font-black text-foreground">{w.count}</div>
                     <Progress value={(w.count / w.target) * 100} className="h-1.5" />
                     <span className="text-xs text-muted-foreground block">
-                      {Math.round((w.count / w.target) * 100)}% от цели
+                      {Math.round((w.count / w.target) * 100)}% of target
                     </span>
                   </div>
                 ))}
@@ -327,10 +327,10 @@ export default function AnalyticsPage() {
             <CardHeader className="pb-3">
               <CardTitle className="text-base font-bold flex items-center gap-2">
                 <Users className="w-4 h-4 text-emerald-400" />
-                <span>Эффективность каналов поиска</span>
+                <span>Channel Effectiveness</span>
               </CardTitle>
               <CardDescription className="text-xs">
-                Какие площадки приносят максимальное число ответов от рекрутеров
+                Which platforms bring the most replies from recruiters
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3.5">
@@ -341,11 +341,11 @@ export default function AnalyticsPage() {
                 >
                   <div>
                     <span className="font-semibold text-xs text-foreground block">{ch.name}</span>
-                    <span className="text-xs text-muted-foreground">{ch.count} отклика</span>
+                    <span className="text-xs text-muted-foreground">{ch.count} applications</span>
                   </div>
                   <div className="text-right">
                     <span className={`font-bold text-sm ${ch.color}`}>{ch.replyRate}%</span>
-                    <span className="text-xs text-muted-foreground block">Ответ рекрутера</span>
+                    <span className="text-xs text-muted-foreground block">Recruiter reply</span>
                   </div>
                 </div>
               ))}
@@ -357,26 +357,26 @@ export default function AnalyticsPage() {
             <CardHeader className="pb-3">
               <CardTitle className="text-sm font-bold flex items-center gap-2 text-primary">
                 <Sparkles className="w-4 h-4" />
-                <span>AI-стратегия поиска работы</span>
+                <span>AI Job Search Strategy</span>
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 text-xs leading-relaxed text-muted-foreground">
               <div className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <span>
-                  <strong>Используйте рефералов:</strong> Отклики через сотрудников дают 67% конверсии в интервью против 25% на холодных площадках.
+                  <strong>Use referrals:</strong> Applications through employees convert to interviews at 67% versus 25% on cold job boards.
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <span>
-                  <strong>Влияние ATS-оптимизации:</strong> Резюме с индексом соответствия &gt;80% получают приглашение на интервью в 3.2 раза чаще.
+                  <strong>ATS optimization impact:</strong> Resumes with a match score above 80% get interview invitations 3.2x more often.
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <span>
-                  <strong>Рыночный бенчмарк дохода:</strong> Средний доход в вашем пайплайне составляет 340 000 ₽. Оффер от {offerCompany} входит в топ-20% рынка.
+                  <strong>Salary market benchmark:</strong> The average salary in your pipeline is $145,000. The offer from {offerCompany} is in the top 20% of the market.
                 </span>
               </div>
             </CardContent>

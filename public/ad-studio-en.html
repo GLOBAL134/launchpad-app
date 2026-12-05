@@ -1,0 +1,4115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaunchPad AI — Video Ad Studio (EN / US Market · 9:16)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-base: #07090e;
+      --bg-panel: #0e121b;
+      --bg-card: #131825;
+      --bg-input: #0a0d14;
+      --border-subtle: #1f2738;
+      --border-strong: #2f3b54;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent: #00ff88;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 65% 40% at 50% -10%, rgba(99, 102, 241, 0.12), transparent),
+        radial-gradient(ellipse 45% 35% at 92% 15%, rgba(0, 255, 136, 0.07), transparent);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .studio-panel {
+      background: rgba(14, 18, 27, 0.94);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 18px 45px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    .criteria-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+      min-width: 0;
+      position: relative;
+      transition: border-color 0.16s ease;
+    }
+
+    .criteria-card:hover {
+      border-color: #29344b;
+    }
+
+    .studio-input {
+      width: 100%;
+      height: 40px;
+      min-width: 0;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #f8fafc;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .studio-input::placeholder { color: #64748b; }
+    .studio-input:hover { border-color: #425275; }
+    .studio-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.16);
+      background: #0d111a;
+    }
+
+    .studio-textarea {
+      width: 100%;
+      min-width: 0;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 12px;
+      line-height: 1.48;
+      font-weight: 500;
+      color: #f1f5f9;
+      outline: none;
+      resize: vertical;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .studio-textarea:hover { border-color: #425275; }
+    .studio-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.16);
+      background: #0d111a;
+    }
+
+    .seg-track {
+      display: grid;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      min-width: 0;
+    }
+
+    .seg-btn {
+      height: 36px;
+      min-width: 0;
+      padding: 0 8px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .seg-btn:hover { color: #f8fafc; background: rgba(255, 255, 255, 0.04); }
+    .seg-btn.is-active {
+      background: #1d2638;
+      color: #ffffff;
+      border-color: rgba(0, 255, 136, 0.55);
+      box-shadow: 0 0 0 1px rgba(0, 255, 136, 0.25), 0 4px 12px rgba(0, 0, 0, 0.35);
+      font-weight: 700;
+    }
+
+    .radio-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--bg-input);
+      border: 1.5px solid var(--border-subtle);
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+      transition: all 0.16s ease;
+    }
+
+    .radio-card:hover { border-color: #3a4969; background: #101521; }
+    .radio-card.is-active {
+      border-color: var(--accent);
+      background: rgba(0, 255, 136, 0.08);
+      box-shadow: 0 0 0 1px rgba(0, 255, 136, 0.2);
+    }
+
+    .custom-dd { position: relative; width: 100%; min-width: 0; }
+    .custom-dd-trigger {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: #f8fafc;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .custom-dd-trigger:hover { border-color: #485a80; }
+    .custom-dd.is-open .custom-dd-trigger {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.15);
+    }
+
+    .custom-dd-menu {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 90;
+      background: #141a29;
+      border: 1px solid #344260;
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.05);
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .custom-dd.is-open .custom-dd-menu {
+      display: flex;
+      animation: ddPop 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .custom-dd.open-up .custom-dd-menu { top: auto; bottom: calc(100% + 6px); }
+
+    .custom-dd-option {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .custom-dd-option:hover { background: rgba(255, 255, 255, 0.06); color: #ffffff; }
+    .custom-dd-option.is-selected {
+      background: rgba(0, 255, 136, 0.12);
+      border-color: rgba(0, 255, 136, 0.35);
+      color: #ffffff;
+    }
+
+    @keyframes ddPop {
+      from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #232c40;
+      border: 1px solid #374563;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .toggle-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease;
+    }
+
+    .toggle-switch[aria-checked="true"] {
+      background: rgba(0, 255, 136, 0.25);
+      border-color: var(--accent);
+    }
+
+    .toggle-switch[aria-checked="true"]::after {
+      transform: translateX(20px);
+      background: var(--accent);
+    }
+
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #222b3e;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 17px;
+      height: 17px;
+      border-radius: 9999px;
+      background: var(--accent);
+      border: 2.5px solid #07090e;
+      box-shadow: 0 0 0 2px rgba(0, 255, 136, 0.25), 0 3px 8px rgba(0, 0, 0, 0.6);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb:hover { transform: scale(1.14); }
+    input[type="range"].studio-slider::-moz-range-thumb {
+      width: 17px;
+      height: 17px;
+      border-radius: 9999px;
+      background: var(--accent);
+      border: 2.5px solid #07090e;
+      cursor: pointer;
+    }
+
+    input[type="range"].timeline-scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 9999px;
+      background: #222b3e;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].timeline-scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 12px rgba(0, 255, 136, 0.65);
+      cursor: pointer;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .studio-grid { grid-template-columns: 390px minmax(0, 1fr); }
+      .studio-col-right { grid-column: span 2; }
+    }
+
+    @media (min-width: 1260px) {
+      .studio-grid { grid-template-columns: 396px minmax(310px, 1fr) 340px; }
+      .studio-col-right { grid-column: auto; }
+    }
+
+    .preview-shell {
+      aspect-ratio: 9 / 16;
+      height: min(62vh, 575px);
+      max-height: 590px;
+      width: auto;
+      max-width: 100%;
+      border-radius: 34px;
+      padding: 8px;
+      background: linear-gradient(155deg, #272f42 0%, #10141f 48%, #1e2536 100%);
+      box-shadow:
+        0 28px 70px -18px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(255, 255, 255, 0.11),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    @media (max-width: 640px) {
+      .preview-shell {
+        height: min(56vh, 490px);
+        border-radius: 26px;
+        padding: 6px;
+      }
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.45); }
+
+    @keyframes recPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.84); }
+    }
+    .rec-dot { animation: recPulse 1s ease-in-out infinite; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-toast { animation: toastIn 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    .hint-chip {
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      color: #cbd5e1;
+      background: #1a2133;
+      border: 1px solid #2b3650;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .hint-chip:hover {
+      color: #ffffff;
+      border-color: rgba(0, 255, 136, 0.5);
+      background: #202a40;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP STUDIO HEADER -->
+  <header class="sticky top-0 z-40 w-full border-b border-[#1d2434] bg-[#07090e]/90 backdrop-blur-xl">
+    <div class="max-w-[1540px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#6366f1]/30 to-[#00ff88]/20 border border-[#00ff88]/35 flex items-center justify-center shrink-0 shadow-lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="6" fill="#00ff88"/>
+            <path d="M12 6.5L16.5 14.5H13.5V17.5H10.5V14.5H7.5L12 6.5Z" fill="#06080d"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white truncate">
+              LaunchPad AI — Video Ad Studio (EN / US Market)
+            </h1>
+            <span class="px-2 py-0.5 rounded-full text-[10.5px] font-mono-num font-bold bg-[#00ff88]/12 text-[#00ff88] border border-[#00ff88]/30 shrink-0">
+              🇺🇸 English Audience
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block truncate">
+            ATS X-Ray · Recruiter Chat + Salary Trade · Kanban Offer Flow · 9:16 TikTok / Reels / Shorts
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="headerSummaryPill" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#111622] border border-[#232c40] text-[11px] font-mono-num text-slate-300">
+          ATS X-Ray · 720×1280 · 30 FPS · 15s
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN 3-COLUMN STUDIO WORKSPACE -->
+  <main class="flex-1 w-full max-w-[1540px] mx-auto px-3.5 sm:px-4 py-4">
+    <div class="studio-grid">
+
+      <!-- COLUMN 1 (LEFT): 4-TAB SETTINGS PANEL -->
+      <aside class="studio-panel rounded-3xl flex flex-col min-w-0 xl:sticky xl:top-[68px]">
+        <div class="px-4 pt-3.5 pb-3 border-b border-[#1d2434] flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="text-sm font-extrabold text-white tracking-tight">Ad Settings</h2>
+            <p class="text-[11px] text-slate-400">Updates the scene instantly</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btnRandomize" onclick="randomizeCreative(true)" class="h-8 px-2.5 rounded-xl bg-[#172032] hover:bg-[#1f2b42] border border-[#2d3b59] text-[11.5px] font-bold text-white flex items-center gap-1.5 transition-all active:scale-95 disabled:opacity-50" title="Random format and case">
+              <span>🎲</span>
+              <span>Random</span>
+            </button>
+            <button id="btnReset" onclick="resetToDefaults()" class="h-8 px-2.5 rounded-xl bg-[#141926] hover:bg-[#1c2335] border border-[#263149] text-[11.5px] font-semibold text-slate-300 hover:text-white flex items-center gap-1 transition-all active:scale-95 disabled:opacity-50" title="Reset all settings">
+              <span>↺</span>
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Navigation Tabs -->
+        <div class="px-3.5 pt-3 pb-2.5 border-b border-[#1d2434]">
+          <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-[#090c13] border border-[#1f2738]" role="tablist">
+            <button role="tab" id="tabBtn-format" onclick="switchTab('format')" class="tab-nav-btn h-10 rounded-xl px-1.5 text-[11.5px] font-bold flex flex-col items-center justify-center leading-tight transition-all">
+              <span>Format</span>
+            </button>
+            <button role="tab" id="tabBtn-case" onclick="switchTab('case')" class="tab-nav-btn h-10 rounded-xl px-1.5 text-[11.5px] font-bold flex flex-col items-center justify-center leading-tight transition-all">
+              <span>Scenario</span>
+            </button>
+            <button role="tab" id="tabBtn-texts" onclick="switchTab('texts')" class="tab-nav-btn h-10 rounded-xl px-1.5 text-[11.5px] font-bold flex flex-col items-center justify-center leading-tight transition-all">
+              <span>Text</span>
+            </button>
+            <button role="tab" id="tabBtn-audio" onclick="switchTab('audio')" class="tab-nav-btn h-10 rounded-xl px-1 text-[11px] font-bold flex flex-col items-center justify-center leading-tight transition-all text-center">
+              <span>Audio &</span>
+              <span>render</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="p-3.5 space-y-3 min-w-0">
+
+          <!-- TAB 1: FORMAT -->
+          <div id="tabPanel-format" class="space-y-3 min-w-0">
+            <div class="criteria-card space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-200">Ad Concept</span>
+                <span id="lblActiveFormat" class="text-[11px] font-mono-num text-[#00ff88] font-semibold">ATS X-Ray</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <!-- Format 1: ATS X-Ray Laser Scan -->
+                <button type="button" id="formatCard-atsXray" onclick="setFormat('atsXray')" class="radio-card">
+                  <div class="w-full h-12 rounded-lg bg-[#080c14] border border-white/15 p-1.5 flex flex-col justify-between overflow-hidden relative">
+                    <div class="w-full h-1.5 rounded bg-white/25"></div>
+                    <div class="w-full h-0.5 bg-[#00ff88] shadow-[0_0_8px_#00ff88]"></div>
+                    <div class="flex items-center justify-between">
+                      <span class="w-5 h-1.5 rounded bg-rose-400/80"></span>
+                      <span class="w-5 h-1.5 rounded bg-[#00ff88]"></span>
+                    </div>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[11.5px] font-bold text-white leading-tight truncate">ATS X-Ray</div>
+                    <div class="text-[10px] text-slate-400 truncate">Laser PDF Scan</div>
+                  </div>
+                </button>
+
+                <!-- Format 2: HR Chat + Negotiation -->
+                <button type="button" id="formatCard-hrChat" onclick="setFormat('hrChat')" class="radio-card">
+                  <div class="w-full h-12 rounded-lg bg-[#f1f5f9] border border-slate-300 p-1.5 flex flex-col justify-between overflow-hidden">
+                    <div class="self-end w-8 h-2 rounded-full bg-indigo-500"></div>
+                    <div class="self-start w-9 h-2 rounded-full bg-slate-300"></div>
+                    <div class="self-start w-7 h-2 rounded-full bg-emerald-500"></div>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[11.5px] font-bold text-white leading-tight truncate">HR Chat</div>
+                    <div class="text-[10px] text-slate-400 truncate">Chat + Offer</div>
+                  </div>
+                </button>
+
+                <!-- Format 3: Kanban Pipeline -->
+                <button type="button" id="formatCard-kanbanFlow" onclick="setFormat('kanbanFlow')" class="radio-card">
+                  <div class="w-full h-12 rounded-lg bg-[#0c101b] border border-indigo-400/25 p-1.5 grid grid-cols-3 gap-1 overflow-hidden">
+                    <div class="rounded bg-white/10 p-0.5 flex flex-col gap-1">
+                      <div class="w-full h-1.5 rounded bg-rose-400/70"></div>
+                    </div>
+                    <div class="rounded bg-white/10 p-0.5 flex flex-col gap-1">
+                      <div class="w-full h-1.5 rounded bg-amber-400/70"></div>
+                    </div>
+                    <div class="rounded bg-emerald-500/20 p-0.5 flex flex-col gap-1">
+                      <div class="w-full h-1.5 rounded bg-[#00ff88]"></div>
+                    </div>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-[11.5px] font-bold text-white leading-tight truncate">AI Kanban</div>
+                    <div class="text-[10px] text-slate-400 truncate">Pipeline to Offer</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Accent Color Picker -->
+            <div class="criteria-card space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-200">Accent Color</span>
+                <span id="lblAccentName" class="text-[11px] font-mono-num text-slate-300">Neon Mint</span>
+              </div>
+              <div class="grid grid-cols-5 gap-2" id="accentSwatches"></div>
+            </div>
+
+            <!-- Resolution & FPS -->
+            <div class="criteria-card space-y-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-200">Resolution (9:16)</span>
+                  <span class="text-[10.5px] text-slate-400">Vertical format</span>
+                </div>
+                <div class="seg-track grid-cols-2">
+                  <button type="button" id="resBtn-720" onclick="setResolution(720, 1280)" class="seg-btn font-mono-num">720×1280 (HD)</button>
+                  <button type="button" id="resBtn-1080" onclick="setResolution(1080, 1920)" class="seg-btn font-mono-num">1080×1920 (FHD)</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div class="space-y-1.5 min-w-0">
+                  <span class="block text-xs font-bold text-slate-200">Frame Rate (FPS)</span>
+                  <div class="seg-track grid-cols-2">
+                    <button type="button" id="fpsBtn-30" onclick="setFps(30)" class="seg-btn font-mono-num">30</button>
+                    <button type="button" id="fpsBtn-60" onclick="setFps(60)" class="seg-btn font-mono-num">60</button>
+                  </div>
+                </div>
+                <div class="space-y-1.5 min-w-0">
+                  <span class="block text-xs font-bold text-slate-200">Duration</span>
+                  <div class="seg-track grid-cols-4" style="gap:2px;padding:3px;">
+                    <button type="button" id="durBtn-12" onclick="setDuration(12)" class="seg-btn font-mono-num" style="padding:0 2px;font-size:11px;">12s</button>
+                    <button type="button" id="durBtn-15" onclick="setDuration(15)" class="seg-btn font-mono-num" style="padding:0 2px;font-size:11px;">15s</button>
+                    <button type="button" id="durBtn-20" onclick="setDuration(20)" class="seg-btn font-mono-num" style="padding:0 2px;font-size:11px;">20s</button>
+                    <button type="button" id="durBtn-25" onclick="setDuration(25)" class="seg-btn font-mono-num" style="padding:0 2px;font-size:11px;">25s</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Safe Zone Position -->
+            <div class="criteria-card space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-200">Badge & Hook Position</span>
+                <span class="text-[10.5px] text-slate-400">Reels safe zones</span>
+              </div>
+              <div class="custom-dd open-up" id="ddBadgePos">
+                <button type="button" class="custom-dd-trigger" onclick="toggleDropdown('ddBadgePos', event)">
+                  <span id="ddBadgePosLabel" class="truncate">4:5 Feed Safe · Instagram</span>
+                  <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </button>
+                <div class="custom-dd-menu" role="listbox">
+                  <button type="button" class="custom-dd-option" data-val="feed45" onclick="selectBadgePosition('feed45')">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold">4:5 Feed Safe · Instagram</div>
+                      <div class="text-[10.5px] text-slate-400">Full story, resume/chat and CTA inside the 4:5 crop</div>
+                    </div>
+                    <span class="dd-check text-[#00ff88] text-xs font-bold hidden">✓</span>
+                  </button>
+                  <button type="button" class="custom-dd-option" data-val="safe" onclick="selectBadgePosition('safe')">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold">Reels / TikTok Safe Zone</div>
+                      <div class="text-[10.5px] text-slate-400">Raised captions above TikTok buttons</div>
+                    </div>
+                    <span class="dd-check text-[#00ff88] text-xs font-bold hidden">✓</span>
+                  </button>
+                  <button type="button" class="custom-dd-option" data-val="top" onclick="selectBadgePosition('top')">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold">Top · Classic Hook</div>
+                      <div class="text-[10.5px] text-slate-400">Badge under the status bar, captions at the bottom</div>
+                    </div>
+                    <span class="dd-check text-[#00ff88] text-xs font-bold hidden">✓</span>
+                  </button>
+                  <button type="button" class="custom-dd-option" data-val="center" onclick="selectBadgePosition('center')">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold">Compact Center · Focus</div>
+                      <div class="text-[10.5px] text-slate-400">Tight layout centered on screen</div>
+                    </div>
+                    <span class="dd-check text-[#00ff88] text-xs font-bold hidden">✓</span>
+                  </button>
+                </div>
+              </div>
+              <div id="feed45GuideRow" class="flex items-center justify-between gap-2 pt-1.5 border-t border-[#1e2638]">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-semibold text-slate-300">Show 4:5 crop guide</div>
+                  <div class="text-[10px] text-slate-500">Preview only (won't appear in the video)</div>
+                </div>
+                <button type="button" role="switch" id="tglFeedGuide" aria-checked="true" onclick="toggleBoolean('showFeedGuide', 'tglFeedGuide')" class="toggle-switch"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: SCENARIO -->
+          <div id="tabPanel-case" class="hidden space-y-3 min-w-0">
+            <!-- Quick Role Presets (9 professions) -->
+            <div class="criteria-card space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-200">Role & Case (9 US/Global fields)</span>
+                <span class="text-[10.5px] text-slate-400">One click</span>
+              </div>
+              <div id="rolePresetsGrid" class="grid grid-cols-3 gap-1.5"></div>
+            </div>
+
+            <!-- ATS Before / After + Salary -->
+            <div class="criteria-card space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-200">ATS Score & Offer ($)</span>
+                <span id="calcSummaryBadge" class="px-2.5 py-1 rounded-lg text-[11px] font-mono-num font-extrabold bg-[#00ff88]/15 text-[#00ff88] border border-[#00ff88]/30">
+                  38% → 96% · +32%
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="space-y-1">
+                  <label for="inpStartScore" class="text-[11px] font-semibold text-slate-300">ATS Before (%)</label>
+                  <input id="inpStartScore" type="number" min="15" max="70" class="studio-input font-mono-num text-center h-9" value="38" oninput="onCaseNumberChange()" />
+                </div>
+                <div class="space-y-1">
+                  <label for="inpEndScore" class="text-[11px] font-semibold text-slate-300">ATS After (%)</label>
+                  <input id="inpEndScore" type="number" min="75" max="99" class="studio-input font-mono-num text-center h-9" value="96" oninput="onCaseNumberChange()" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 pt-1 border-t border-[#1e2638]">
+                <div class="space-y-1">
+                  <label for="inpSalaryBefore" class="text-[11px] font-semibold text-slate-300">Offer Before ($)</label>
+                  <input id="inpSalaryBefore" type="text" maxlength="14" class="studio-input font-mono-num h-9 text-xs" value="$135,000" oninput="onCaseTextChange()" />
+                </div>
+                <div class="space-y-1">
+                  <label for="inpSalaryAfter" class="text-[11px] font-semibold text-slate-300">Offer After ($)</label>
+                  <input id="inpSalaryAfter" type="text" maxlength="14" class="studio-input font-mono-num h-9 text-xs" value="$178,000" oninput="onCaseTextChange()" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Resume Rewrite: Weak vs Strong Bullet -->
+            <div class="criteria-card space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-200">Resume Rewrite Example (EN)</span>
+                <span class="text-[10.5px] font-mono-num text-indigo-300">Google X-Y-Z</span>
+              </div>
+              <div class="space-y-1">
+                <label for="inpWeakBullet" class="text-[10.5px] font-semibold text-rose-300">❌ Weak bullet (before)</label>
+                <input id="inpWeakBullet" type="text" maxlength="54" class="studio-input h-9 text-xs" value="Worked on backend API and SQL databases" oninput="onCaseTextChange()" />
+              </div>
+              <div class="space-y-1">
+                <label for="inpStrongBullet" class="text-[10.5px] font-semibold text-[#00ff88]">✓ AI X-Y-Z rewrite (after)</label>
+                <input id="inpStrongBullet" type="text" maxlength="64" class="studio-input h-9 text-xs" value="Cut Go API latency by 40% to 18ms across 50k RPS" oninput="onCaseTextChange()" />
+              </div>
+            </div>
+
+            <!-- Target Companies & Keywords -->
+            <div class="criteria-card space-y-2.5">
+              <div class="space-y-1">
+                <label for="inpCompanies" class="text-[11.5px] font-bold text-slate-200">Companies (for chat, pushes and kanban)</label>
+                <input id="inpCompanies" type="text" class="studio-input font-mono-num text-xs h-9" value="Google, Stripe, Meta, Vercel" oninput="onCaseTextChange()" />
+              </div>
+              <div class="space-y-1.5 pt-1 border-t border-[#1e2638]">
+                <label for="inpKeywords" class="text-[11.5px] font-bold text-slate-200">Key Skills (Keywords)</label>
+                <input id="inpKeywords" type="text" class="studio-input font-mono-num text-xs h-9" value="Go, PostgreSQL, Docker, Kubernetes, CI/CD" oninput="onCaseTextChange()" />
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="appendKeyword('TypeScript')" class="hint-chip font-mono-num">+TypeScript</button>
+                  <button type="button" onclick="appendKeyword('Salesforce')" class="hint-chip font-mono-num">+Salesforce</button>
+                  <button type="button" onclick="appendKeyword('AWS')" class="hint-chip font-mono-num">+AWS</button>
+                  <button type="button" onclick="appendKeyword('SQL')" class="hint-chip font-mono-num">+SQL</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: TEXT -->
+          <div id="tabPanel-texts" class="hidden space-y-3 min-w-0">
+            <div class="criteria-card space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-200">Video Script Language</span>
+                <span class="text-[10.5px] text-slate-400">US / Global Edition</span>
+              </div>
+              <div class="seg-track grid-cols-1">
+                <button type="button" id="vidLangBtn-en" onclick="setVideoLang('en')" class="seg-btn">🇺🇸 English (LinkedIn / US)</button>
+              </div>
+            </div>
+
+            <div class="criteria-card space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="inpHook" class="text-xs font-bold text-slate-200">Hook (top headline, EN)</label>
+                <span id="cntHook" class="text-[10.5px] font-mono-num text-slate-400">52/64</span>
+              </div>
+              <input id="inpHook" type="text" maxlength="64" class="studio-input" value="Why Workday & Greenhouse reject 75% of resumes in 3s" oninput="onTextChange()" />
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="applyTextHint('inpHook', 'Why Workday & Greenhouse reject 75% of resumes in 3s')" class="hint-chip">Workday 3s Reject</button>
+                <button type="button" onclick="applyTextHint('inpHook', 'What an ATS robot actually sees in your PDF 👀')" class="hint-chip">ATS X-Ray</button>
+                <button type="button" onclick="applyTextHint('inpHook', 'How I negotiated +$43k on my tech offer in 1 chat')" class="hint-chip">+$43k Script</button>
+                <button type="button" onclick="applyTextHint('inpHook', 'Stop sending 100 resumes into the LinkedIn black hole')" class="hint-chip">LinkedIn Hook</button>
+                <button type="button" onclick="applyTextHint('inpHook', 'Canva 2-column resumes break ATS parsers — look')" class="hint-chip">Canva PDF Bug</button>
+                <button type="button" onclick="applyTextHint('inpHook', '3 red flags in job offers recruiters hope you miss')" class="hint-chip">3 Red Flags</button>
+              </div>
+            </div>
+
+            <div class="criteria-card space-y-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <label for="inpServiceName" class="text-xs font-bold text-slate-200">Service Name</label>
+                  <span id="cntServiceName" class="text-[10.5px] font-mono-num text-slate-400">12/28</span>
+                </div>
+                <input id="inpServiceName" type="text" maxlength="28" class="studio-input" value="LaunchPad AI" oninput="onTextChange()" />
+              </div>
+
+              <div class="space-y-1.5 pt-2 border-t border-[#1e2638]">
+                <div class="flex items-center justify-between">
+                  <label for="inpCta" class="text-xs font-bold text-slate-200">Final CTA Button (EN)</label>
+                  <span id="cntCta" class="text-[10.5px] font-mono-num text-slate-400">37/52</span>
+                </div>
+                <input id="inpCta" type="text" maxlength="52" class="studio-input" value="Free ATS Resume X-Ray — link in bio ↓" oninput="onTextChange()" />
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="applyTextHint('inpCta', 'Free ATS Resume X-Ray — link in bio ↓')" class="hint-chip">Link in bio</button>
+                  <button type="button" onclick="applyTextHint('inpCta', '30% OFF with code START30 — link below ↓')" class="hint-chip">Promo START30</button>
+                  <button type="button" onclick="applyTextHint('inpCta', 'Scan your CV in 10 sec — try free ↓')" class="hint-chip">10s Free Scan</button>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 pt-2 border-t border-[#1e2638]">
+                <div class="flex items-center justify-between">
+                  <label for="inpHandle" class="text-xs font-bold text-slate-200">Instagram / Promo / Link</label>
+                  <span id="cntHandle" class="text-[10.5px] font-mono-num text-slate-400">28/28</span>
+                </div>
+                <input id="inpHandle" type="text" maxlength="28" class="studio-input font-mono-num" value="Instagram @etsaicc · START30" oninput="onTextChange()" />
+              </div>
+            </div>
+
+            <div class="criteria-card space-y-2.5">
+              <span class="block text-xs font-bold text-slate-200">Element Visibility</span>
+
+              <div class="flex items-center justify-between gap-3 py-1">
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-white">"START30 (-30%)" Badge</div>
+                  <div class="text-[10.5px] text-slate-400">Promo badge at the bottom of the screen</div>
+                </div>
+                <button type="button" role="switch" id="tglPromoBadge" aria-checked="true" onclick="toggleBoolean('showPromoBadge', 'tglPromoBadge')" class="toggle-switch"></button>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 py-1 border-t border-[#1e2638] pt-2.5">
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-white">Scene Captions</div>
+                  <div class="text-[10.5px] text-slate-400">Explanatory captions for each action</div>
+                </div>
+                <button type="button" role="switch" id="tglSubtitles" aria-checked="true" onclick="toggleBoolean('showSubtitles', 'tglSubtitles')" class="toggle-switch"></button>
+              </div>
+
+              <div class="flex items-center justify-between gap-3 py-1 border-t border-[#1e2638] pt-2.5">
+                <div class="min-w-0">
+                  <div class="text-xs font-semibold text-white">Watermark (@handle)</div>
+                  <div class="text-[10.5px] text-slate-400">Semi-transparent creative protection</div>
+                </div>
+                <button type="button" role="switch" id="tglWatermark" aria-checked="false" onclick="toggleBoolean('showWatermark', 'tglWatermark')" class="toggle-switch"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: AUDIO & RENDER -->
+          <div id="tabPanel-audio" class="hidden space-y-3 min-w-0">
+            <div class="criteria-card space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-white">Procedural Sound (Web Audio)</div>
+                  <div class="text-[10.5px] text-slate-400">Scanner clicks, notifications, offer chord</div>
+                </div>
+                <button type="button" role="switch" id="tglSound" aria-checked="true" onclick="toggleBoolean('soundEnabled', 'tglSound')" class="toggle-switch"></button>
+              </div>
+
+              <div class="space-y-1.5 pt-2 border-t border-[#1e2638]">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-slate-300">SFX Volume</span>
+                  <div class="flex items-center gap-2">
+                    <span id="lblVolumePct" class="font-mono-num font-bold text-[#00ff88]">75%</span>
+                    <button type="button" onclick="previewSoundProfile()" class="px-2 py-0.5 rounded-lg bg-[#1a2235] hover:bg-[#232f48] border border-[#304060] text-[10.5px] font-bold text-slate-200 transition-colors">
+                      ▶ Test
+                    </button>
+                  </div>
+                </div>
+                <input id="rngVolume" type="range" min="0" max="100" step="5" value="75" class="studio-slider" oninput="onVolumeChange(this.value)" />
+              </div>
+            </div>
+
+            <div class="criteria-card space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-200">Sound Profile</span>
+                <span class="text-[10.5px] text-slate-400">SFX synthesis</span>
+              </div>
+              <div class="custom-dd" id="ddSoundProfile">
+                <button type="button" class="custom-dd-trigger" onclick="toggleDropdown('ddSoundProfile', event)">
+                  <span id="ddSoundProfileLabel" class="truncate">Soft Pop · iOS Notifications</span>
+                  <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </button>
+                <div class="custom-dd-menu" role="listbox">
+                  <button type="button" class="custom-dd-option" data-val="soft" onclick="selectSoundProfile('soft')">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold">Soft Pop</div>
+                      <div class="text-[10.5px] text-slate-400">Soft iOS notifications and recruiter pushes</div>
+                    </div>
+                    <span class="dd-check text-[#00ff88] text-xs font-bold hidden">✓</span>
+                  </button>
+                  <button type="button" class="custom-dd-option" data-val="cyber" onclick="selectSoundProfile('cyber')">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold">Laser Scan</div>
+                      <div class="text-[10.5px] text-slate-400">X-ray scanner and fix pulses</div>
+                    </div>
+                    <span class="dd-check text-[#00ff88] text-xs font-bold hidden">✓</span>
+                  </button>
+                  <button type="button" class="custom-dd-option" data-val="mac" onclick="selectSoundProfile('mac')">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold">Keyboard Typing</div>
+                      <div class="text-[10.5px] text-slate-400">Letter typing and card switches</div>
+                    </div>
+                    <span class="dd-check text-[#00ff88] text-xs font-bold hidden">✓</span>
+                  </button>
+                  <button type="button" class="custom-dd-option" data-val="silent" onclick="selectSoundProfile('silent')">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold">Silent</div>
+                      <div class="text-[10.5px] text-slate-400">Clean video with no SFX</div>
+                    </div>
+                    <span class="dd-check text-[#00ff88] text-xs font-bold hidden">✓</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="criteria-card space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-200">Quality / Bitrate</span>
+                <span id="lblBitrateMbps" class="text-[11px] font-mono-num text-slate-400">4.5 Mbps</span>
+              </div>
+              <div class="seg-track grid-cols-2">
+                <button type="button" id="qualBtn-standard" onclick="setQuality('standard')" class="seg-btn">Standard</button>
+                <button type="button" id="qualBtn-high" onclick="setQuality('high')" class="seg-btn">High (HD+)</button>
+              </div>
+            </div>
+
+            <div class="criteria-card space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-200">Browser Recording Format</span>
+                <span id="detectedCodecBadge" class="px-2 py-0.5 rounded-md bg-[#00ff88]/12 border border-[#00ff88]/30 font-mono-num text-[11px] font-bold text-[#00ff88]">
+                  Checking...
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-400 leading-relaxed">
+                Safari records native <span class="text-slate-200 font-semibold">MP4 (H.264)</span>, Chrome/Edge/Brave — <span class="text-slate-200 font-semibold">WebM (VP9/VP8)</span>.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+      <!-- COLUMN 2 (CENTER): 9:16 CANVAS STAGE + TIMELINE + 4 SCENE MARKERS -->
+      <section class="studio-panel rounded-3xl p-4 flex flex-col items-center gap-3.5 min-w-0">
+        <div class="relative w-full flex items-center justify-center">
+          <div class="preview-shell relative flex items-center justify-center">
+            <canvas id="adCanvas" width="720" height="1280" class="w-full h-full rounded-[26px] block bg-black"></canvas>
+
+            <!-- Preview-Only 4:5 Feed Safe-Zone Guide -->
+            <div id="feed45GuideOverlay" class="pointer-events-none absolute inset-[8px] rounded-[26px] overflow-hidden z-10">
+              <div class="absolute top-0 left-0 right-0 bg-black/35 border-b border-dashed border-[#00ff88]/60 flex items-end justify-end px-2 pb-1" style="height:14.84%">
+                <span class="px-1.5 py-0.5 rounded bg-black/75 text-[#00ff88] text-[9px] font-mono-num font-bold tracking-wide">4:5 FEED SAFE</span>
+              </div>
+              <div class="absolute bottom-0 left-0 right-0 bg-black/35 border-t border-dashed border-[#00ff88]/60" style="height:14.84%"></div>
+            </div>
+
+            <!-- Live Recording Overlay Badge -->
+            <div id="recordingOverlay" class="hidden absolute top-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between px-3 py-2 rounded-2xl bg-black/85 border border-rose-500/45 backdrop-blur-md shadow-xl">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 rec-dot shrink-0"></span>
+                <span id="recordingStatusText" class="text-xs font-bold text-white truncate">REC · 0%</span>
+              </div>
+              <button type="button" onclick="cancelRecording()" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/40 text-rose-200 text-[10.5px] font-bold transition-colors shrink-0">
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-full max-w-[440px] flex flex-col gap-2.5 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <button type="button" id="btnPlayPause" onclick="togglePlayback()" class="h-9 px-3.5 rounded-xl bg-white text-black hover:bg-slate-200 font-extrabold text-xs flex items-center gap-1.5 transition-all active:scale-95">
+                <span id="playIcon">❚❚</span>
+                <span id="playLabel">Pause</span>
+              </button>
+              <button type="button" onclick="restartPlayback()" class="h-9 w-9 rounded-xl bg-[#161c2b] hover:bg-[#1f283d] border border-[#2a354f] text-slate-200 flex items-center justify-center transition-all" title="Restart from the beginning">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="19 20 9 12 19 4 19 20"></polygon>
+                  <line x1="5" y1="19" x2="5" y2="5"></line>
+                </svg>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="activeSceneBadge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#151c2c] border border-[#28344e] text-slate-200 truncate">
+                1. Rejection / Pain
+              </span>
+              <span id="timeCounterLabel" class="text-xs font-mono-num font-bold text-slate-300 shrink-0">
+                00.0s / 15.0s
+              </span>
+            </div>
+          </div>
+
+          <input id="timelineScrubber" type="range" min="0" max="1000" value="0" class="timeline-scrubber" oninput="onScrubInput(this.value)" />
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            <button type="button" onclick="jumpToScene(0.03)" id="marker-0" class="h-8 px-2 rounded-xl border text-[11px] font-bold text-center truncate transition-all">
+              1. Rejection / Pain
+            </button>
+            <button type="button" onclick="jumpToScene(0.24)" id="marker-1" class="h-8 px-2 rounded-xl border text-[11px] font-bold text-center truncate transition-all">
+              2. Breakdown / Scan
+            </button>
+            <button type="button" onclick="jumpToScene(0.60)" id="marker-2" class="h-8 px-2 rounded-xl border text-[11px] font-bold text-center truncate transition-all">
+              3. Fix / Invite
+            </button>
+            <button type="button" onclick="jumpToScene(0.86)" id="marker-3" class="h-8 px-2 rounded-xl border text-[11px] font-bold text-center truncate transition-all">
+              4. Offer & CTA
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 3 (RIGHT): EXPORT CONTROLS + POST COPY + GALLERY -->
+      <section class="studio-col-right flex flex-col gap-4 min-w-0 xl:sticky xl:top-[68px]">
+
+        <div class="studio-panel rounded-3xl p-4 flex flex-col gap-3 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold text-white tracking-tight">Video Export</h2>
+              <p id="exportConfigMeta" class="text-[11px] font-mono-num text-slate-400 mt-0.5">
+                720×1280 · 30 FPS · 15s · SFX 75%
+              </p>
+            </div>
+            <span id="exportMultChip" class="px-2.5 py-1 rounded-xl text-xs font-mono-num font-extrabold bg-[#00ff88]/15 text-[#00ff88] border border-[#00ff88]/30 shrink-0">
+              38→96%
+            </span>
+          </div>
+
+          <div id="exportProgressBox" class="hidden p-3 rounded-2xl bg-[#090d16] border border-[#00ff88]/35 space-y-2">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span id="exportProgressTitle" class="font-bold text-[#00ff88] truncate">Recording video...</span>
+              <span id="exportProgressPct" class="font-mono-num font-bold text-white shrink-0">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[#1d2638] overflow-hidden">
+              <div id="exportProgressFill" class="h-full rounded-full bg-gradient-to-r from-[#00ff88] to-emerald-400 transition-all duration-100" style="width:0%"></div>
+            </div>
+            <div class="flex justify-end">
+              <button type="button" onclick="cancelRecording()" class="text-[11px] font-bold text-rose-400 hover:text-rose-300 transition-colors">
+                Cancel recording
+              </button>
+            </div>
+          </div>
+
+          <button type="button" id="btnExportSingle" onclick="exportSingleVideo()" class="w-full h-12 px-4 rounded-2xl font-extrabold text-[13.5px] text-[#05080d] bg-gradient-to-r from-[#00ff88] via-emerald-400 to-[#00e67a] hover:brightness-110 shadow-[0_10px_28px_-8px_rgba(0,255,136,0.55)] transition-all active:scale-[0.99] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+            <span>🎬</span>
+            <span>Generate & Download Video</span>
+          </button>
+
+          <button type="button" id="btnExportBatch" onclick="exportBatchVariations()" class="w-full h-11 px-4 rounded-2xl font-bold text-[13px] text-white bg-[#171f30] hover:bg-[#1f2940] border border-[#2f3d5c] transition-all active:scale-[0.99] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+            <span>📦</span>
+            <span>Bundle: 3 Different Formats</span>
+          </button>
+
+          <p class="text-[11px] text-slate-400 leading-snug">
+            Renders 3 distinct clips: <span class="text-slate-200">ATS X-Ray scan</span>, <span class="text-slate-200">HR Chat + negotiation</span> and <span class="text-slate-200">Kanban to offer</span>.
+          </p>
+        </div>
+
+        <!-- Post Copy & Hashtags Generator Card -->
+        <div class="studio-panel rounded-3xl p-4 flex flex-col gap-3 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h2 class="text-sm font-extrabold text-white tracking-tight">Caption & Hashtags</h2>
+              <p class="text-[11px] text-slate-400">Tailored to the scenario and promo code START30</p>
+            </div>
+            <button type="button" onclick="regeneratePostCopy(true)" class="h-8 px-2.5 rounded-xl bg-[#172032] hover:bg-[#1f2b42] border border-[#2d3b59] text-[11px] font-bold text-white flex items-center gap-1 shrink-0 transition-all active:scale-95">
+              <span>🎲</span>
+              <span>New</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div class="space-y-1">
+              <span class="block text-[11px] font-bold text-slate-300">Post Language</span>
+              <div class="seg-track grid-cols-1" style="padding:3px;gap:3px;">
+                <button type="button" id="copyLangBtn-en" onclick="setPostLang('en')" class="seg-btn" style="height:28px;font-size:11px;">🇺🇸 EN</button>
+              </div>
+            </div>
+            <div class="space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-slate-300">Variant</span>
+                <span id="lblCaptionVariant" class="text-[10px] font-mono-num text-[#00ff88]">#1</span>
+              </div>
+              <div class="seg-track grid-cols-3" style="padding:3px;gap:2px;">
+                <button type="button" id="platBtn-reels" onclick="setPostPlatform('reels')" class="seg-btn" style="height:28px;padding:0 3px;font-size:10.5px;">Reels</button>
+                <button type="button" id="platBtn-tiktok" onclick="setPostPlatform('tiktok')" class="seg-btn" style="height:28px;padding:0 3px;font-size:10.5px;">TikTok</button>
+                <button type="button" id="platBtn-shorts" onclick="setPostPlatform('shorts')" class="seg-btn" style="height:28px;padding:0 3px;font-size:10.5px;">Shorts</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="block text-[11px] font-bold text-slate-300">Angle / Approach</span>
+            <div class="seg-track grid-cols-4" style="gap:3px;padding:3px;">
+              <button type="button" id="angleBtn-viral" onclick="setPostAngle('viral')" class="seg-btn" style="height:30px;padding:0 4px;font-size:10.5px;">Pain/Hype</button>
+              <button type="button" id="angleBtn-breakdown" onclick="setPostAngle('breakdown')" class="seg-btn" style="height:30px;padding:0 4px;font-size:10.5px;">Breakdown</button>
+              <button type="button" id="angleBtn-short" onclick="setPostAngle('short')" class="seg-btn" style="height:30px;padding:0 4px;font-size:10.5px;">Short</button>
+              <button type="button" id="angleBtn-offer" onclick="setPostAngle('offer')" class="seg-btn" style="height:30px;padding:0 4px;font-size:10.5px;">Offer -30%</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="txtPostCaption" class="text-[11px] font-bold text-slate-300">Post Caption</label>
+              <div class="flex items-center gap-2">
+                <span id="lblCaptionChars" class="text-[10px] font-mono-num text-slate-400">0 chars</span>
+                <button type="button" onclick="copyCaptionOnly()" class="px-2 py-0.5 rounded-lg bg-[#1a2235] hover:bg-[#24304a] border border-[#2c3a57] text-[10px] font-bold text-slate-200 transition-colors">Copy</button>
+              </div>
+            </div>
+            <textarea id="txtPostCaption" rows="4" class="studio-textarea" oninput="onManualCaptionEdit()"></textarea>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="txtPostHashtags" class="text-[11px] font-bold text-slate-300">Hashtags</label>
+              <div class="flex items-center gap-1.5">
+                <span id="lblHashtagsCount" class="text-[10px] font-mono-num text-slate-400">0 tags</span>
+                <button type="button" onclick="reshuffleHashtagsOnly()" class="px-2 py-0.5 rounded-lg bg-[#1a2235] hover:bg-[#24304a] border border-[#2c3a57] text-[10px] font-bold text-slate-200 transition-colors">🔀 Tags</button>
+                <button type="button" onclick="copyHashtagsOnly()" class="px-2 py-0.5 rounded-lg bg-[#1a2235] hover:bg-[#24304a] border border-[#2c3a57] text-[10px] font-bold text-slate-200 transition-colors">Copy</button>
+              </div>
+            </div>
+            <textarea id="txtPostHashtags" rows="2" class="studio-textarea font-mono-num text-[11px] text-[#7dffbe]" oninput="onManualHashtagsEdit()"></textarea>
+          </div>
+
+          <button type="button" onclick="copyFullPostText()" class="w-full h-10 px-3.5 rounded-xl font-bold text-xs text-white bg-[#172133] hover:bg-[#1f2d45] border border-[#00ff88]/40 hover:border-[#00ff88]/70 transition-all active:scale-[0.99] flex items-center justify-center gap-1.5">
+            <span>📋</span>
+            <span>Copy Caption + Hashtags</span>
+          </button>
+        </div>
+
+        <!-- Gallery -->
+        <div class="studio-panel rounded-3xl p-4 flex flex-col gap-3 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h2 class="text-sm font-extrabold text-white tracking-tight">Rendered Clips</h2>
+              <span id="clipsCountBadge" class="px-2 py-0.5 rounded-full text-[11px] font-mono-num font-bold bg-[#1a2235] text-slate-200 border border-[#2b3752]">0</span>
+            </div>
+            <button type="button" id="btnClearClips" onclick="clearLibrary()" class="hidden text-[11px] font-semibold text-slate-400 hover:text-rose-400 transition-colors">Clear</button>
+          </div>
+
+          <div id="clipsListContainer" class="flex flex-col gap-2.5 max-h-[360px] overflow-y-auto pr-0.5"></div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- INLINE VIDEO PREVIEW MODAL -->
+  <div id="videoModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md" onclick="if(event.target===this) closeVideoModal()">
+    <div class="studio-panel rounded-3xl p-4 w-full max-w-[420px] flex flex-col gap-3 shadow-2xl border border-[#2e3b56] max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h3 id="modalClipTitle" class="text-sm font-bold text-white truncate">Clip Preview</h3>
+          <p id="modalClipMeta" class="text-[11px] font-mono-num text-slate-400"></p>
+        </div>
+        <button type="button" onclick="closeVideoModal()" class="p-1.5 rounded-xl bg-[#1a2235] hover:bg-[#25304a] text-slate-200 transition-colors shrink-0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <video id="modalVideoPlayer" controls playsinline loop class="w-full rounded-2xl bg-black max-h-[46vh]"></video>
+      <div id="modalPostCopyBox" class="p-2.5 rounded-2xl bg-[#0a0d14] border border-[#232d44] space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10.5px] font-bold text-slate-300">Clip Caption & Hashtags</span>
+          <button type="button" id="modalCopyBtn" onclick="copyModalClipText()" class="px-2 py-0.5 rounded-lg bg-[#00ff88]/15 hover:bg-[#00ff88]/25 text-[#00ff88] border border-[#00ff88]/30 text-[10.5px] font-bold transition-colors">📋 Copy</button>
+        </div>
+        <pre id="modalClipCopyText" class="text-[11px] text-slate-300 whitespace-pre-wrap break-words max-h-28 overflow-y-auto font-sans leading-snug m-0"></pre>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <a id="modalDownloadLink" href="#" download class="h-9 px-4 rounded-xl bg-[#00ff88] text-black text-xs font-extrabold inline-flex items-center justify-center hover:brightness-110 transition-all">Download Video</a>
+        <button type="button" onclick="closeVideoModal()" class="h-9 px-4 rounded-xl bg-[#1b2335] text-white text-xs font-semibold hover:bg-[#24304a] transition-colors">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST STACK -->
+  <div id="toastStack" class="fixed bottom-4 right-4 z-[110] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    'use strict';
+
+    // =========================================================================
+    // 1. CONSTANTS, FORMATS & PRESETS
+    // =========================================================================
+    const VIRTUAL_W = 720;
+    const VIRTUAL_H = 1280;
+    const SERVICE_URL = 'https://launchpad-app-ashy.vercel.app';
+
+    const FORMAT_LABELS = {
+      atsXray: 'ATS X-Ray',
+      hrChat: 'HR Chat',
+      kanbanFlow: 'AI Kanban',
+    };
+
+    const ACCENT_PALETTE = [
+      { id: 'mint',   name: 'Neon Mint',       hex: '#00ff88', darkText: true },
+      { id: 'indigo', name: 'LaunchPad Indigo', hex: '#6366f1', darkText: false },
+      { id: 'cyan',   name: 'Cyber Cyan',      hex: '#38bdf8', darkText: true },
+      { id: 'gold',   name: 'Offer Gold',      hex: '#fbbf24', darkText: true },
+      { id: 'coral',  name: 'Hot Coral',       hex: '#fb7185', darkText: false },
+    ];
+
+    const BADGE_POS_LABELS = {
+      feed45: '4:5 Feed Safe · Instagram',
+      safe:   'Reels / TikTok Safe Zone',
+      top:    'Top · Classic Hook',
+      center: 'Compact Center · Focus',
+    };
+
+    const SOUND_PROFILE_LABELS = {
+      soft:   'Soft Pop · iOS Notifications',
+      cyber:  'Laser Scan · Scanner Pulses',
+      mac:    'Keyboard Typing · Typing',
+      silent: 'Silent · No SFX',
+    };
+
+    const ROLE_PRESETS = {
+      it: {
+        label: 'SWE / Tech',
+        salaryBadge: '$135k → $178k',
+        badgeColor: '#00ff88',
+        candidateName: 'Alex · Senior SWE',
+        startScore: 38,
+        endScore: 96,
+        salaryBefore: '$135,000',
+        salaryAfter: '$178,000',
+        salaryBoostPct: 32,
+        weakBullet: 'Worked on backend API and SQL databases',
+        strongBullet: 'Cut Go API latency by 40% to 18ms across 50k RPS',
+        weakBulletEn: 'Worked on backend API and SQL databases',
+        strongBulletEn: 'Cut Go API latency by 40% to 18ms across 50k RPS',
+        companies: 'Google, Stripe, Meta, Vercel',
+        keywords: 'Go, PostgreSQL, Docker, Kubernetes, CI/CD',
+        redFlag: 'Unpaid 24/7 on-call + "we are a family"',
+        hookRu: 'Why resumes get rejected in 3 minutes on LinkedIn',
+        hookEn: 'Why Workday & Greenhouse reject 75% of resumes in 3s',
+      },
+      sales: {
+        label: 'B2B Sales / AE',
+        salaryBadge: '$95k → $138k',
+        badgeColor: '#fbbf24',
+        candidateName: 'Maya · Enterprise AE',
+        startScore: 42,
+        endScore: 94,
+        salaryBefore: '$95,000',
+        salaryAfter: '$138,000',
+        salaryBoostPct: 45,
+        weakBullet: 'Handled client calls and updated Salesforce',
+        strongBullet: 'Closed $1.8M ARR in SaaS deals, hitting 142% quota',
+        weakBulletEn: 'Handled client calls and updated Salesforce',
+        strongBulletEn: 'Closed $1.8M ARR in SaaS deals, hitting 142% quota',
+        companies: 'Salesforce, HubSpot, Gong, Figma',
+        keywords: 'Salesforce, MEDDPICC, B2B SaaS, ARR, HubSpot',
+        redFlag: '"Uncapped commission" on $35k base + cold dial',
+        hookRu: 'What an ATS robot actually sees in your resume 👀',
+        hookEn: 'What an ATS robot actually sees in your PDF 👀',
+      },
+      pm: {
+        label: 'Product / PM',
+        salaryBadge: '$120k → $162k',
+        badgeColor: '#38bdf8',
+        candidateName: 'Liam · Senior PM',
+        startScore: 34,
+        endScore: 95,
+        salaryBefore: '$120,000',
+        salaryAfter: '$162,000',
+        salaryBoostPct: 35,
+        weakBullet: 'Managed product backlog and team standups',
+        strongBullet: 'Lifted DAU 7k → 55k and cut feature launch time by 60%',
+        weakBulletEn: 'Managed product backlog and team standups',
+        strongBulletEn: 'Lifted DAU 7k → 55k and cut feature launch time by 60%',
+        companies: 'Netflix, Airbnb, Notion, Ramp',
+        keywords: 'Roadmap, SQL, A/B Testing, Retention, P&L',
+        redFlag: '3 full-time roles merged into 1 job at junior pay',
+        hookRu: 'How to raise your offer by +35% in 1 chat with a recruiter',
+        hookEn: 'How I negotiated +$42k on my tech offer in 1 chat',
+      },
+      marketing: {
+        label: 'Growth / Mktg',
+        salaryBadge: '$105k → $145k',
+        badgeColor: '#a855f7',
+        candidateName: 'Chloe · Growth Lead',
+        startScore: 37,
+        endScore: 95,
+        salaryBefore: '$105,000',
+        salaryAfter: '$145,000',
+        salaryBoostPct: 38,
+        weakBullet: 'Ran paid ads and social media channels',
+        strongBullet: 'Cut CAC by 34% and scaled pipeline to $4.2M ARR on Meta/Search',
+        weakBulletEn: 'Ran paid ads and social media channels',
+        strongBulletEn: 'Cut CAC by 34% and scaled pipeline to $4.2M ARR on Meta/Search',
+        companies: 'Shopify, Canva, HubSpot, Webflow',
+        keywords: 'CAC, LTV, Meta Ads, GA4, Attribution, SEO',
+        redFlag: '1-person team doing SEO, TikTok, PR & cold email',
+        hookRu: 'Why marketers get filtered out by the ATS robot',
+        hookEn: 'Stop sending 100 resumes into the LinkedIn black hole',
+      },
+      data: {
+        label: 'Data / AI ML',
+        salaryBadge: '$145k → $195k',
+        badgeColor: '#60a5fa',
+        candidateName: 'Ethan · ML Engineer',
+        startScore: 39,
+        endScore: 97,
+        salaryBefore: '$145,000',
+        salaryAfter: '$195,000',
+        salaryBoostPct: 34,
+        weakBullet: 'Built ML models and analyzed Python datasets',
+        strongBullet: 'Deployed LLM RAG pipeline cutting inference cost 48% on AWS',
+        weakBulletEn: 'Built ML models and analyzed Python datasets',
+        strongBulletEn: 'Deployed LLM RAG pipeline cutting inference cost 48% on AWS',
+        companies: 'OpenAI, Databricks, Snowflake, Scale',
+        keywords: 'Python, PyTorch, SQL, Spark, LLM, AWS',
+        redFlag: 'Fake "AI Lead" title doing manual Excel cleanup',
+        hookRu: 'Why AI-written resumes get rejected in 3 seconds',
+        hookEn: 'Canva 2-column resumes break ATS parsers — look',
+      },
+      design: {
+        label: 'Product Design',
+        salaryBadge: '$115k → $155k',
+        badgeColor: '#fb7185',
+        candidateName: 'Sofia · Staff Designer',
+        startScore: 33,
+        endScore: 94,
+        salaryBefore: '$115,000',
+        salaryAfter: '$155,000',
+        salaryBoostPct: 35,
+        weakBullet: 'Designed mobile screens and UI components in Figma',
+        strongBullet: 'Redesigned checkout flow in Figma, lifting conversion +24%',
+        weakBulletEn: 'Designed mobile screens and UI components in Figma',
+        strongBulletEn: 'Redesigned checkout flow in Figma, lifting conversion +24%',
+        companies: 'Figma, Linear, Apple, Airbnb',
+        keywords: 'Figma, Design Systems, UX Research, Prototyping',
+        redFlag: 'Free 20-hour "take-home design test" before 1st call',
+        hookRu: 'Why pretty Figma resumes fail ATS',
+        hookEn: 'Why pretty Figma & Canva resumes get auto-rejected',
+      },
+      finance: {
+        label: 'Finance / FP&A',
+        salaryBadge: '$110k → $148k',
+        badgeColor: '#34d399',
+        candidateName: 'Noah · FP&A Lead',
+        startScore: 40,
+        endScore: 95,
+        salaryBefore: '$110,000',
+        salaryAfter: '$148,000',
+        salaryBoostPct: 35,
+        weakBullet: 'Prepared financial reports and monthly budgets',
+        strongBullet: 'Automated $80M P&L forecasting, cutting close time 10 → 3 days',
+        weakBulletEn: 'Prepared financial reports and monthly budgets',
+        strongBulletEn: 'Automated $80M P&L forecasting, cutting close time 10 → 3 days',
+        companies: 'Goldman, JPMorgan, Ramp, Brex',
+        keywords: 'FP&A, P&L, SQL, NetSuite, Financial Modeling',
+        redFlag: '80-hour weeks normalized as "fast-paced culture"',
+        hookRu: '3 red flags in a job offer',
+        hookEn: '3 red flags in job offers recruiters hope you miss',
+      },
+      hr: {
+        label: 'Talent / People',
+        salaryBadge: '$98k → $132k',
+        badgeColor: '#f59e0b',
+        candidateName: 'Olivia · Talent Lead',
+        startScore: 44,
+        endScore: 96,
+        salaryBefore: '$98,000',
+        salaryAfter: '$132,000',
+        salaryBoostPct: 35,
+        weakBullet: 'Recruited candidates and scheduled interviews',
+        strongBullet: 'Cut Time-to-Hire 44 → 18 days across 160 engineering hires',
+        weakBulletEn: 'Recruited candidates and scheduled interviews',
+        strongBulletEn: 'Cut Time-to-Hire 44 → 18 days across 160 engineering hires',
+        companies: 'Deel, Rippling, Gusto, Lattice',
+        keywords: 'Greenhouse, Lever, Sourcing, Time-to-Hire, HRBP',
+        redFlag: 'Zero recruiting budget + unrealistic 30 hires/mo quota',
+        hookRu: 'How recruiters filter out resumes',
+        hookEn: 'How Greenhouse & Lever actually rank your resume',
+      },
+      ops: {
+        label: 'Ops / Supply',
+        salaryBadge: '$108k → $144k',
+        badgeColor: '#c084fc',
+        candidateName: 'Daniel · Ops Director',
+        startScore: 36,
+        endScore: 94,
+        salaryBefore: '$108,000',
+        salaryAfter: '$144,000',
+        salaryBoostPct: 33,
+        weakBullet: 'Managed logistics vendors and warehouse KPIs',
+        strongBullet: 'Saved $420k/yr across 3PL freight lanes with 99.1% OTIF',
+        weakBulletEn: 'Managed logistics vendors and warehouse KPIs',
+        strongBulletEn: 'Saved $420k/yr across 3PL freight lanes with 99.1% OTIF',
+        companies: 'Amazon, Flexport, Tesla, Rivian',
+        keywords: 'Supply Chain, 3PL, SQL, Lean Six Sigma, OTIF',
+        redFlag: 'Liability for carrier delays + weekend shifts',
+        hookRu: 'How to get past the Workday filter',
+        hookEn: 'From 38% auto-rejected to 3 offers in 7 days 🚀',
+      },
+    };
+
+    const RANDOM_HOOKS_RU = [
+      'Why resumes get rejected in 3 minutes on LinkedIn',
+      'What an ATS robot actually sees in your resume 👀',
+      'How to raise your offer by +35% in 1 chat with a recruiter',
+    ];
+
+    const RANDOM_HOOKS_EN = [
+      'Why Workday & Greenhouse reject 75% of resumes in 3s',
+      'What an ATS robot actually sees in your PDF 👀',
+      'How I negotiated +$43k on my tech offer in 1 chat',
+      'Stop sending 100 resumes into the LinkedIn black hole',
+      'Canva 2-column resumes break ATS parsers — look',
+      '3 red flags in job offers recruiters hope you miss',
+      'Why pretty Figma & Canva resumes get auto-rejected',
+      'From 38% auto-rejected to 3 offers in 7 days 🚀',
+      'How Greenhouse & Lever actually rank your resume',
+      'One resume tweak that unlocked 3x more interviews',
+    ];
+
+    function getDefaultConfig() {
+      return {
+        format: 'atsXray',
+        accentId: 'mint',
+        accentHex: '#00ff88',
+        width: 720,
+        height: 1280,
+        fps: 30,
+        durationSec: 15,
+        badgePosition: 'feed45',
+        showFeedGuide: true,
+
+        activePreset: 'it',
+        candidateName: 'Alex · Senior SWE',
+        startScore: 38,
+        endScore: 96,
+        salaryBefore: '$135,000',
+        salaryAfter: '$178,000',
+        salaryBoostPct: 32,
+        weakBullet: 'Worked on backend API and SQL databases',
+        strongBullet: 'Cut Go API latency by 40% to 18ms across 50k RPS',
+        companiesRaw: 'Google, Stripe, Meta, Vercel',
+        keywordsRaw: 'Go, PostgreSQL, Docker, Kubernetes, CI/CD',
+        redFlagText: 'Unpaid 24/7 on-call + "we are a family"',
+
+        videoLang: 'en',
+        hook: 'Why Workday & Greenhouse reject 75% of resumes in 3s',
+        serviceName: 'LaunchPad AI',
+        cta: 'Free ATS Resume X-Ray — link in bio ↓',
+        handle: 'Instagram @etsaicc · START30',
+        showPromoBadge: true,
+        showSubtitles: true,
+        showWatermark: false,
+
+        soundEnabled: true,
+        volume: 75,
+        soundProfile: 'soft',
+        quality: 'standard',
+        seed: 77312,
+      };
+    }
+
+    let config = getDefaultConfig();
+    let activeTab = 'format';
+
+    const playback = {
+      playing: true,
+      progress: 0.0,
+      lastFrameTs: 0,
+      isExporting: false,
+      cancelRequested: false,
+      lastSceneIdx: -1,
+      lastStepCue: -1,
+    };
+
+    let scenario = null;
+    let renderedClips = [];
+    let activeRecorder = null;
+    let activeModalClipId = null;
+
+    // =========================================================================
+    // 1B. POST COPY & HASHTAG GENERATOR
+    // =========================================================================
+    const postCopy = {
+      lang: 'en',
+      platform: 'tiktok',
+      angle: 'viral',
+      variantIdx: 0,
+      hashtagSeed: 303,
+      caption: '',
+      hashtags: '',
+      manualCaption: false,
+      manualHashtags: false,
+    };
+
+    const HASHTAG_POOLS = {
+      ru: {
+        core: ['#jobsearch', '#resume', '#career', '#linkedin', '#interview', '#offer', '#ats', '#ai'],
+        career: ['#dreamjob', '#careergrowth', '#recruiting', '#hr', '#salary', '#negotiation', '#jobs'],
+        it: ['#tech', '#softwareengineer', '#product', '#remote', '#launchpadai'],
+        platform: {
+          reels: ['#careerreels', '#reels', '#lifehack'],
+          tiktok: ['#careertok', '#careertiktok', '#resumehack'],
+          shorts: ['#shorts', '#careershorts', '#career'],
+        },
+      },
+      en: {
+        core: ['#jobsearch', '#resume', '#ats', '#resumetips', '#careeradvice', '#hiring', '#ai'],
+        career: ['#careergrowth', '#interviewtips', '#linkedin', '#salarynegotiation', '#remotejobs'],
+        it: ['#softwareengineer', '#techjobs', '#launchpadai', '#saas'],
+        platform: {
+          reels: ['#careerreels', '#jobtips'],
+          tiktok: ['#careertok', '#resumehack'],
+          shorts: ['#shorts', '#careershorts'],
+        },
+      },
+    };
+
+    function pickSeededItems(arr, count, rand) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy.slice(0, count);
+    }
+
+    function generateHashtagsForScenario(sc, lang, platform, angle, seed) {
+      const rand = mulberry32((seed >>> 0) + sc.startScore * 31);
+      const pool = HASHTAG_POOLS[lang] || HASHTAG_POOLS.en;
+      const tags = [];
+      const addUnique = (t) => {
+        const clean = String(t || '').trim().toLowerCase();
+        if (clean && !tags.includes(clean)) tags.push(clean);
+      };
+      pickSeededItems(pool.core, 3, rand).forEach(addUnique);
+      pickSeededItems(angle === 'offer' ? pool.it : pool.career, 3, rand).forEach(addUnique);
+      pickSeededItems(pool.platform[platform] || pool.platform.reels, 2, rand).forEach(addUnique);
+      return tags.slice(0, platform === 'shorts' ? 7 : 9).join(' ');
+    }
+
+    function buildCaptionTemplates(sc, lang) {
+      const svc = config.serviceName || 'LaunchPad AI';
+      const compStr = sc.companies.slice(0, 3).join(', ');
+      const kwStr = sc.keywords.slice(0, 4).join(', ');
+      if (lang === 'en') {
+        return {
+          viral: [
+            `Auto-rejected in 3 minutes? Here is what the ATS bot saw in your resume 👀\n\n1️⃣ Layout & missing skills (${kwStr}) dropped the score to ${sc.startScore}%\n2️⃣ ${svc} rewrote weak lines into Google X-Y-Z metrics → ${sc.endScore}%\n3️⃣ Result: invites from ${compStr} & offer at ${sc.salaryAfter}\n\nTry free scan: ${SERVICE_URL}/scanner (Instagram @etsaicc · Promo START30 -30%)`,
+            `Why ${compStr} recruiters never saw your application 🤖\n75% of qualified candidates get filtered out by Workday/Greenhouse due to 2-column PDFs & missing keywords (${kwStr}).\n\n${svc} ran an X-Ray audit (${sc.startScore}% → ${sc.endScore}%), flagged "${sc.redFlag}", and helped negotiate ${sc.salaryAfter}.\nFree check: ${SERVICE_URL}/scanner (Instagram @etsaicc)`,
+            `POV: You stop sending 100 resumes into the LinkedIn black hole and run an ATS X-Ray first ⚡\n\n• Before: ${sc.startScore}% ("${sc.weakBullet}")\n• After ${svc}: ${sc.endScore}% ("${sc.strongBullet}")\n• Salary jump: ${sc.salaryBefore} → ${sc.salaryAfter}\n\nLink in bio (Instagram @etsaicc · START30 for 30% OFF)`,
+            `4 hidden things Workday & Greenhouse check in 3 seconds 👀\n1. Multi-column Canva layouts break the parser\n2. Missing exact skills (${kwStr}) drops rank fast\n3. Duty-based bullets without metrics lose to X-Y-Z bullets\n4. Red flag caught: "${sc.redFlag}"\n\nScan your CV free: ${SERVICE_URL}/scanner`,
+          ],
+          breakdown: [
+            `Before & After with ${svc}:\n❌ Before: "${sc.weakBullet}" (${sc.startScore}% ATS)\n✅ After: "${sc.strongBullet}" (${sc.endScore}% ATS)\n🚩 Caught red flag + prepared salary script (${sc.salaryBefore} → ${sc.salaryAfter}).\n\nFree check: ${SERVICE_URL}/scanner (Instagram @etsaicc)`,
+            `3-Step Resume Fix (${sc.startScore}% → ${sc.endScore}% ATS) 📊\n\n1️⃣ Fixed PDF parser columns\n2️⃣ Matched missing stack: ${kwStr}\n3️⃣ Built a 10s personalized cover letter + Day-7 Follow-Up\n\nResult: interviews at ${compStr} & ${sc.salaryAfter} offer.\nPromo START30: ${SERVICE_URL}`,
+          ],
+          short: [
+            `${sc.startScore}% → ${sc.endScore}% ATS + offer at ${sc.salaryAfter} 🚀\nScan your CV free: ${SERVICE_URL}/scanner (Instagram @etsaicc · START30)`,
+            `Auto-rejected in 3s → Invited by ${compStr} ✅\nFix your resume with ${svc}: ${SERVICE_URL}/scanner (START30 = -30%)`,
+          ],
+          offer: [
+            `Stop sending resumes into a black hole 🎯\n${svc}: ATS X-Ray Scanner + 10s Cover Letters + Red Flag Guard + Kanban Tracker.\n30% OFF with START30 (Instagram @etsaicc): ${SERVICE_URL}`,
+            `Everything you need to land offers faster in 2026:\n✅ 55/15/15/15 ATS Resume X-Ray\n✅ Google X-Y-Z Bullet Rewriter\n✅ Red Flag Detector + Salary Script (${sc.salaryBefore} → ${sc.salaryAfter})\n\nUse START30 for 30% OFF: ${SERVICE_URL}`,
+          ],
+        };
+      }
+      return {
+        viral: [
+          `Sent an application and got an auto-reject 3 minutes later? Here is what the ATS sees 👀\n\n• Before: ${sc.startScore}% (\"${sc.weakBullet}\")\n• After ${svc}: ${sc.endScore}% (\"${sc.strongBullet}\")\n• Offer: ${sc.salaryAfter}\n\nFree test: ${SERVICE_URL}/scanner (Instagram @etsaicc · START30)`,
+        ],
+        breakdown: [
+          `Resume rewrite breakdown (${sc.startScore}% → ${sc.endScore}% ATS):\n❌ ${sc.weakBullet}\n✅ ${sc.strongBullet}\n\nCheck your resume: ${SERVICE_URL}/scanner (Instagram @etsaicc)`,
+        ],
+        short: [
+          `${sc.startScore}% → ${sc.endScore}% ATS and a ${sc.salaryAfter} offer 🚀 (${SERVICE_URL}/scanner · START30)`,
+        ],
+        offer: [
+          `${svc}: ATS scanner + 10s cover letters + negotiation (${sc.salaryBefore} → ${sc.salaryAfter}). Promo code START30 (Instagram @etsaicc): ${SERVICE_URL}`,
+        ],
+      };
+    }
+
+    function generatePostCopyBundle(sc, lang, platform, angle, variantIdx, hashSeed) {
+      const templates = buildCaptionTemplates(sc, lang);
+      const list = templates[angle] || templates.viral;
+      const idx = ((variantIdx % list.length) + list.length) % list.length;
+      return {
+        caption: list[idx],
+        hashtags: generateHashtagsForScenario(sc, lang, platform, angle, hashSeed),
+        variantNumber: idx + 1,
+        totalVariants: list.length,
+      };
+    }
+
+    function syncPostCopyUI() {
+      ['ru', 'en'].forEach((lg) => {
+        const btn = document.getElementById(`copyLangBtn-${lg}`);
+        if (btn) btn.classList.toggle('is-active', postCopy.lang === lg);
+      });
+      ['reels', 'tiktok', 'shorts'].forEach((pl) => {
+        const btn = document.getElementById(`platBtn-${pl}`);
+        if (btn) btn.classList.toggle('is-active', postCopy.platform === pl);
+      });
+      ['viral', 'breakdown', 'short', 'offer'].forEach((ang) => {
+        const btn = document.getElementById(`angleBtn-${ang}`);
+        if (btn) btn.classList.toggle('is-active', postCopy.angle === ang);
+      });
+
+      const capEl = document.getElementById('txtPostCaption');
+      const tagEl = document.getElementById('txtPostHashtags');
+      if (capEl && document.activeElement !== capEl) capEl.value = postCopy.caption;
+      if (tagEl && document.activeElement !== tagEl) tagEl.value = postCopy.hashtags;
+
+      const templates = buildCaptionTemplates(scenario, postCopy.lang);
+      const total = (templates[postCopy.angle] || templates.viral).length;
+      const curNum = ((postCopy.variantIdx % total) + total) % total + 1;
+      document.getElementById('lblCaptionVariant').textContent = postCopy.manualCaption ? 'Custom' : `#${curNum}/${total}`;
+      document.getElementById('lblCaptionChars').textContent = `${postCopy.caption.length} chars`;
+      const tagCount = (postCopy.hashtags.match(/#[^\s#]+/g) || []).length;
+      document.getElementById('lblHashtagsCount').textContent = `${tagCount} tags`;
+    }
+
+    function refreshAutoPostCopy(forceAll = false) {
+      if (!scenario) return;
+      const bundle = generatePostCopyBundle(
+        scenario, postCopy.lang, postCopy.platform, postCopy.angle, postCopy.variantIdx, postCopy.hashtagSeed
+      );
+      if (forceAll || !postCopy.manualCaption) {
+        postCopy.caption = bundle.caption;
+        if (forceAll) postCopy.manualCaption = false;
+      }
+      if (forceAll || !postCopy.manualHashtags) {
+        postCopy.hashtags = bundle.hashtags;
+        if (forceAll) postCopy.manualHashtags = false;
+      }
+      syncPostCopyUI();
+    }
+
+    function regeneratePostCopy(withToast = false) {
+      postCopy.variantIdx += 1;
+      postCopy.hashtagSeed = Math.floor(1000 + Math.random() * 999999);
+      postCopy.manualCaption = false;
+      postCopy.manualHashtags = false;
+      refreshAutoPostCopy(true);
+      if (withToast) showToast('New caption and hashtags generated', 'info');
+    }
+
+    function reshuffleHashtagsOnly() {
+      postCopy.hashtagSeed = Math.floor(1000 + Math.random() * 999999);
+      postCopy.manualHashtags = false;
+      postCopy.hashtags = generateHashtagsForScenario(scenario, postCopy.lang, postCopy.platform, postCopy.angle, postCopy.hashtagSeed);
+      syncPostCopyUI();
+      showToast('Hashtags updated', 'info');
+    }
+
+    function setPostLang(lg) { postCopy.lang = lg; postCopy.manualCaption = false; postCopy.manualHashtags = false; refreshAutoPostCopy(true); }
+    function setPostPlatform(pl) { postCopy.platform = pl; postCopy.manualCaption = false; postCopy.manualHashtags = false; refreshAutoPostCopy(true); }
+    function setPostAngle(angle) { postCopy.angle = angle; postCopy.variantIdx = 0; postCopy.manualCaption = false; postCopy.manualHashtags = false; refreshAutoPostCopy(true); }
+    function onManualCaptionEdit() { postCopy.caption = document.getElementById('txtPostCaption').value; postCopy.manualCaption = true; syncPostCopyUI(); }
+    function onManualHashtagsEdit() { postCopy.hashtags = document.getElementById('txtPostHashtags').value; postCopy.manualHashtags = true; syncPostCopyUI(); }
+
+    async function copyToClipboardSafe(text, toastMsg) {
+      const value = String(text || '').trim();
+      if (!value) { showToast('Nothing to copy', 'warn'); return; }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(value);
+        else throw new Error('Clipboard unavailable');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = value;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch {}
+        ta.remove();
+      }
+      showToast(toastMsg, 'success');
+    }
+
+    function copyCaptionOnly() { copyToClipboardSafe(postCopy.caption, 'Caption copied'); }
+    function copyHashtagsOnly() { copyToClipboardSafe(postCopy.hashtags, 'Hashtags copied'); }
+    function copyFullPostText() {
+      copyToClipboardSafe([postCopy.caption.trim(), postCopy.hashtags.trim()].filter(Boolean).join('\n\n'), 'Caption + hashtags copied');
+    }
+    function copyClipPostById(id) {
+      const clip = renderedClips.find((c) => c.id === id);
+      if (clip) copyToClipboardSafe([clip.caption || '', clip.hashtags || ''].filter(Boolean).join('\n\n'), 'Clip caption and hashtags copied');
+    }
+    function copyModalClipText() { if (activeModalClipId) copyClipPostById(activeModalClipId); }
+
+    // =========================================================================
+    // 2. HELPERS & SCENARIO DATA
+    // =========================================================================
+    function parseSafeNum(val, fallback, min, max) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return fallback;
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+    function easeOutCubic(t) { const c = clamp01(t); return 1 - Math.pow(1 - c, 3); }
+    function easeOutBack(t) {
+      const c = clamp01(t);
+      const c1 = 1.70158;
+      return 1 + (c1 + 1) * Math.pow(c - 1, 3) + c1 * Math.pow(c - 1, 2);
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = String(hex || '#00ff88').replace('#', '');
+      const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean.padEnd(6, '0').slice(0, 6);
+      const r = parseInt(full.slice(0, 2), 16) || 0;
+      const g = parseInt(full.slice(2, 4), 16) || 255;
+      const b = parseInt(full.slice(4, 6), 16) || 136;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function getAccentObj() { return ACCENT_PALETTE.find((a) => a.id === config.accentId) || ACCENT_PALETTE[0]; }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function parseList(raw, fallbackArr) {
+      const arr = String(raw || '').split(/[,;\n]+/).map((s) => s.trim()).filter(Boolean);
+      const unique = [...new Set(arr)];
+      return unique.length > 0 ? unique : fallbackArr;
+    }
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function buildScenario() {
+      const startScore = Math.round(parseSafeNum(config.startScore, 38, 15, 70));
+      const endScore = Math.max(startScore + 15, Math.round(parseSafeNum(config.endScore, 96, 75, 99)));
+      const companies = parseList(config.companiesRaw, ['Google', 'Stripe', 'Meta', 'Amazon']).slice(0, 4);
+      while (companies.length < 3) companies.push('Google');
+      const keywords = parseList(config.keywordsRaw, ['Go', 'PostgreSQL', 'Docker', 'Redis', 'CI/CD']).slice(0, 6);
+
+      const numBefore = Number(String(config.salaryBefore).replace(/[^\d]/g, '')) || 135000;
+      const numAfter = Number(String(config.salaryAfter).replace(/[^\d]/g, '')) || 178000;
+      const boostPct = numBefore > 0 ? Math.max(5, Math.round(((numAfter - numBefore) / numBefore) * 100)) : 31;
+
+      return {
+        candidateName: config.candidateName || 'Alex · Senior SWE',
+        startScore,
+        endScore,
+        gain: endScore - startScore,
+        salaryBefore: config.salaryBefore || '$135,000',
+        salaryAfter: config.salaryAfter || '$178,000',
+        boostPct,
+        weakBullet: config.weakBullet || 'Worked on backend development and databases',
+        strongBullet: config.strongBullet || 'Cut Go API latency by 40% to 18ms',
+        companies,
+        keywords,
+        redFlag: config.redFlagText || 'Unpaid 24/7 hotfixes',
+      };
+    }
+
+    function getSceneInfo(p) {
+      const isEn = config.videoLang === 'en';
+      const fmt = config.format;
+      if (p < 0.18) {
+        return {
+          idx: 0,
+          short: '1. Rejection / Pain',
+          sub: isEn
+            ? (fmt === 'hrChat' ? 'Sent resume → Auto-rejected in 3 min' : 'Why 75% of resumes fail before HR sees them')
+            : (fmt === 'hrChat' ? 'Sent resume → Auto-rejected in 3 minutes' : 'Why 75% of resumes fail before HR sees them'),
+        };
+      }
+      if (p < 0.56) {
+        return {
+          idx: 1,
+          short: '2. Breakdown / Scan',
+          sub: isEn
+            ? (fmt === 'atsXray' ? 'X-Ray scan finds layout traps & missing skills' : fmt === 'hrChat' ? 'LaunchPad AI audits CV & catches hidden red flags' : 'Moving cards through AI ATS + Cover Letter')
+            : (fmt === 'atsXray' ? 'X-Ray scan finds PDF errors & gaps' : fmt === 'hrChat' ? 'LaunchPad AI audits the resume and catches red flags' : 'Running applications through ATS audit and AI letters'),
+        };
+      }
+      if (p < 0.82) {
+        return {
+          idx: 2,
+          short: '3. Fix / Invite',
+          sub: isEn
+            ? (fmt === 'hrChat' ? 'Recruiter replies + AI salary negotiation script' : 'Rewritten X-Y-Z bullets → ATS passed & invite sent!')
+            : (fmt === 'hrChat' ? 'Recruiter invites to a call · salary script ready' : 'Google X-Y-Z rewrite → invitation!'),
+        };
+      }
+      return {
+        idx: 3,
+        short: '4. Offer & CTA',
+        sub: isEn ? 'Scan your resume free · Promo START30' : 'Check your resume free · promo START30',
+      };
+    }
+
+    // =========================================================================
+    // 3. WEB AUDIO SFX (Soft Pop / Laser Scan / Typing)
+    // =========================================================================
+    const audioEngine = {
+      ctx: null,
+      dest: null,
+      master: null,
+      reverb: null,
+      reverbSend: null,
+      noiseBuffer: null,
+      unlocked: false,
+
+      makeImpulse(seconds = 1.3) {
+        const rate = this.ctx.sampleRate;
+        const length = Math.floor(rate * seconds);
+        const impulse = this.ctx.createBuffer(2, length, rate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = impulse.getChannelData(ch);
+          for (let i = 0; i < length; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 2.6);
+          }
+        }
+        return impulse;
+      },
+
+      ensureInit() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return false;
+          this.ctx = new AC();
+          this.dest = this.ctx.createMediaStreamDestination();
+
+          // Master bus: compression + limiting for a fuller, clip-free mix.
+          this.master = this.ctx.createDynamicsCompressor();
+          this.master.threshold.value = -16;
+          this.master.knee.value = 24;
+          this.master.ratio.value = 8;
+          this.master.attack.value = 0.003;
+          this.master.release.value = 0.25;
+          const masterOut = this.ctx.createGain();
+          masterOut.gain.value = 0.92;
+          this.master.connect(masterOut);
+          masterOut.connect(this.ctx.destination);
+          masterOut.connect(this.dest);
+
+          // Short synthetic room for depth on tones and impacts.
+          this.reverb = this.ctx.createConvolver();
+          this.reverb.buffer = this.makeImpulse(1.25);
+          this.reverbSend = this.ctx.createGain();
+          this.reverbSend.gain.value = 0.15;
+          this.reverbSend.connect(this.reverb);
+          this.reverb.connect(this.master);
+
+          // White-noise buffer for whooshes and transitions.
+          const noiseLen = this.ctx.sampleRate * 2;
+          const noiseBuf = this.ctx.createBuffer(1, noiseLen, this.ctx.sampleRate);
+          const noiseData = noiseBuf.getChannelData(0);
+          for (let i = 0; i < noiseLen; i++) noiseData[i] = Math.random() * 2 - 1;
+          this.noiseBuffer = noiseBuf;
+
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          g.gain.value = 0.00001;
+          osc.frequency.value = 40;
+          osc.connect(g);
+          g.connect(this.dest);
+          osc.start();
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        this.unlocked = true;
+        return true;
+      },
+
+      isSoundActive() {
+        return config.soundEnabled && config.soundProfile !== 'silent' && config.volume > 0;
+      },
+
+      volScale(baseVol) {
+        return Math.max(0.0002, baseVol * (config.volume / 100));
+      },
+
+      playTone(freq, startOffset, duration, type = 'sine', baseVol = 0.08, slideTo = null) {
+        if (!this.isSoundActive() || !this.ensureInit()) return;
+        const now = this.ctx.currentTime + startOffset;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const peak = this.volScale(baseVol);
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(Math.max(30, slideTo), now + duration);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(peak, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        if (this.master) gain.connect(this.master);
+        else {
+          gain.connect(this.ctx.destination);
+          if (this.dest) gain.connect(this.dest);
+        }
+        if (this.reverbSend) gain.connect(this.reverbSend);
+        osc.start(now);
+        osc.stop(now + duration + 0.025);
+      },
+
+      playNoiseBurst(startOffset, duration, freqStart, freqEnd, baseVol = 0.05, q = 1.1) {
+        if (!this.isSoundActive() || !this.ensureInit() || !this.noiseBuffer) return;
+        const now = this.ctx.currentTime + startOffset;
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.noiseBuffer;
+        src.loop = true;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.Q.value = q;
+        filter.frequency.setValueAtTime(freqStart, now);
+        if (freqEnd && freqEnd !== freqStart) {
+          filter.frequency.exponentialRampToValueAtTime(Math.max(60, freqEnd), now + duration);
+        }
+        const gain = this.ctx.createGain();
+        const peak = this.volScale(baseVol);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(peak, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        src.connect(filter);
+        filter.connect(gain);
+        if (this.master) gain.connect(this.master);
+        else {
+          gain.connect(this.ctx.destination);
+          if (this.dest) gain.connect(this.dest);
+        }
+        if (this.reverbSend) gain.connect(this.reverbSend);
+        src.start(now);
+        src.stop(now + duration + 0.05);
+      },
+
+      playIntro() {
+        this.playTone(120, 0, 0.35, 'sine', 0.11, 55);
+        this.playNoiseBurst(0, 0.45, 2000, 260, 0.055, 0.9);
+        [392, 523.25, 659.25].forEach((f, i) => this.playTone(f, 0.06 + i * 0.05, 0.5, 'sine', 0.04));
+      },
+
+      playOutro() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => this.playTone(f, i * 0.055, 0.62, 'sine', 0.06));
+        this.playNoiseBurst(0, 0.3, 1400, 4200, 0.02, 0.9);
+      },
+
+      playStepCue(step) {
+        const prof = config.soundProfile;
+        if (step === 0) {
+          // Alert / Rejection thud
+          this.playTone(250, 0, 0.14, 'triangle', 0.065, 165);
+          this.playNoiseBurst(0, 0.16, 1000, 240, 0.03, 1.0);
+        } else if (step >= 1 && step <= 4) {
+          // Scan / Chat / Card move
+          if (prof === 'mac') {
+            this.playTone(1100 + step * 90, 0, 0.035, 'square', 0.03, 550);
+          } else if (prof === 'cyber') {
+            this.playTone(520 + step * 110, 0, 0.11, 'triangle', 0.06, 760 + step * 100);
+          } else {
+            this.playTone(480 + step * 75, 0, 0.12, 'sine', 0.065, 620 + step * 80);
+          }
+        } else {
+          // Offer chord!
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            this.playTone(f, i * 0.045, 0.34, prof === 'soft' ? 'sine' : 'triangle', 0.07);
+          });
+          this.playNoiseBurst(0, 0.26, 1200, 4200, 0.018, 0.9);
+        }
+      },
+    };
+
+    const STEP_THRESHOLDS = [0.06, 0.22, 0.36, 0.50, 0.64, 0.82];
+
+    function processAudioTriggers(p) {
+      if (!audioEngine.isSoundActive() || (!playback.playing && !playback.isExporting)) return;
+      if (!audioEngine.unlocked && !playback.isExporting) return;
+
+      if (!playback.introPlayed && p < 0.06) {
+        playback.introPlayed = true;
+        audioEngine.playIntro();
+      }
+      if (!playback.outroPlayed && p > 0.965) {
+        playback.outroPlayed = true;
+        audioEngine.playOutro();
+      }
+
+      for (let i = playback.lastStepCue + 1; i < STEP_THRESHOLDS.length; i++) {
+        if (p >= STEP_THRESHOLDS[i]) {
+          playback.lastStepCue = i;
+          audioEngine.playStepCue(i);
+        } else break;
+      }
+    }
+
+    function syncAudioCursorToProgress(p) {
+      let idx = -1;
+      for (let i = 0; i < STEP_THRESHOLDS.length; i++) {
+        if (p >= STEP_THRESHOLDS[i]) idx = i;
+        else break;
+      }
+      playback.lastStepCue = idx;
+      playback.introPlayed = p >= 0.06;
+      playback.outroPlayed = p > 0.965;
+    }
+
+    function previewSoundProfile() {
+      if (!config.soundEnabled || config.soundProfile === 'silent') {
+        showToast('Sound is off or the "Silent" profile is selected', 'warn');
+        return;
+      }
+      audioEngine.ensureInit();
+      audioEngine.playStepCue(2);
+      setTimeout(() => audioEngine.playStepCue(5), 180);
+    }
+
+    // =========================================================================
+    // 4. HIGH-CRAFT CANVAS PRIMITIVES & SHARED OVERLAYS
+    // =========================================================================
+    function roundRectPath(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function fillRoundRect(ctx, x, y, w, h, r, fillStyle, strokeStyle = null, lineWidth = 1) {
+      roundRectPath(ctx, x, y, w, h, r);
+      if (fillStyle) { ctx.fillStyle = fillStyle; ctx.fill(); }
+      if (strokeStyle) { ctx.strokeStyle = strokeStyle; ctx.lineWidth = lineWidth; ctx.stroke(); }
+    }
+
+    function drawGlassCard(ctx, x, y, w, h, r, opts = {}) {
+      const {
+        topColor = 'rgba(22, 28, 44, 0.94)',
+        bottomColor = 'rgba(11, 15, 24, 0.96)',
+        borderColor = 'rgba(255, 255, 255, 0.12)',
+        borderWidth = 1.4,
+        shadowColor = 'rgba(0, 0, 0, 0.45)',
+        shadowBlur = 26,
+        specular = true,
+      } = opts;
+      ctx.save();
+      if (shadowBlur > 0) {
+        ctx.shadowColor = shadowColor;
+        ctx.shadowBlur = shadowBlur;
+        ctx.shadowOffsetY = 8;
+      }
+      const grad = ctx.createLinearGradient(x, y, x, y + h);
+      grad.addColorStop(0, topColor);
+      grad.addColorStop(1, bottomColor);
+      fillRoundRect(ctx, x, y, w, h, r, grad, borderColor, borderWidth);
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+
+      if (specular) {
+        const specGrad = ctx.createLinearGradient(x + r, y, x + w - r, y);
+        specGrad.addColorStop(0, 'rgba(255,255,255,0)');
+        specGrad.addColorStop(0.5, 'rgba(255,255,255,0.28)');
+        specGrad.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.strokeStyle = specGrad;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(x + r, y + 1);
+        ctx.lineTo(x + w - r, y + 1);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawAmbientBackdrop(ctx, p, isLight, accent) {
+      if (isLight) {
+        const bg = ctx.createLinearGradient(0, 0, 0, VIRTUAL_H);
+        bg.addColorStop(0, '#eef3f9');
+        bg.addColorStop(0.55, '#e6edf6');
+        bg.addColorStop(1, '#dde6f2');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, VIRTUAL_W, VIRTUAL_H);
+
+        // Subtle soft ambient blobs
+        const b1 = ctx.createRadialGradient(VIRTUAL_W * (0.2 + 0.1 * Math.sin(p * 4)), 240, 20, VIRTUAL_W * 0.25, 240, 360);
+        b1.addColorStop(0, 'rgba(99, 102, 241, 0.12)');
+        b1.addColorStop(1, 'rgba(99, 102, 241, 0)');
+        ctx.fillStyle = b1;
+        ctx.fillRect(0, 0, VIRTUAL_W, VIRTUAL_H);
+
+        const b2 = ctx.createRadialGradient(VIRTUAL_W * 0.85, 920, 20, VIRTUAL_W * 0.85, 920, 340);
+        b2.addColorStop(0, hexToRgba(accent, 0.10));
+        b2.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = b2;
+        ctx.fillRect(0, 0, VIRTUAL_W, VIRTUAL_H);
+        return;
+      }
+
+      // Rich Dark Studio Mesh
+      const bg = ctx.createLinearGradient(0, 0, 0, VIRTUAL_H);
+      bg.addColorStop(0, '#05070d');
+      bg.addColorStop(0.5, '#070a13');
+      bg.addColorStop(1, '#04060b');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, VIRTUAL_W, VIRTUAL_H);
+
+      // Drifting Dual Mesh Orbs
+      const orb1X = VIRTUAL_W * (0.28 + 0.16 * Math.sin(p * Math.PI * 2));
+      const orb1Y = 290 + Math.cos(p * Math.PI * 2) * 35;
+      const g1 = ctx.createRadialGradient(orb1X, orb1Y, 20, orb1X, orb1Y, 420);
+      g1.addColorStop(0, hexToRgba(p >= 0.54 ? accent : '#6366f1', 0.20));
+      g1.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, VIRTUAL_W, VIRTUAL_H);
+
+      const orb2X = VIRTUAL_W * (0.78 - 0.14 * Math.sin(p * Math.PI * 2));
+      const orb2Y = 880;
+      const g2 = ctx.createRadialGradient(orb2X, orb2Y, 15, orb2X, orb2Y, 380);
+      g2.addColorStop(0, hexToRgba(p < 0.18 ? '#f43f5e' : accent, 0.14));
+      g2.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, VIRTUAL_W, VIRTUAL_H);
+
+      // Subtle architectural dot grid
+      ctx.save();
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.11)';
+      for (let gx = 28; gx < VIRTUAL_W; gx += 32) {
+        for (let gy = 100; gy < VIRTUAL_H - 90; gy += 32) {
+          ctx.fillRect(gx, gy, 1.5, 1.5);
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawCompanyMonogram(ctx, cx, cy, size, companyName) {
+      const name = String(companyName || 'Company').trim();
+      const ch = name.slice(0, 1).toUpperCase();
+      let bg1 = '#6366f1', bg2 = '#4338ca', fg = '#ffffff';
+      const low = name.toLowerCase();
+      if (low.includes('microsoft')) { bg1 = '#0078d4'; bg2 = '#005a9e'; }
+      else if (low.includes('google')) { bg1 = '#2563eb'; bg2 = '#16a34a'; }
+      else if (low.includes('stripe')) { bg1 = '#635bff'; bg2 = '#4338ca'; }
+      else if (low.includes('meta') || low.includes('facebook')) { bg1 = '#0668e1'; bg2 = '#0284c7'; }
+      else if (low.includes('netflix')) { bg1 = '#e50914'; bg2 = '#b91c1c'; }
+      else if (low.includes('airbnb')) { bg1 = '#ff385c'; bg2 = '#e11d48'; }
+      else if (low.includes('salesforce')) { bg1 = '#00a1e0'; bg2 = '#0284c7'; }
+      else if (low.includes('hubspot')) { bg1 = '#ff7a59'; bg2 = '#ea580c'; }
+      else if (low.includes('vercel') || low.includes('notion') || low.includes('openai') || low.includes('linear') || low.includes('apple')) { bg1 = '#18181b'; bg2 = '#09090b'; }
+      else if (low.includes('shopify')) { bg1 = '#95bf47'; bg2 = '#5e8e3e'; }
+      else if (low.includes('canva')) { bg1 = '#00c4cc'; bg2 = '#7d2ae8'; }
+      else if (low.includes('databricks')) { bg1 = '#ff3621'; bg2 = '#b91c1c'; }
+      else if (low.includes('snowflake') || low.includes('deel')) { bg1 = '#29b5e8'; bg2 = '#0284c7'; }
+      else if (low.includes('figma')) { bg1 = '#a259ff'; bg2 = '#f24e1e'; }
+      else if (low.includes('amazon')) { bg1 = '#ff9900'; bg2 = '#d97706'; fg = '#0f172a'; }
+      else if (low.includes('tesla')) { bg1 = '#e31937'; bg2 = '#991b1b'; }
+      else if (low.includes('goldman') || low.includes('jpmorgan')) { bg1 = '#1e3a8a'; bg2 = '#172554'; }
+      else if (low.includes('rippling') || low.includes('ramp')) { bg1 = '#f59e0b'; bg2 = '#d97706'; fg = '#0f172a'; }
+      else if (low.includes('tiktok')) { bg1 = '#111827'; bg2 = '#000000'; }
+      else if (low.includes('twitter') || low.includes('x.com')) { bg1 = '#1d9bf0'; bg2 = '#0c7abf'; }
+      else if (low.includes('anthropic')) { bg1 = '#d97757'; bg2 = '#b45309'; }
+      else if (low.includes('dropbox')) { bg1 = '#0061ff'; bg2 = '#0047b3'; }
+      else if (low.includes('coinbase')) { bg1 = '#0052ff'; bg2 = '#003ecc'; }
+
+      ctx.save();
+      const grad = ctx.createLinearGradient(cx - size / 2, cy - size / 2, cx + size / 2, cy + size / 2);
+      grad.addColorStop(0, bg1);
+      grad.addColorStop(1, bg2);
+      fillRoundRect(ctx, cx - size / 2, cy - size / 2, size, size, size * 0.3, grad, 'rgba(255,255,255,0.22)', 1.2);
+      ctx.fillStyle = fg;
+      ctx.font = `900 ${Math.round(size * 0.48)}px Inter, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(ch, cx, cy + 1);
+      ctx.restore();
+    }
+
+    function drawPdfBadgeIcon(ctx, x, y, w, h, isGood) {
+      ctx.save();
+      const col = isGood ? '#10b981' : '#f43f5e';
+      const bg = isGood ? 'rgba(16,185,129,0.16)' : 'rgba(244,63,94,0.16)';
+      fillRoundRect(ctx, x, y, w, h, 8, bg, col, 1.4);
+      ctx.fillStyle = col;
+      ctx.font = `900 ${Math.round(w * 0.31)}px "JetBrains Mono", monospace`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('PDF', x + w / 2, y + h / 2 + 1);
+      ctx.restore();
+    }
+
+    function drawShimmerButton(ctx, x, y, w, h, r, accent, p, accObj) {
+      ctx.save();
+      ctx.shadowColor = hexToRgba(accent, 0.5);
+      ctx.shadowBlur = 30;
+      const grad = ctx.createLinearGradient(x, y, x + w, y + h);
+      grad.addColorStop(0, accent);
+      grad.addColorStop(1, hexToRgba(accent, 0.85));
+      fillRoundRect(ctx, x, y, w, h, r, grad, 'rgba(255,255,255,0.45)', 1.5);
+      ctx.shadowBlur = 0;
+
+      // Specular moving light sheen
+      roundRectPath(ctx, x, y, w, h, r);
+      ctx.clip();
+      const sweepPos = ((p * 2.4) % 1.6) - 0.3;
+      const sx = x + sweepPos * w;
+      const sheen = ctx.createLinearGradient(sx - 60, y, sx + 60, y + h);
+      sheen.addColorStop(0, 'rgba(255,255,255,0)');
+      sheen.addColorStop(0.5, 'rgba(255,255,255,0.34)');
+      sheen.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = sheen;
+      ctx.fillRect(x, y, w, h);
+
+      const ctaFg = accObj.darkText ? '#05070a' : '#ffffff';
+      ctx.fillStyle = ctaFg;
+      ctx.font = '900 23px Inter, sans-serif';
+      ctx.textBaseline = 'middle';
+      drawWrappedText(ctx, config.cta, VIRTUAL_W / 2, y + 44, w - 44, 27, 2, 'center');
+
+      const handleTxt = config.handle.trim() || 'Instagram @etsaicc · START30';
+      ctx.font = '800 15.5px "JetBrains Mono", monospace';
+      const hw = Math.min(w - 60, ctx.measureText(handleTxt).width + 36);
+      fillRoundRect(ctx, (VIRTUAL_W - hw) / 2, y + 82, hw, 28, 14, accObj.darkText ? 'rgba(5,7,10,0.16)' : 'rgba(255,255,255,0.22)');
+      ctx.fillStyle = ctaFg;
+      ctx.textAlign = 'center';
+      ctx.fillText(handleTxt, VIRTUAL_W / 2, y + 97);
+      ctx.restore();
+    }
+
+    function drawCelebrationSparks(ctx, t, accent) {
+      const colors = [accent, '#38bdf8', '#fbbf24', '#a855f7', '#ffffff'];
+      ctx.save();
+      for (let i = 0; i < 18; i++) {
+        const ang = (i / 18) * Math.PI * 2 + 0.2;
+        const dist = 120 + (i % 3) * 70 + t * 190;
+        const sx = VIRTUAL_W / 2 + Math.cos(ang) * dist;
+        const sy = 360 + Math.sin(ang) * dist * 1.15 - t * 40;
+        const alpha = (1 - t) * 0.75;
+        ctx.fillStyle = colors[i % colors.length];
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.beginPath();
+        ctx.arc(sx, sy, 3.2 + (i % 3) * 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 2, align = 'center') {
+      ctx.textAlign = align;
+      const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+      if (words.length === 0) return 0;
+      const lines = [];
+      let current = '';
+      for (const word of words) {
+        const test = current ? `${current} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && current) {
+          lines.push(current);
+          current = word;
+          if (lines.length === maxLines - 1) break;
+        } else {
+          current = test;
+        }
+      }
+      if (current && lines.length < maxLines) lines.push(current);
+      const usedWords = lines.join(' ').split(/\s+/).length;
+      if (usedWords < words.length && lines.length > 0) {
+        let last = lines[lines.length - 1];
+        while (ctx.measureText(last + '…').width > maxWidth && last.length > 2) last = last.slice(0, -1);
+        lines[lines.length - 1] = last + '…';
+      }
+      const startY = y - ((lines.length - 1) * lineHeight) / 2;
+      lines.forEach((line, idx) => ctx.fillText(line, x, startY + idx * lineHeight));
+      return lines.length;
+    }
+
+    function drawLeftWrappedLines(ctx, text, x, y, maxWidth, lineHeight, maxLines = 2) {
+      ctx.textAlign = 'left';
+      const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+      const lines = [];
+      let current = '';
+      for (const word of words) {
+        const test = current ? `${current} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && current) {
+          lines.push(current);
+          current = word;
+          if (lines.length === maxLines - 1) break;
+        } else {
+          current = test;
+        }
+      }
+      if (current && lines.length < maxLines) lines.push(current);
+      lines.forEach((line, idx) => ctx.fillText(line, x, y + idx * lineHeight, maxWidth));
+      return lines.length;
+    }
+
+    function drawLaunchPadLogo(ctx, cx, cy, size, isLight) {
+      const r = size * 0.28;
+      const accent = config.accentHex;
+      ctx.save();
+      ctx.shadowColor = hexToRgba(accent, 0.35);
+      ctx.shadowBlur = 18;
+      const grad = ctx.createLinearGradient(cx - size / 2, cy - size / 2, cx + size / 2, cy + size / 2);
+      grad.addColorStop(0, isLight ? '#1e293b' : '#ffffff');
+      grad.addColorStop(1, isLight ? '#0f172a' : '#dbeafe');
+      fillRoundRect(ctx, cx - size / 2, cy - size / 2, size, size, r, grad, hexToRgba(accent, 0.45), 1.5);
+      ctx.shadowBlur = 0;
+
+      ctx.fillStyle = isLight ? accent : '#06080f';
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - size * 0.28);
+      ctx.lineTo(cx + size * 0.24, cy + size * 0.14);
+      ctx.lineTo(cx + size * 0.08, cy + size * 0.14);
+      ctx.lineTo(cx + size * 0.08, cy + size * 0.28);
+      ctx.lineTo(cx - size * 0.08, cy + size * 0.28);
+      ctx.lineTo(cx - size * 0.08, cy + size * 0.14);
+      ctx.lineTo(cx - size * 0.24, cy + size * 0.14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function getStageBounds() {
+      const isFeed45 = config.badgePosition === 'feed45';
+      const topHookY = isFeed45 ? 196 : (config.badgePosition === 'center' ? 164 : (config.badgePosition === 'safe' ? 118 : 102));
+      const hookH = 78;
+      const stageTop = topHookY + hookH + 14;
+      const subY = isFeed45 ? 1030 : (config.badgePosition === 'safe' ? 1095 : (config.badgePosition === 'center' ? 1130 : 1152));
+      const stageBottom = subY - 14;
+      return { isFeed45, topHookY, hookH, stageTop, stageBottom, stageH: stageBottom - stageTop, subY };
+    }
+
+    function drawPhoneStatusBar(ctx, p, isLight) {
+      const fg = isLight ? '#0f172a' : '#f8fafc';
+      const muted = isLight ? 'rgba(15,23,42,0.42)' : 'rgba(255,255,255,0.45)';
+      const accent = config.accentHex;
+      const clock = `14:${String(Math.floor(clamp01(p) * 18) + 10).padStart(2, '0')}`;
+
+      ctx.save();
+      ctx.fillStyle = fg;
+      ctx.font = '700 24px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(clock, 46, 44);
+
+      fillRoundRect(ctx, 272, 22, 176, 44, 22, '#000000', isLight ? 'rgba(0,0,0,0.14)' : 'rgba(255,255,255,0.14)', 1.5);
+      const pulse = 0.65 + 0.35 * Math.sin(p * 65);
+      ctx.fillStyle = hexToRgba(accent, pulse);
+      ctx.beginPath();
+      ctx.arc(298, 44, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '700 13.5px "JetBrains Mono", monospace';
+      ctx.fillText('LaunchPad AI', 313, 45);
+
+      for (let i = 0; i < 4; i++) {
+        const bh = 8 + i * 4.5;
+        fillRoundRect(ctx, 560 + i * 8, 52 - bh, 5, bh, 2, i < 3 ? fg : muted);
+      }
+      fillRoundRect(ctx, 646, 34, 42, 20, 5, null, muted, 2);
+      fillRoundRect(ctx, 649, 37, 30, 14, 3, accent);
+      fillRoundRect(ctx, 690, 40, 3.5, 8, 1.5, muted);
+      ctx.restore();
+    }
+
+    function drawTopHookBanner(ctx, isLight, y, h) {
+      if (!config.hook.trim()) return;
+      const accent = config.accentHex;
+      const padX = 36;
+      const w = VIRTUAL_W - padX * 2;
+      drawGlassCard(ctx, padX, y, w, h, 22, {
+        topColor: isLight ? 'rgba(255,255,255,0.98)' : 'rgba(21,27,43,0.95)',
+        bottomColor: isLight ? 'rgba(248,250,252,0.95)' : 'rgba(11,15,24,0.96)',
+        borderColor: hexToRgba(accent, 0.5),
+        borderWidth: 1.6,
+        shadowColor: hexToRgba(accent, isLight ? 0.12 : 0.22),
+        shadowBlur: 24,
+      });
+
+      ctx.save();
+      fillRoundRect(ctx, padX + 26, y, 88, 4, 2, accent);
+      ctx.fillStyle = isLight ? '#0f172a' : '#ffffff';
+      ctx.font = '800 22.5px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.textBaseline = 'middle';
+      drawWrappedText(ctx, config.hook, VIRTUAL_W / 2, y + h / 2 + 2, w - 40, 27, 2, 'center');
+      ctx.restore();
+    }
+
+    function drawSubtitlePill(ctx, p, isLight, subY) {
+      if (!config.showSubtitles) return;
+      const info = getSceneInfo(p);
+      const accent = config.accentHex;
+      const pillH = 44;
+      ctx.save();
+      ctx.font = '700 17px Inter, sans-serif';
+      const maxW = VIRTUAL_W - 76;
+      const measured = Math.min(maxW, ctx.measureText(info.sub).width + 44);
+      const x = (VIRTUAL_W - measured) / 2;
+      ctx.shadowColor = 'rgba(0,0,0,0.4)';
+      ctx.shadowBlur = 16;
+      fillRoundRect(ctx, x, subY, measured, pillH, pillH / 2,
+        isLight ? 'rgba(15,23,42,0.94)' : 'rgba(10,14,22,0.94)', hexToRgba(accent, 0.5), 1.5);
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(info.sub, VIRTUAL_W / 2, subY + pillH / 2 + 1, maxW - 24);
+      ctx.restore();
+    }
+
+    function drawPromoBadge(ctx, isLight) {
+      if (!config.showPromoBadge) return;
+      const y = config.badgePosition === 'feed45' ? 1110 : (config.badgePosition === 'safe' ? 1158 : 1220);
+      const text = config.videoLang === 'en'
+        ? 'PROMO START30 (-30%) · FREE ATS SCAN'
+        : 'PROMO CODE START30 (-30%) · FREE AUDIT';
+      ctx.save();
+      ctx.font = '600 12.5px "JetBrains Mono", monospace';
+      const w = ctx.measureText(text).width + 26;
+      fillRoundRect(ctx, (VIRTUAL_W - w) / 2, y, w, 28, 14,
+        isLight ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.07)',
+        isLight ? 'rgba(15,23,42,0.14)' : 'rgba(255,255,255,0.12)', 1);
+      ctx.fillStyle = isLight ? 'rgba(15,23,42,0.62)' : 'rgba(255,255,255,0.58)';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, VIRTUAL_W / 2, y + 14.5);
+      ctx.restore();
+    }
+
+    function drawWatermark(ctx, isLight) {
+      if (!config.showWatermark) return;
+      const tag = config.handle.trim() || 'Instagram @etsaicc';
+      ctx.save();
+      ctx.translate(VIRTUAL_W / 2, VIRTUAL_H * 0.52);
+      ctx.rotate(-0.28);
+      ctx.font = '800 40px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = isLight ? 'rgba(15, 23, 42, 0.08)' : 'rgba(255, 255, 255, 0.08)';
+      ctx.fillText(tag, 0, 0);
+      ctx.restore();
+    }
+
+    function drawFinalOfferCTAOverlay(ctx, p, isLight, bounds, titleText, subtitleText, cards) {
+      const t = clamp01((p - 0.82) / 0.18);
+      const accent = config.accentHex;
+      const accObj = getAccentObj();
+      const fade = easeOutCubic(Math.min(1, t * 2.8));
+      const pop = easeOutBack(Math.min(1, t * 2.1));
+
+      ctx.save();
+      ctx.fillStyle = isLight ? `rgba(15,23,42,${(0.65 * fade).toFixed(2)})` : `rgba(3,5,10,${(0.86 * fade).toFixed(2)})`;
+      ctx.fillRect(0, 0, VIRTUAL_W, VIRTUAL_H);
+
+      drawCelebrationSparks(ctx, t, accent);
+
+      const cardW = VIRTUAL_W - 76;
+      const cardH = Math.min(765, bounds.stageH + 64);
+      const cardX = 38;
+      const cardY = bounds.topHookY + 10;
+
+      ctx.translate(VIRTUAL_W / 2, cardY + cardH / 2);
+      ctx.scale(0.92 + 0.08 * pop, 0.92 + 0.08 * pop);
+      ctx.translate(-VIRTUAL_W / 2, -(cardY + cardH / 2));
+      ctx.globalAlpha = fade;
+
+      drawGlassCard(ctx, cardX, cardY, cardW, cardH, 34, {
+        topColor: isLight ? '#ffffff' : 'rgba(20, 26, 42, 0.98)',
+        bottomColor: isLight ? '#f8fafc' : 'rgba(11, 15, 25, 0.99)',
+        borderColor: hexToRgba(accent, 0.55),
+        borderWidth: 2,
+        shadowColor: hexToRgba(accent, isLight ? 0.2 : 0.3),
+        shadowBlur: 46,
+      });
+
+      drawLaunchPadLogo(ctx, VIRTUAL_W / 2, cardY + 56, 56, isLight);
+      ctx.fillStyle = isLight ? '#0f172a' : '#ffffff';
+      ctx.font = '900 28px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(titleText, VIRTUAL_W / 2, cardY + 112, cardW - 60);
+
+      // Pill subtitle
+      ctx.font = '800 15.5px "JetBrains Mono", monospace';
+      const subW = Math.min(cardW - 80, ctx.measureText(subtitleText).width + 38);
+      fillRoundRect(ctx, (VIRTUAL_W - subW) / 2, cardY + 134, subW, 32, 16,
+        hexToRgba(accent, isLight ? 0.12 : 0.16), hexToRgba(accent, 0.4), 1.2);
+      ctx.fillStyle = isLight ? '#059669' : accent;
+      ctx.fillText(subtitleText, VIRTUAL_W / 2, cardY + 151);
+
+      let cy = cardY + 186;
+      cards.forEach((c, i) => {
+        const itemEase = easeOutBack(clamp01((t - i * 0.08) * 3.5));
+        ctx.save();
+        ctx.globalAlpha = fade * itemEase;
+        ctx.translate((1 - itemEase) * 40, 0);
+        drawGlassCard(ctx, cardX + 26, cy, cardW - 52, 78, 18, {
+          topColor: isLight ? '#ffffff' : 'rgba(28, 36, 56, 0.88)',
+          bottomColor: isLight ? '#f1f5f9' : 'rgba(16, 21, 34, 0.92)',
+          borderColor: c.border || (isLight ? 'rgba(15,23,42,0.09)' : 'rgba(255,255,255,0.11)'),
+          borderWidth: 1.3,
+          shadowBlur: 12,
+          shadowColor: 'rgba(0,0,0,0.22)',
+        });
+
+        if (c.company) {
+          drawCompanyMonogram(ctx, cardX + 64, cy + 39, 42, c.company);
+        } else {
+          fillRoundRect(ctx, cardX + 43, cy + 18, 42, 42, 13, hexToRgba(c.dotColor, 0.2), hexToRgba(c.dotColor, 0.4), 1);
+          ctx.fillStyle = c.dotColor;
+          ctx.font = '800 18px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(c.icon, cardX + 64, cy + 40);
+        }
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = isLight ? '#0f172a' : '#ffffff';
+        ctx.font = '800 17px Inter, sans-serif';
+        ctx.fillText(c.title, cardX + 98, cy + 28, 345);
+
+        ctx.fillStyle = isLight ? '#64748b' : '#94a3b8';
+        ctx.font = '600 13.5px Inter, sans-serif';
+        ctx.fillText(c.sub, cardX + 98, cy + 53, 345);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = c.badgeColor || (isLight ? '#059669' : accent);
+        ctx.font = '800 14.5px "JetBrains Mono", monospace';
+        ctx.fillText(c.right, cardX + cardW - 44, cy + 40);
+        ctx.restore();
+        cy += 90;
+      });
+
+      const ctaY = cardY + cardH - 196;
+      const ctaW = cardW - 52;
+      const ctaH = 120;
+      const ctaPulse = 1 + Math.sin(t * Math.PI * 8) * 0.015;
+      ctx.save();
+      ctx.translate(VIRTUAL_W / 2, ctaY + ctaH / 2);
+      ctx.scale(ctaPulse, ctaPulse);
+      ctx.translate(-VIRTUAL_W / 2, -(ctaY + ctaH / 2));
+      drawShimmerButton(ctx, cardX + 26, ctaY, ctaW, ctaH, 24, accent, p, accObj);
+      ctx.restore();
+
+      const bounce = Math.sin(t * Math.PI * 10) * 8;
+      const arrowY = cardY + cardH - 36 + bounce;
+      ctx.strokeStyle = isLight ? '#059669' : accent;
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(VIRTUAL_W / 2, arrowY - 14);
+      ctx.lineTo(VIRTUAL_W / 2, arrowY + 12);
+      ctx.moveTo(VIRTUAL_W / 2 - 12, arrowY + 2);
+      ctx.lineTo(VIRTUAL_W / 2, arrowY + 14);
+      ctx.lineTo(VIRTUAL_W / 2 + 12, arrowY + 2);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 5. FORMAT 1: ATS X-RAY (PRO PRODUCT DEMO + LASER SCAN + DIFF MORPH)
+    // =========================================================================
+    function renderFormatAtsXray(ctx, p, bounds) {
+      const accent = config.accentHex;
+      const isEn = config.videoLang === 'en';
+      const { topHookY, hookH, stageTop, stageH } = bounds;
+
+      drawAmbientBackdrop(ctx, p, false, accent);
+      drawTopHookBanner(ctx, false, topHookY, hookH);
+
+      if (p < 0.18) {
+        // SCENE 1: Layered Notification Stack + Broken 2-Col Resume Wireframe
+        const t = clamp01(p / 0.18);
+        const shake = Math.sin(t * Math.PI * 12) * (1 - t) * 7;
+        const cardY = stageTop + 14;
+
+        // Back notification peek (depth)
+        drawGlassCard(ctx, 64, cardY - 10, VIRTUAL_W - 128, 120, 22, {
+          topColor: 'rgba(30, 20, 32, 0.7)',
+          bottomColor: 'rgba(18, 12, 22, 0.7)',
+          borderColor: 'rgba(244,63,94,0.28)',
+          shadowBlur: 0,
+          specular: false,
+        });
+
+        ctx.save();
+        ctx.translate(shake, 0);
+        drawGlassCard(ctx, 40, cardY + 6, VIRTUAL_W - 80, 212, 26, {
+          topColor: 'rgba(36, 15, 26, 0.96)',
+          bottomColor: 'rgba(17, 9, 16, 0.98)',
+          borderColor: 'rgba(244, 63, 94, 0.65)',
+          borderWidth: 1.8,
+          shadowColor: 'rgba(244, 63, 94, 0.32)',
+          shadowBlur: 34,
+        });
+
+        drawCompanyMonogram(ctx, 90, cardY + 56, 52, scenario.companies[0]);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#fb7185';
+        ctx.font = '800 13px "JetBrains Mono", monospace';
+        ctx.fillText(isEn ? 'AUTO-REJECTED · 3 MIN AGO' : 'AUTO-REJECTED · 3 MIN AGO', 132, cardY + 42);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 21px Inter, sans-serif';
+        ctx.fillText(`${scenario.companies[0]} · ${isEn ? 'ATS Filter' : 'ATS Filter'}`, 132, cardY + 69);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '500 16.5px Inter, sans-serif';
+        drawLeftWrappedLines(
+          ctx,
+          isEn
+            ? 'Your CV scored below 75% and was filtered out before reaching the recruiter.'
+            : 'Your resume failed the bot filter and never reached the recruiter.',
+          64, cardY + 114, VIRTUAL_W - 128, 24, 2
+        );
+
+        fillRoundRect(ctx, 64, cardY + 162, VIRTUAL_W - 128, 38, 12, 'rgba(244,63,94,0.16)', 'rgba(244,63,94,0.38)', 1);
+        ctx.fillStyle = '#fda4af';
+        ctx.font = '800 14px "JetBrains Mono", monospace';
+        ctx.fillText(isEn ? `ATS MATCH: ${scenario.startScore}% (REJECTED)` : `ATS MATCH: ${scenario.startScore}% (REJECTED)`, 82, cardY + 182);
+        ctx.restore();
+
+        // Broken 2-Column Canva PDF Wireframe
+        const docY = cardY + 236;
+        const docH = Math.min(390, stageTop + stageH - docY);
+        drawGlassCard(ctx, 50, docY, VIRTUAL_W - 100, docH, 24, {
+          topColor: 'rgba(18, 23, 37, 0.96)',
+          bottomColor: 'rgba(11, 14, 24, 0.98)',
+          borderColor: 'rgba(255,255,255,0.12)',
+        });
+
+        drawPdfBadgeIcon(ctx, 74, docY + 22, 46, 28, false);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '700 14px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText('RESUME_CANVA_2COL.PDF', 132, docY + 37);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#fb7185';
+        ctx.fillText(isEn ? '3 ERRORS' : '3 ERRORS', VIRTUAL_W - 74, docY + 37);
+
+        // Mini 2-column scrambled wireframe illustration
+        const wfY = docY + 68;
+        fillRoundRect(ctx, 74, wfY, 170, docH - 138, 14, 'rgba(244,63,94,0.06)', 'rgba(244,63,94,0.35)', 1.2);
+        fillRoundRect(ctx, 258, wfY, VIRTUAL_W - 332, docH - 138, 14, 'rgba(255,255,255,0.03)', 'rgba(255,255,255,0.09)', 1);
+
+        // Left messy sidebar skeleton
+        ctx.fillStyle = 'rgba(244,63,94,0.35)';
+        ctx.beginPath(); ctx.arc(159, wfY + 42, 24, 0, Math.PI * 2); ctx.fill();
+        for (let r = 0; r < 4; r++) {
+          fillRoundRect(ctx, 94, wfY + 84 + r * 24, 130 - (r % 2) * 30, 10, 5, 'rgba(244,63,94,0.28)');
+        }
+
+        // Right column error callouts
+        const errs = isEn
+          ? [
+              '✕ 2-col table breaks parser',
+              `✕ Missing: ${scenario.keywords.slice(0, 2).join(', ')}`,
+              '✕ No Google X-Y-Z metrics',
+            ]
+          : [
+              '✕ 2 columns break the parser',
+              `✕ Missing: ${scenario.keywords.slice(0, 2).join(', ')}`,
+              '✕ No X-Y-Z metrics',
+            ];
+        errs.forEach((e, i) => {
+          const ey = wfY + 18 + i * 54;
+          if (ey + 42 > wfY + docH - 138) return;
+          fillRoundRect(ctx, 274, ey, VIRTUAL_W - 364, 42, 10, 'rgba(244,63,94,0.12)', 'rgba(244,63,94,0.35)', 1);
+          ctx.fillStyle = '#fecdd3';
+          ctx.font = '700 13.5px Inter, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(e, 288, ey + 22, VIRTUAL_W - 392);
+        });
+
+        fillRoundRect(ctx, 130, docY + docH - 54, VIRTUAL_W - 260, 38, 19, hexToRgba(accent, 0.18), hexToRgba(accent, 0.5), 1.3);
+        ctx.fillStyle = accent;
+        ctx.font = '800 13.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(isEn ? 'STARTING LAUNCHPAD X-RAY...' : 'STARTING LAUNCHPAD X-RAY...', VIRTUAL_W / 2, docY + docH - 34);
+        return;
+      }
+
+      // SCENES 2 & 3 (0.18 - 0.82): Precision HUD + Paper Resume + Holographic Laser
+      const u = clamp01((p - 0.18) / 0.64);
+      const isFixedPhase = p >= 0.54;
+      const curScore = Math.round(scenario.startScore + (scenario.endScore - scenario.startScore) * easeOutCubic(clamp01((u - 0.12) / 0.72)));
+      const ringCol = curScore >= 75 ? accent : (curScore >= 60 ? '#fbbf24' : '#f43f5e');
+
+      const hudY = stageTop;
+      const hudH = 132;
+      drawGlassCard(ctx, 36, hudY, VIRTUAL_W - 72, hudH, 24, {
+        topColor: 'rgba(20, 26, 42, 0.94)',
+        bottomColor: 'rgba(11, 15, 24, 0.97)',
+        borderColor: hexToRgba(ringCol, 0.35),
+        shadowColor: hexToRgba(ringCol, 0.18),
+      });
+
+      // Precision Radial Gauge with 24 outer ticks
+      const cx = 104, cy = hudY + hudH / 2, rad = 43;
+      ctx.save();
+      for (let tIdx = 0; tIdx < 24; tIdx++) {
+        const a = -Math.PI / 2 + (tIdx / 24) * Math.PI * 2;
+        const lit = tIdx / 24 <= curScore / 100;
+        ctx.strokeStyle = lit ? hexToRgba(ringCol, 0.85) : 'rgba(255,255,255,0.10)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * (rad + 7), cy + Math.sin(a) * (rad + 7));
+        ctx.lineTo(cx + Math.cos(a) * (rad + 12), cy + Math.sin(a) * (rad + 12));
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.lineWidth = 8.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.shadowColor = ringCol;
+      ctx.shadowBlur = 14;
+      ctx.strokeStyle = ringCol;
+      ctx.lineWidth = 8.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(cx, cy, rad, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (curScore / 100));
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 24px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`${curScore}%`, cx, cy - 3);
+      ctx.fillStyle = ringCol;
+      ctx.font = '800 10px "JetBrains Mono", monospace';
+      ctx.fillText('ATS', cx, cy + 19);
+      ctx.restore();
+
+      const bars = isEn
+        ? [
+            { label: 'Hard Skills (55%)', val: clamp01(0.35 + u * 0.63), col: accent },
+            { label: 'Impact X-Y-Z (15%)', val: clamp01(0.28 + u * 0.68), col: '#38bdf8' },
+            { label: '1-Col PDF (15%)', val: clamp01(0.45 + u * 0.55), col: '#a855f7' },
+            { label: 'Structure (15%)', val: clamp01(0.50 + u * 0.48), col: '#fbbf24' },
+          ]
+        : [
+            { label: 'Skills (55%)', val: clamp01(0.35 + u * 0.63), col: accent },
+            { label: 'X-Y-Z Metrics (15%)', val: clamp01(0.28 + u * 0.68), col: '#38bdf8' },
+            { label: '1-Col PDF (15%)', val: clamp01(0.45 + u * 0.55), col: '#a855f7' },
+            { label: 'Structure (15%)', val: clamp01(0.50 + u * 0.48), col: '#fbbf24' },
+          ];
+      bars.forEach((b, i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const bx = 176 + col * 248;
+        const by = hudY + 28 + row * 48;
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '600 12px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(b.label, bx, by);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = b.col;
+        ctx.fillText(`${Math.round(b.val * 100)}%`, bx + 224, by);
+        fillRoundRect(ctx, bx, by + 11, 224, 7.5, 4, 'rgba(255,255,255,0.08)');
+        const barGrad = ctx.createLinearGradient(bx, 0, bx + 224 * b.val, 0);
+        barGrad.addColorStop(0, hexToRgba(b.col, 0.65));
+        barGrad.addColorStop(1, b.col);
+        fillRoundRect(ctx, bx, by + 11, 224 * b.val, 7.5, 4, barGrad);
+      });
+
+      // CENTER: Elevated White Paper Resume Card
+      const docY = hudY + hudH + 14;
+      const docH = Math.min(440, stageTop + stageH - docY - 98);
+      const docX = 44;
+      const docW = VIRTUAL_W - 88;
+
+      ctx.save();
+      ctx.shadowColor = isFixedPhase ? hexToRgba(accent, 0.25) : 'rgba(0,0,0,0.5)';
+      ctx.shadowBlur = 36;
+      const paperGrad = ctx.createLinearGradient(docX, docY, docX, docY + docH);
+      paperGrad.addColorStop(0, '#ffffff');
+      paperGrad.addColorStop(1, '#f1f5f9');
+      fillRoundRect(ctx, docX, docY, docW, docH, 24, paperGrad, isFixedPhase ? accent : 'rgba(255,255,255,0.28)', 2);
+      ctx.shadowBlur = 0;
+
+      // Candidate Header with Avatar Initials & Contact Pills
+      const init = scenario.candidateName.slice(0, 1).toUpperCase();
+      fillRoundRect(ctx, docX + 24, docY + 20, 44, 44, 14, '#0f172a');
+      ctx.fillStyle = accent;
+      ctx.font = '900 20px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(init, docX + 46, docY + 43);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '900 20px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(scenario.candidateName, docX + 80, docY + 34, docW - 285);
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 12px "JetBrains Mono", monospace';
+      ctx.fillText(isEn ? 'LinkedIn · GitHub · Instagram' : 'LinkedIn · GitHub · Instagram', docX + 80, docY + 55);
+
+      fillRoundRect(ctx, docX + docW - 188, docY + 25, 164, 32, 16,
+        isFixedPhase ? '#d1fae5' : '#ffe4e6',
+        isFixedPhase ? '#10b981' : '#f43f5e', 1.2);
+      ctx.fillStyle = isFixedPhase ? '#047857' : '#be123c';
+      ctx.font = '800 12px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(isFixedPhase ? '✓ 1-COL CLEAN PDF' : '✕ 2-COL CANVA BUG', docX + docW - 106, docY + 42);
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(docX + 24, docY + 76, docW - 48, 1.5);
+
+      // Section 1: Bullet Diff Morph (Animated strikethrough -> Green X-Y-Z)
+      const bulY = docY + 96;
+      ctx.fillStyle = '#64748b';
+      ctx.font = '800 11.5px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(isEn ? 'EXPERIENCE · GOOGLE X-Y-Z REWRITE' : 'EXPERIENCE · GOOGLE X-Y-Z REWRITE', docX + 24, bulY);
+
+      const bulletBoxY = bulY + 16;
+      const bulletFixed = p >= 0.44;
+      const morphT = easeOutBack(clamp01((p - 0.44) * 8));
+      ctx.save();
+      if (bulletFixed) {
+        ctx.translate(docX + docW / 2, bulletBoxY + 42);
+        ctx.scale(0.96 + 0.04 * morphT, 0.96 + 0.04 * morphT);
+        ctx.translate(-(docX + docW / 2), -(bulletBoxY + 42));
+      }
+      fillRoundRect(ctx, docX + 24, bulletBoxY, docW - 48, 84, 16,
+        bulletFixed ? '#ecfdf5' : '#fff1f2',
+        bulletFixed ? '#10b981' : '#f43f5e', 1.6);
+
+      ctx.fillStyle = bulletFixed ? '#065f46' : '#9f1239';
+      ctx.font = '700 15.5px Inter, sans-serif';
+      drawLeftWrappedLines(
+        ctx,
+        bulletFixed ? `✓ ${scenario.strongBullet}` : `✗ ${scenario.weakBullet}`,
+        docX + 40, bulletBoxY + 30, docW - 80, 24, 2
+      );
+      if (!bulletFixed && p > 0.32) {
+        const strikeW = (docW - 96) * clamp01((p - 0.32) / 0.10);
+        ctx.strokeStyle = '#e11d48';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(docX + 40, bulletBoxY + 30);
+        ctx.lineTo(docX + 40 + strikeW, bulletBoxY + 30);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Section 2: Keywords Matrix
+      const kwY = bulletBoxY + 104;
+      ctx.fillStyle = '#64748b';
+      ctx.font = '800 11.5px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(isEn ? 'MATCHED STACK & KEYWORDS' : 'MATCHED STACK & KEYWORDS', docX + 24, kwY);
+
+      let kx = docX + 24;
+      let ky = kwY + 18;
+      ctx.font = '700 13.5px "JetBrains Mono", monospace';
+      scenario.keywords.forEach((kw, idx) => {
+        const threshold = 0.24 + idx * 0.06;
+        const matched = p >= threshold;
+        const label = matched ? `✓ ${kw}` : `+ ${kw}`;
+        const tw = ctx.measureText(label).width + 26;
+        if (kx + tw > docX + docW - 24) { kx = docX + 24; ky += 42; }
+        if (ky + 34 > docY + docH - 18) return;
+        fillRoundRect(ctx, kx, ky, tw, 34, 11,
+          matched ? '#d1fae5' : '#f1f5f9',
+          matched ? '#10b981' : '#cbd5e1', 1.3);
+        ctx.fillStyle = matched ? '#065f46' : '#64748b';
+        ctx.textAlign = 'left';
+        ctx.fillText(label, kx + 12, ky + 18);
+        kx += tw + 10;
+      });
+
+      // Holographic Laser Scanner Curtain (p in 0.18..0.60)
+      if (p < 0.62) {
+        const sweep = ((p - 0.18) / 0.22) % 1;
+        const beamY = docY + 26 + sweep * (docH - 52);
+        const beamGrad = ctx.createLinearGradient(0, beamY - 46, 0, beamY + 14);
+        beamGrad.addColorStop(0, hexToRgba(accent, 0));
+        beamGrad.addColorStop(0.85, hexToRgba(accent, 0.28));
+        beamGrad.addColorStop(1, hexToRgba(accent, 0));
+        ctx.fillStyle = beamGrad;
+        ctx.fillRect(docX + 6, beamY - 46, docW - 12, 60);
+
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 3.5;
+        ctx.shadowColor = accent;
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        ctx.moveTo(docX + 8, beamY);
+        ctx.lineTo(docX + docW - 8, beamY);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+      }
+      ctx.restore();
+
+      // Bottom Live Card: Red Flag Guard -> Interview Invite Toast
+      const btmY = docY + docH + 14;
+      const btmH = Math.max(82, stageTop + stageH - btmY);
+      if (p < 0.56) {
+        drawGlassCard(ctx, 44, btmY, VIRTUAL_W - 88, btmH, 20, {
+          topColor: 'rgba(34, 14, 24, 0.95)',
+          bottomColor: 'rgba(18, 9, 15, 0.97)',
+          borderColor: 'rgba(251, 113, 133, 0.5)',
+          shadowColor: 'rgba(244, 63, 94, 0.2)',
+        });
+        ctx.fillStyle = '#fb7185';
+        ctx.font = '800 13px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(isEn ? '🚩 RED FLAG DETECTOR' : '🚩 RED FLAG DETECTOR', 66, btmY + 28);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '600 15.5px Inter, sans-serif';
+        ctx.fillText(scenario.redFlag, 66, btmY + 55, VIRTUAL_W - 132);
+      } else {
+        const pop = easeOutBack(clamp01((p - 0.56) * 5));
+        ctx.save();
+        ctx.translate((1 - pop) * 90, 0);
+        drawGlassCard(ctx, 44, btmY, VIRTUAL_W - 88, btmH, 22, {
+          topColor: 'rgba(12, 34, 26, 0.96)',
+          bottomColor: 'rgba(7, 20, 15, 0.98)',
+          borderColor: hexToRgba(accent, 0.7),
+          borderWidth: 1.8,
+          shadowColor: hexToRgba(accent, 0.28),
+        });
+        drawCompanyMonogram(ctx, 88, btmY + btmH / 2, 46, scenario.companies[0]);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = accent;
+        ctx.font = '800 12.5px "JetBrains Mono", monospace';
+        ctx.fillText(isEn ? `ATS PASSED (${curScore}%) · INVITE` : `ATS PASSED (${curScore}%) · INVITE`, 124, btmY + btmH / 2 - 12);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 17.5px Inter, sans-serif';
+        ctx.fillText(`${scenario.companies[0]} — ${isEn ? 'Interview tomorrow 15:00' : 'Interview tomorrow at 15:00'}`, 124, btmY + btmH / 2 + 13, VIRTUAL_W - 182);
+        ctx.restore();
+      }
+
+      if (p >= 0.82) {
+        const cards = isEn
+          ? [
+              { company: scenario.companies[0], icon: '✓', dotColor: accent, title: `${scenario.companies[0]} · Tech Screen`, sub: `ATS Match ${scenario.endScore}%`, right: 'INVITE' },
+              { company: scenario.companies[1], icon: '$', dotColor: '#fbbf24', title: `${scenario.companies[1]} · Offer`, sub: `Negotiated from ${scenario.salaryBefore}`, right: scenario.salaryAfter, badgeColor: '#fbbf24' },
+              { icon: '🚩', dotColor: '#fb7185', title: 'Toxic Trap Filtered', sub: scenario.redFlag, right: 'SAVED', badgeColor: '#fb7185' },
+            ]
+          : [
+              { company: scenario.companies[0], icon: '✓', dotColor: accent, title: `${scenario.companies[0]} · Interview`, sub: `ATS Match ${scenario.endScore}%`, right: 'INVITE' },
+              { company: scenario.companies[1], icon: '$', dotColor: '#fbbf24', title: `${scenario.companies[1]} · Offer`, sub: `Negotiated from ${scenario.salaryBefore}`, right: scenario.salaryAfter, badgeColor: '#fbbf24' },
+              { icon: '🚩', dotColor: '#fb7185', title: 'Toxic job filtered out', sub: scenario.redFlag, right: 'SAVED', badgeColor: '#fb7185' },
+            ];
+        drawFinalOfferCTAOverlay(ctx, p, false, bounds, config.serviceName, `ATS ${scenario.startScore}% → ${scenario.endScore}%`, cards);
+      }
+    }
+
+    // =========================================================================
+    // 6. FORMAT 2: AUTHENTIC MESSENGER UI + AI COPILOT SHEET + SALARY TRADE
+    // =========================================================================
+    function renderFormatHrChat(ctx, p, bounds) {
+      const accent = config.accentHex;
+      const isEn = config.videoLang === 'en';
+      const { topHookY, hookH, stageTop, stageH } = bounds;
+
+      drawAmbientBackdrop(ctx, p, true, accent);
+      drawTopHookBanner(ctx, true, topHookY, hookH);
+
+      const chatX = 36, chatY = stageTop, chatW = VIRTUAL_W - 72, chatH = stageH;
+      drawGlassCard(ctx, chatX, chatY, chatW, chatH, 30, {
+        topColor: '#ffffff',
+        bottomColor: '#f8fafc',
+        borderColor: 'rgba(15,23,42,0.12)',
+        borderWidth: 1.5,
+        shadowColor: 'rgba(15,23,42,0.16)',
+        shadowBlur: 32,
+      });
+
+      ctx.save();
+      roundRectPath(ctx, chatX, chatY, chatW, chatH, 30);
+      ctx.clip();
+
+      // Authentic Messenger Top Bar
+      ctx.fillStyle = 'rgba(248, 250, 252, 0.96)';
+      ctx.fillRect(chatX, chatY, chatW, 74);
+      ctx.fillStyle = 'rgba(15,23,42,0.08)';
+      ctx.fillRect(chatX, chatY + 74, chatW, 1);
+
+      // Back arrow + unread pill
+      ctx.strokeStyle = '#3b82f6';
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(chatX + 26, chatY + 28);
+      ctx.lineTo(chatX + 18, chatY + 37);
+      ctx.lineTo(chatX + 26, chatY + 46);
+      ctx.stroke();
+
+      drawCompanyMonogram(ctx, chatX + 64, chatY + 37, 44, scenario.companies[0]);
+      // Online dot
+      ctx.fillStyle = '#10b981';
+      ctx.beginPath(); ctx.arc(chatX + 81, chatY + 53, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 17.5px Inter, sans-serif';
+      ctx.fillText(`${scenario.companies[0]} · HR Lead`, chatX + 98, chatY + 28);
+
+      // Verified Blue Checkmark
+      ctx.fillStyle = '#3b82f6';
+      ctx.beginPath(); ctx.arc(chatX + 98 + Math.min(260, ctx.measureText(`${scenario.companies[0]} · HR Lead`).width) + 14, chatY + 28, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 10px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✓', chatX + 98 + Math.min(260, ctx.measureText(`${scenario.companies[0]} · HR Lead`).width) + 14, chatY + 28.5);
+
+      const isTyping = p >= 0.56 && p < 0.65;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = isTyping ? '#4f46e5' : '#059669';
+      ctx.font = '600 13px Inter, sans-serif';
+      if (isTyping) {
+        ctx.fillText(isEn ? 'typing' : 'typing', chatX + 98, chatY + 50);
+        for (let d = 0; d < 3; d++) {
+          const dy = Math.sin(p * 65 + d * 1.3) * 3;
+          ctx.beginPath();
+          ctx.arc(chatX + 166 + d * 8, chatY + 51 + dy, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        ctx.fillText(isEn ? 'online' : 'online', chatX + 98, chatY + 50);
+      }
+
+      // Subtle chat wallpaper pattern
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.06)';
+      for (let gx = chatX + 20; gx < chatX + chatW; gx += 34) {
+        for (let gy = chatY + 90; gy < chatY + chatH - 70; gy += 34) {
+          ctx.beginPath(); ctx.arc(gx, gy, 1.5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Message Stream
+      let my = chatY + 88;
+      const drawChatMsg = (isOut, opts) => {
+        const { title, body, bg, fg, badgeTxt, badgeCol, time, isPdf, pdfGood, animP } = opts;
+        const bw = chatW - 96;
+        const bh = body ? 86 : 58;
+        const bx = isOut ? (chatX + chatW - bw - 16) : (chatX + 16);
+        const pop = easeOutBack(clamp01(animP));
+
+        ctx.save();
+        ctx.globalAlpha = clamp01(animP * 1.5);
+        ctx.translate(0, (1 - pop) * 14);
+        ctx.shadowColor = 'rgba(15,23,42,0.08)';
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetY = 3;
+        fillRoundRect(ctx, bx, my, bw, bh, 18, bg, 'rgba(15,23,42,0.06)', 1);
+        ctx.shadowBlur = 0;
+
+        let tx = bx + 16;
+        if (isPdf) {
+          drawPdfBadgeIcon(ctx, bx + 14, my + 14, 38, 30, pdfGood);
+          tx = bx + 62;
+        }
+
+        ctx.fillStyle = fg;
+        ctx.font = '700 14.5px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(title, tx, my + 24, bw - (isPdf ? 145 : 100));
+
+        if (body) {
+          ctx.font = '500 13.5px Inter, sans-serif';
+          ctx.globalAlpha *= 0.92;
+          drawLeftWrappedLines(ctx, body, tx, my + 47, bw - (isPdf ? 80 : 36), 19, 2);
+        }
+
+        if (badgeTxt) {
+          ctx.textAlign = 'right';
+          ctx.fillStyle = badgeCol;
+          ctx.font = '800 12px "JetBrains Mono", monospace';
+          ctx.fillText(badgeTxt, bx + bw - 14, my + 23);
+        }
+        ctx.textAlign = 'right';
+        ctx.fillStyle = isOut ? 'rgba(255,255,255,0.65)' : 'rgba(15,23,42,0.45)';
+        ctx.font = '600 10.5px "JetBrains Mono", monospace';
+        ctx.fillText(`${time}${isOut ? ' ✓✓' : ''}`, bx + bw - 14, my + bh - 12);
+
+        ctx.restore();
+        my += bh + 10;
+      };
+
+      drawChatMsg(true, {
+        isPdf: true, pdfGood: false,
+        title: isEn ? 'Resume_Canva_old.pdf' : 'Resume_Canva.pdf',
+        body: isEn ? '248 KB · Sent application' : '248 KB · Application sent',
+        bg: '#4f46e5', fg: '#ffffff', badgeTxt: `${scenario.startScore}% ATS`, badgeCol: '#fda4af', time: '14:10', animP: clamp01(p * 14),
+      });
+
+      if (p >= 0.08) {
+        drawChatMsg(false, {
+          title: isEn ? '🤖 ATS Auto-Reply' : '🤖 ATS Auto-Reply',
+          body: isEn ? 'Rejected: layout & key skills missing.' : 'Rejected: missing skills and metrics.',
+          bg: '#fff1f2', fg: '#9f1239', badgeTxt: 'REJECT', badgeCol: '#e11d48', time: '14:13', animP: clamp01((p - 0.08) * 12),
+        });
+      }
+
+      if (p >= 0.20) {
+        const aiT = clamp01((p - 0.20) / 0.30);
+        const cardH = 148;
+        drawGlassCard(ctx, chatX + 16, my, chatW - 32, cardH, 20, {
+          topColor: '#131b2e',
+          bottomColor: '#0b101d',
+          borderColor: hexToRgba(accent, 0.75),
+          borderWidth: 1.8,
+          shadowColor: hexToRgba(accent, 0.22),
+          shadowBlur: 20,
+        });
+        ctx.fillStyle = accent;
+        ctx.font = '800 13px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.fillText(`⚡ ${config.serviceName.toUpperCase()} COPILOT`, chatX + 34, my + 26);
+        ctx.textAlign = 'right';
+        ctx.fillText(`${scenario.startScore}% → ${scenario.endScore}%`, chatX + chatW - 34, my + 26);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '600 13.5px Inter, sans-serif';
+        ctx.fillText(`✓ ${scenario.strongBullet}`, chatX + 34, my + 57, chatW - 68);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillText(isEn ? `✓ Keywords: ${scenario.keywords.slice(0, 4).join(', ')}` : `✓ Keywords: ${scenario.keywords.slice(0, 4).join(', ')}`, chatX + 34, my + 84, chatW - 68);
+        ctx.fillStyle = '#fda4af';
+        ctx.fillText(`🚩 ${scenario.redFlag}`, chatX + 34, my + 111, chatW - 68);
+
+        fillRoundRect(ctx, chatX + 34, my + 129, chatW - 68, 5, 2.5, 'rgba(255,255,255,0.1)');
+        fillRoundRect(ctx, chatX + 34, my + 129, (chatW - 68) * aiT, 5, 2.5, accent);
+        my += cardH + 10;
+      }
+
+      if (p >= 0.56) {
+        drawChatMsg(true, {
+          isPdf: true, pdfGood: true,
+          title: isEn ? 'Resume_ATS_96.pdf + Letter' : 'Resume_ATS_96.pdf + Letter',
+          body: isEn ? '1-Col PDF + 10s AI cover letter' : '1-Col PDF + 10s AI cover letter',
+          bg: '#0f172a', fg: '#ffffff', badgeTxt: `${scenario.endScore}% ATS`, badgeCol: accent, time: '14:15', animP: clamp01((p - 0.56) * 10),
+        });
+      }
+
+      if (p >= 0.66) {
+        drawChatMsg(false, {
+          title: isEn ? 'HR Lead · Approved!' : 'HR Lead · Approved!',
+          body: isEn ? `Great match! Offer at ${scenario.salaryAfter} (+${scenario.boostPct}%) 🎉` : `Great match! Offer at ${scenario.salaryAfter} (+${scenario.boostPct}%) 🎉`,
+          bg: '#ecfdf5', fg: '#065f46', badgeTxt: 'OFFER', badgeCol: '#059669', time: '14:16', animP: clamp01((p - 0.66) * 10),
+        });
+      }
+
+      // Bottom iOS Composer Bar
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(chatX, chatY + chatH - 56, chatW, 56);
+      ctx.fillStyle = 'rgba(15,23,42,0.08)';
+      ctx.fillRect(chatX, chatY + chatH - 56, chatW, 1);
+      fillRoundRect(ctx, chatX + 18, chatY + chatH - 44, chatW - 82, 34, 17, '#ffffff', 'rgba(15,23,42,0.12)', 1);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 13.5px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(isEn ? 'Message...' : 'Message...', chatX + 34, chatY + chatH - 27);
+      fillRoundRect(ctx, chatX + chatW - 52, chatY + chatH - 44, 34, 34, 17, '#3b82f6');
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 15px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('↑', chatX + chatW - 35, chatY + chatH - 26);
+
+      ctx.restore();
+
+      if (p >= 0.82) {
+        const cards = isEn
+          ? [
+              { company: scenario.companies[0], icon: '✓', dotColor: '#059669', title: 'ATS Score Fixed', sub: `From ${scenario.startScore}% to ${scenario.endScore}%`, right: 'PASSED', badgeColor: '#059669' },
+              { icon: '💬', dotColor: '#4f46e5', title: '10s AI Cover Letter', sub: 'Personalized for HR Lead', right: 'INVITED', badgeColor: '#4f46e5' },
+              { icon: '$', dotColor: '#d97706', title: 'Salary Script Worked', sub: `Up from ${scenario.salaryBefore}`, right: scenario.salaryAfter, badgeColor: '#d97706' },
+            ]
+          : [
+              { company: scenario.companies[0], icon: '✓', dotColor: '#059669', title: 'ATS Score Fixed', sub: `From ${scenario.startScore}% to ${scenario.endScore}%`, right: 'PASSED', badgeColor: '#059669' },
+              { icon: '💬', dotColor: '#4f46e5', title: '10s AI Cover Letter', sub: 'Personalized for HR Lead', right: 'INVITED', badgeColor: '#4f46e5' },
+              { icon: '$', dotColor: '#d97706', title: 'Salary Script Worked', sub: `Up from ${scenario.salaryBefore}`, right: scenario.salaryAfter, badgeColor: '#d97706' },
+            ];
+        drawFinalOfferCTAOverlay(ctx, p, true, bounds, config.serviceName, `${scenario.salaryBefore} → ${scenario.salaryAfter}`, cards);
+      }
+    }
+
+    // =========================================================================
+    // 7. FORMAT 3: KANBAN COMMAND CENTER (PRO WORKSPACE + FLYING CARDS)
+    // =========================================================================
+    function renderFormatKanbanFlow(ctx, p, bounds) {
+      const accent = config.accentHex;
+      const isEn = config.videoLang === 'en';
+      const { topHookY, hookH, stageTop, stageH } = bounds;
+
+      drawAmbientBackdrop(ctx, p, false, accent);
+      drawTopHookBanner(ctx, false, topHookY, hookH);
+
+      if (p < 0.18) {
+        const t = clamp01(p / 0.18);
+        const boxY = stageTop + 14;
+        drawGlassCard(ctx, 36, boxY, VIRTUAL_W - 72, stageH - 22, 26, {
+          topColor: 'rgba(20, 14, 28, 0.94)',
+          bottomColor: 'rgba(11, 13, 22, 0.97)',
+          borderColor: 'rgba(244,63,94,0.42)',
+        });
+        ctx.fillStyle = '#fb7185';
+        ctx.font = '800 14.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(isEn ? 'WITHOUT SYSTEM · 50 APPLICATIONS LOST' : 'WITHOUT SYSTEM · 50 APPLICATIONS LOST', VIRTUAL_W / 2, boxY + 38);
+
+        const chaosItems = isEn
+          ? [
+              { co: scenario.companies[0], st: 'Ghosted 14 days', tag: 'NO FOLLOW-UP' },
+              { co: scenario.companies[1], st: 'Auto-rejected 3 min', tag: `${scenario.startScore}% ATS` },
+              { co: scenario.companies[2], st: 'Forgot HR contact', tag: 'EXCEL CHAOS' },
+              { co: scenario.companies[3] || 'Startup', st: 'Hidden overtime trap', tag: 'RED FLAG' },
+            ]
+          : [
+              { co: scenario.companies[0], st: 'Ghosted 14 days', tag: 'NO FOLLOW-UP' },
+              { co: scenario.companies[1], st: 'Auto-rejected 3 min', tag: `${scenario.startScore}% ATS` },
+              { co: scenario.companies[2], st: 'Forgot HR contact', tag: 'EXCEL CHAOS' },
+              { co: scenario.companies[3] || 'Startup', st: 'Hidden overtime trap', tag: 'RED FLAG' },
+            ];
+        chaosItems.forEach((it, idx) => {
+          const cy = boxY + 76 + idx * 100;
+          const rot = (idx % 2 === 0 ? -1 : 1) * 0.015 * (1 - t * 0.35);
+          ctx.save();
+          ctx.translate(VIRTUAL_W / 2, cy + 40);
+          ctx.rotate(rot);
+          drawGlassCard(ctx, -290, -40, 580, 84, 18, {
+            topColor: 'rgba(28, 22, 38, 0.94)',
+            bottomColor: 'rgba(17, 15, 26, 0.96)',
+            borderColor: 'rgba(244,63,94,0.35)',
+            shadowBlur: 18,
+          });
+          drawCompanyMonogram(ctx, -252, 2, 42, it.co);
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '800 17.5px Inter, sans-serif';
+          ctx.fillText(it.co, -216, -10, 290);
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = '600 13.5px Inter, sans-serif';
+          ctx.fillText(it.st, -216, 15, 290);
+          fillRoundRect(ctx, 112, -16, 158, 32, 10, 'rgba(244,63,94,0.16)', 'rgba(244,63,94,0.4)', 1);
+          ctx.fillStyle = '#fb7185';
+          ctx.font = '800 12px "JetBrains Mono", monospace';
+          ctx.textAlign = 'center';
+          ctx.fillText(it.tag, 191, 1);
+          ctx.restore();
+        });
+
+        fillRoundRect(ctx, 110, boxY + stageH - 96, VIRTUAL_W - 220, 44, 22, hexToRgba(accent, 0.18), hexToRgba(accent, 0.55), 1.4);
+        ctx.fillStyle = accent;
+        ctx.font = '800 14px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(isEn ? 'MOVING TO LAUNCHPAD KANBAN →' : 'MOVING TO LAUNCHPAD KANBAN →', VIRTUAL_W / 2, boxY + stageH - 73);
+        return;
+      }
+
+      // SCENES 2 & 3 (0.18 - 0.82): Command Center Kanban Workspace
+      const u = clamp01((p - 0.18) / 0.64);
+      const colNames = isEn
+        ? [{ title: '1. ATS FIX', col: '#f43f5e' }, { title: '2. INTERVIEW', col: '#38bdf8' }, { title: '3. OFFER 🎉', col: accent }]
+        : [{ title: '1. ATS FIX', col: '#f43f5e' }, { title: '2. INTERVIEW', col: '#38bdf8' }, { title: '3. OFFER 🎉', col: accent }];
+      const colW = (VIRTUAL_W - 72 - 20) / 3;
+      const boardY = stageTop;
+      const boardH = stageH - 148;
+
+      colNames.forEach((cn, ci) => {
+        const cx = 36 + ci * (colW + 10);
+        const isOfferCol = ci === 2;
+        drawGlassCard(ctx, cx, boardY, colW, boardH, 20, {
+          topColor: isOfferCol ? 'rgba(10, 32, 24, 0.92)' : 'rgba(15, 20, 34, 0.92)',
+          bottomColor: isOfferCol ? 'rgba(7, 20, 16, 0.95)' : 'rgba(10, 14, 24, 0.95)',
+          borderColor: isOfferCol ? hexToRgba(accent, 0.5) : 'rgba(255,255,255,0.09)',
+          shadowBlur: 16,
+        });
+        fillRoundRect(ctx, cx + 16, boardY + 12, colW - 32, 3.5, 2, cn.col);
+        ctx.fillStyle = isOfferCol ? accent : '#cbd5e1';
+        ctx.font = '800 12px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(cn.title, cx + colW / 2, boardY + 34);
+      });
+
+      const cards = [
+        { co: scenario.companies[0], startU: 0.04, endU: 0.70, targetCol: 2, sal: scenario.salaryAfter },
+        { co: scenario.companies[1], startU: 0.16, endU: 0.78, targetCol: 2, sal: scenario.salaryAfter },
+        { co: scenario.companies[2], startU: 0.28, endU: 0.64, targetCol: 1, sal: isEn ? 'Tech Call' : 'Tech Call' },
+      ];
+
+      cards.forEach((cd, idx) => {
+        const progress = easeOutCubic(clamp01((u - cd.startU) / (cd.endU - cd.startU)));
+        const curColFloat = progress * cd.targetCol;
+        const cardX = 44 + curColFloat * (colW + 10);
+        const cardY = boardY + 56 + idx * 116;
+        const cardW = colW - 16;
+        const cardH = 102;
+        const scoreNow = Math.round(scenario.startScore + (scenario.endScore - scenario.startScore) * Math.min(1, progress * 1.4));
+        const passed = scoreNow >= 75;
+
+        // Motion trail behind moving card
+        if (progress > 0.05 && progress < 0.96) {
+          const trailGrad = ctx.createLinearGradient(cardX - 42, 0, cardX, 0);
+          trailGrad.addColorStop(0, hexToRgba(accent, 0));
+          trailGrad.addColorStop(1, hexToRgba(accent, 0.22));
+          ctx.fillStyle = trailGrad;
+          ctx.fillRect(Math.max(44, cardX - 42), cardY + 14, Math.min(42, cardX - 44), cardH - 28);
+        }
+
+        drawGlassCard(ctx, cardX, cardY, cardW, cardH, 16, {
+          topColor: 'rgba(26, 35, 58, 0.97)',
+          bottomColor: 'rgba(15, 20, 35, 0.98)',
+          borderColor: passed ? hexToRgba(accent, 0.65) : 'rgba(251,113,133,0.48)',
+          borderWidth: 1.6,
+          shadowColor: passed ? hexToRgba(accent, 0.22) : 'rgba(0,0,0,0.4)',
+          shadowBlur: 18,
+        });
+
+        drawCompanyMonogram(ctx, cardX + 26, cardY + 26, 26, cd.co);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 15px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(cd.co, cardX + 46, cardY + 27, cardW - 58);
+
+        fillRoundRect(ctx, cardX + 12, cardY + 47, 74, 22, 8,
+          passed ? 'rgba(0,255,136,0.16)' : 'rgba(244,63,94,0.16)');
+        ctx.fillStyle = passed ? accent : '#fb7185';
+        ctx.font = '800 11.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`${scoreNow}% ATS`, cardX + 49, cardY + 59);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = progress > 0.85 ? accent : '#94a3b8';
+        ctx.font = '700 12px "JetBrains Mono", monospace';
+        ctx.fillText(progress > 0.85 ? `✓ ${cd.sal}` : (isEn ? 'AI Letter ✓' : 'AI Letter ✓'), cardX + 12, cardY + 86, cardW - 24);
+      });
+
+      // Bottom Copilot Dock (2 Glass Widgets side-by-side)
+      const btmY = boardY + boardH + 14;
+      const btmH = 132;
+      const wHalf = (VIRTUAL_W - 72 - 12) / 2;
+
+      drawGlassCard(ctx, 36, btmY, wHalf, btmH, 20, {
+        topColor: 'rgba(18, 26, 44, 0.95)',
+        bottomColor: 'rgba(11, 16, 28, 0.97)',
+        borderColor: 'rgba(56, 189, 248, 0.4)',
+      });
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '800 12px "JetBrains Mono", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(isEn ? '⏰ AUTO FOLLOW-UP' : '⏰ AUTO FOLLOW-UP', 54, btmY + 28);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 16px Inter, sans-serif';
+      drawLeftWrappedLines(ctx, isEn ? `Pinged ${scenario.companies[0]} Day 7 → Booked!` : `Pinged ${scenario.companies[0]} Day 7 → Booked!`, 54, btmY + 58, wHalf - 34, 22, 2);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 11.5px "JetBrains Mono", monospace';
+      ctx.fillText(isEn ? '🚩 0 toxic offers' : '🚩 0 toxic offers', 54, btmY + 108);
+
+      drawGlassCard(ctx, 36 + wHalf + 12, btmY, wHalf, btmH, 20, {
+        topColor: 'rgba(13, 30, 26, 0.95)',
+        bottomColor: 'rgba(8, 18, 16, 0.97)',
+        borderColor: hexToRgba(accent, 0.5),
+      });
+      ctx.fillStyle = accent;
+      ctx.font = '800 12px "JetBrains Mono", monospace';
+      ctx.fillText(isEn ? '💰 SALARY AI SCRIPT' : '💰 SALARY AI SCRIPT', 36 + wHalf + 30, btmY + 28);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 22px "JetBrains Mono", monospace';
+      ctx.fillText(scenario.salaryAfter, 36 + wHalf + 30, btmY + 64, wHalf - 36);
+      ctx.fillStyle = accent;
+      ctx.font = '700 13px "JetBrains Mono", monospace';
+      ctx.fillText(`${scenario.salaryBefore} → +${scenario.boostPct}%`, 36 + wHalf + 30, btmY + 98, wHalf - 36);
+
+      if (p >= 0.82) {
+        const cards = isEn
+          ? [
+              { company: scenario.companies[0], icon: '📋', dotColor: '#6366f1', title: 'Kanban Pipeline', sub: `${scenario.companies.slice(0, 3).join(', ')}`, right: '3 INTERVIEWS', badgeColor: '#818cf8' },
+              { icon: '✓', dotColor: accent, title: 'ATS + Follow-Up', sub: `Score ${scenario.startScore}% → ${scenario.endScore}%`, right: 'NO GHOSTING' },
+              { company: scenario.companies[1], icon: '$', dotColor: '#fbbf24', title: 'Offer Boost', sub: `From ${scenario.salaryBefore}`, right: scenario.salaryAfter, badgeColor: '#fbbf24' },
+            ]
+          : [
+              { company: scenario.companies[0], icon: '📋', dotColor: '#6366f1', title: 'Kanban Pipeline', sub: `${scenario.companies.slice(0, 3).join(', ')}`, right: '3 INTERVIEWS', badgeColor: '#818cf8' },
+              { icon: '✓', dotColor: accent, title: 'ATS + Follow-Up', sub: `Score ${scenario.startScore}% → ${scenario.endScore}%`, right: 'NO GHOSTING' },
+              { company: scenario.companies[1], icon: '$', dotColor: '#fbbf24', title: 'Offer Boost', sub: `From ${scenario.salaryBefore}`, right: scenario.salaryAfter, badgeColor: '#fbbf24' },
+            ];
+        drawFinalOfferCTAOverlay(ctx, p, false, bounds, config.serviceName, `${scenario.salaryBefore} → ${scenario.salaryAfter}`, cards);
+      }
+    }
+
+    // =========================================================================
+    // 8. MASTER RENDERER
+    // =========================================================================
+    function renderFrame(p) {
+      const canvas = document.getElementById('adCanvas');
+      const ctx = canvas.getContext('2d');
+      const scale = canvas.width / VIRTUAL_W;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+
+      const bounds = getStageBounds();
+      const isLight = config.format === 'hrChat';
+
+      if (config.format === 'atsXray') renderFormatAtsXray(ctx, p, bounds);
+      else if (config.format === 'hrChat') renderFormatHrChat(ctx, p, bounds);
+      else renderFormatKanbanFlow(ctx, p, bounds);
+
+      drawWatermark(ctx, isLight && p < 0.82);
+      drawPhoneStatusBar(ctx, p, isLight && p < 0.82);
+      drawSubtitlePill(ctx, p, isLight && p < 0.82, bounds.subY);
+      drawPromoBadge(ctx, isLight && p < 0.82);
+    }
+
+    // =========================================================================
+    // 9. PLAYBACK & UI SYNC
+    // =========================================================================
+    function updateTimelineUI() {
+      const curSec = playback.progress * config.durationSec;
+      document.getElementById('timeCounterLabel').textContent =
+        `${curSec.toFixed(1).padStart(4, '0')}s / ${config.durationSec.toFixed(1)}s`;
+      document.getElementById('timelineScrubber').value = Math.round(playback.progress * 1000);
+
+      const info = getSceneInfo(playback.progress);
+      document.getElementById('activeSceneBadge').textContent = info.short;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`marker-${i}`);
+        btn.className = i === info.idx
+          ? 'h-8 px-2 rounded-xl border border-[#00ff88]/55 bg-[#00ff88]/15 text-[#00ff88] text-[11px] font-extrabold text-center truncate transition-all'
+          : 'h-8 px-2 rounded-xl border border-[#242e45] bg-[#0f1420] hover:bg-[#171f31] text-slate-300 text-[11px] font-semibold text-center truncate transition-all';
+      }
+      document.getElementById('playIcon').textContent = playback.playing ? '❚❚' : '▶';
+      document.getElementById('playLabel').textContent = playback.playing ? 'Pause' : 'Play';
+    }
+
+    function animationLoop(ts) {
+      if (!playback.isExporting) {
+        if (!playback.lastFrameTs) playback.lastFrameTs = ts;
+        const dt = Math.min(0.1, (ts - playback.lastFrameTs) / 1000);
+        playback.lastFrameTs = ts;
+        if (playback.playing) {
+          playback.progress += dt / config.durationSec;
+          if (playback.progress >= 1.0) {
+            playback.progress = 0.0;
+            syncAudioCursorToProgress(0);
+          }
+          processAudioTriggers(playback.progress);
+        }
+        renderFrame(playback.progress);
+        updateTimelineUI();
+      }
+      requestAnimationFrame(animationLoop);
+    }
+
+    function togglePlayback() {
+      if (playback.isExporting) return;
+      audioEngine.ensureInit();
+      playback.playing = !playback.playing;
+      playback.lastFrameTs = performance.now();
+      if (playback.playing) syncAudioCursorToProgress(playback.progress);
+      updateTimelineUI();
+    }
+
+    function restartPlayback() {
+      if (playback.isExporting) return;
+      audioEngine.ensureInit();
+      playback.progress = 0;
+      playback.playing = true;
+      playback.lastFrameTs = performance.now();
+      syncAudioCursorToProgress(0);
+      renderFrame(0);
+      updateTimelineUI();
+    }
+
+    function onScrubInput(val) {
+      if (playback.isExporting) return;
+      playback.progress = clamp01(Number(val) / 1000);
+      syncAudioCursorToProgress(playback.progress);
+      renderFrame(playback.progress);
+      updateTimelineUI();
+    }
+
+    function jumpToScene(p) {
+      if (playback.isExporting) return;
+      audioEngine.ensureInit();
+      playback.progress = clamp01(p);
+      syncAudioCursorToProgress(playback.progress);
+      renderFrame(playback.progress);
+      updateTimelineUI();
+    }
+
+    function switchTab(tabId) {
+      activeTab = tabId;
+      closeAllDropdowns();
+      ['format', 'case', 'texts', 'audio'].forEach((id) => {
+        const panel = document.getElementById(`tabPanel-${id}`);
+        const btn = document.getElementById(`tabBtn-${id}`);
+        const isAct = id === tabId;
+        panel.classList.toggle('hidden', !isAct);
+        btn.className = isAct
+          ? 'tab-nav-btn h-10 rounded-xl px-1 text-[11px] font-extrabold bg-[#1c263a] text-white border border-[#00ff88]/55 shadow-sm flex flex-col items-center justify-center leading-tight transition-all text-center'
+          : 'tab-nav-btn h-10 rounded-xl px-1 text-[11px] font-semibold text-slate-400 hover:text-white hover:bg-white/[0.04] border border-transparent flex flex-col items-center justify-center leading-tight transition-all text-center';
+      });
+    }
+
+    function closeAllDropdowns() {
+      document.querySelectorAll('.custom-dd.is-open').forEach((dd) => {
+        dd.classList.remove('is-open');
+        const svg = dd.querySelector('svg');
+        if (svg) svg.style.transform = '';
+      });
+    }
+
+    function toggleDropdown(id, ev) {
+      if (ev) ev.stopPropagation();
+      const dd = document.getElementById(id);
+      const wasOpen = dd.classList.contains('is-open');
+      closeAllDropdowns();
+      if (!wasOpen) {
+        dd.classList.add('is-open');
+        const svg = dd.querySelector('svg');
+        if (svg) svg.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    function buildAccentSwatches() {
+      document.getElementById('accentSwatches').innerHTML = ACCENT_PALETTE.map((a) => `
+        <button type="button" id="accBtn-${a.id}" onclick="setAccent('${a.id}')" title="${escapeHtml(a.name)}"
+                class="h-10 rounded-xl border-2 flex items-center justify-center transition-all cursor-pointer">
+          <span style="background:${a.hex}" class="w-5 h-5 rounded-full shadow-md"></span>
+        </button>
+      `).join('');
+    }
+
+    function buildRolePresetGrid() {
+      const grid = document.getElementById('rolePresetsGrid');
+      if (!grid) return;
+      grid.innerHTML = Object.entries(ROLE_PRESETS).map(([key, pr]) => `
+        <button type="button" id="presetBtn-${key}" onclick="applyRolePreset('${key}')" class="radio-card py-2 px-2">
+          <div class="text-[11px] font-extrabold text-white leading-tight truncate">${escapeHtml(pr.label)}</div>
+          <div style="color:${pr.badgeColor || '#00ff88'}" class="text-[9.5px] font-mono-num font-bold truncate">${escapeHtml(pr.salaryBadge)}</div>
+        </button>
+      `).join('');
+    }
+
+    function syncAllUI() {
+      document.documentElement.style.setProperty('--accent', config.accentHex);
+
+      ['atsXray', 'hrChat', 'kanbanFlow'].forEach((fmt) => {
+        document.getElementById(`formatCard-${fmt}`).classList.toggle('is-active', config.format === fmt);
+      });
+      document.getElementById('lblActiveFormat').textContent = FORMAT_LABELS[config.format];
+
+      const acc = getAccentObj();
+      document.getElementById('lblAccentName').textContent = acc.name;
+      ACCENT_PALETTE.forEach((a) => {
+        const el = document.getElementById(`accBtn-${a.id}`);
+        if (el) el.className = `h-10 rounded-xl border-2 flex items-center justify-center transition-all cursor-pointer ${a.id === config.accentId ? 'border-white bg-[#1c2438] scale-[1.03]' : 'border-[#212a3d] bg-[#0a0d14] hover:border-[#3c4c6e]'}`;
+      });
+
+      [720, 1080].forEach((rw) => document.getElementById(`resBtn-${rw}`).classList.toggle('is-active', config.width === rw));
+      [30, 60].forEach((f) => document.getElementById(`fpsBtn-${f}`).classList.toggle('is-active', config.fps === f));
+      [12, 15, 20, 25].forEach((d) => document.getElementById(`durBtn-${d}`).classList.toggle('is-active', config.durationSec === d));
+      ['standard', 'high'].forEach((q) => document.getElementById(`qualBtn-${q}`).classList.toggle('is-active', config.quality === q));
+      document.getElementById('lblBitrateMbps').textContent = config.quality === 'high' ? '8.5 Mbps' : '4.5 Mbps';
+
+      document.getElementById('ddBadgePosLabel').textContent = BADGE_POS_LABELS[config.badgePosition];
+      document.querySelectorAll('#ddBadgePos .custom-dd-option').forEach((opt) => {
+        const sel = opt.dataset.val === config.badgePosition;
+        opt.classList.toggle('is-selected', sel);
+        opt.querySelector('.dd-check').classList.toggle('hidden', !sel);
+      });
+
+      document.getElementById('ddSoundProfileLabel').textContent = SOUND_PROFILE_LABELS[config.soundProfile];
+      document.querySelectorAll('#ddSoundProfile .custom-dd-option').forEach((opt) => {
+        const sel = opt.dataset.val === config.soundProfile;
+        opt.classList.toggle('is-selected', sel);
+        opt.querySelector('.dd-check').classList.toggle('hidden', !sel);
+      });
+
+      Object.keys(ROLE_PRESETS).forEach((pr) => {
+        const el = document.getElementById(`presetBtn-${pr}`);
+        if (el) el.classList.toggle('is-active', config.activePreset === pr);
+      });
+      ['ru', 'en'].forEach((lg) => { const el = document.getElementById(`vidLangBtn-${lg}`); if (el) el.classList.toggle('is-active', config.videoLang === lg); });
+
+      const syncVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && document.activeElement !== el) el.value = String(val);
+      };
+      syncVal('inpStartScore', config.startScore);
+      syncVal('inpEndScore', config.endScore);
+      syncVal('inpSalaryBefore', config.salaryBefore);
+      syncVal('inpSalaryAfter', config.salaryAfter);
+      syncVal('inpWeakBullet', config.weakBullet);
+      syncVal('inpStrongBullet', config.strongBullet);
+      syncVal('inpCompanies', config.companiesRaw);
+      syncVal('inpKeywords', config.keywordsRaw);
+
+      document.getElementById('calcSummaryBadge').textContent = `${scenario.startScore}% → ${scenario.endScore}% · +${scenario.boostPct}%`;
+      document.getElementById('exportMultChip').textContent = `${scenario.startScore}→${scenario.endScore}%`;
+
+      const syncCountInput = (id, val, cntId, max) => {
+        const el = document.getElementById(id);
+        if (el && document.activeElement !== el) el.value = val;
+        if (cntId) document.getElementById(cntId).textContent = `${val.length}/${max}`;
+      };
+      syncCountInput('inpHook', config.hook, 'cntHook', 64);
+      syncCountInput('inpServiceName', config.serviceName, 'cntServiceName', 28);
+      syncCountInput('inpCta', config.cta, 'cntCta', 52);
+      syncCountInput('inpHandle', config.handle, 'cntHandle', 28);
+
+      document.getElementById('tglPromoBadge').setAttribute('aria-checked', String(config.showPromoBadge));
+      document.getElementById('tglSubtitles').setAttribute('aria-checked', String(config.showSubtitles));
+      document.getElementById('tglWatermark').setAttribute('aria-checked', String(config.showWatermark));
+      document.getElementById('tglSound').setAttribute('aria-checked', String(config.soundEnabled));
+      const tglFeed = document.getElementById('tglFeedGuide');
+      if (tglFeed) tglFeed.setAttribute('aria-checked', String(config.showFeedGuide));
+      const guideRow = document.getElementById('feed45GuideRow');
+      if (guideRow) guideRow.classList.toggle('hidden', config.badgePosition !== 'feed45');
+      const guideEl = document.getElementById('feed45GuideOverlay');
+      if (guideEl) guideEl.classList.toggle('hidden', !(config.badgePosition === 'feed45' && config.showFeedGuide && !playback.isExporting));
+
+      document.getElementById('rngVolume').value = String(config.volume);
+      document.getElementById('lblVolumePct').textContent = `${config.volume}%`;
+
+      const sfxTxt = audioEngine.isSoundActive() ? `SFX ${config.volume}%` : 'No sound';
+      document.getElementById('headerSummaryPill').textContent =
+        `${FORMAT_LABELS[config.format]} · ${config.width}×${config.height} · ${config.fps} FPS · ${config.durationSec}s`;
+      document.getElementById('exportConfigMeta').textContent =
+        `${config.width}×${config.height} · ${config.fps} FPS · ${config.durationSec}s · ${sfxTxt}`;
+    }
+
+    function rebuildAndRedraw() {
+      scenario = buildScenario();
+      syncAllUI();
+      refreshAutoPostCopy(false);
+      renderFrame(playback.progress);
+      updateTimelineUI();
+    }
+
+    function setFormat(fmt) { if (!playback.isExporting) { config.format = fmt; syncAllUI(); renderFrame(playback.progress); } }
+    function setAccent(accentId) {
+      const found = ACCENT_PALETTE.find((a) => a.id === accentId);
+      if (!found) return;
+      config.accentId = found.id;
+      config.accentHex = found.hex;
+      syncAllUI();
+      renderFrame(playback.progress);
+    }
+    function setResolution(w, h) {
+      if (playback.isExporting) return;
+      config.width = w; config.height = h;
+      const canvas = document.getElementById('adCanvas');
+      canvas.width = w; canvas.height = h;
+      syncAllUI(); renderFrame(playback.progress);
+    }
+    function setFps(fps) { if (!playback.isExporting) { config.fps = fps; syncAllUI(); } }
+    function setDuration(sec) { if (!playback.isExporting) { config.durationSec = sec; syncAllUI(); updateTimelineUI(); } }
+    function selectBadgePosition(pos) { config.badgePosition = pos; closeAllDropdowns(); syncAllUI(); renderFrame(playback.progress); }
+
+    function setVideoLang(lg) {
+      if (playback.isExporting) return;
+      config.videoLang = lg;
+      const pr = ROLE_PRESETS[config.activePreset] || ROLE_PRESETS.it;
+      config.hook = lg === 'en' ? pr.hookEn : pr.hookRu;
+      config.weakBullet = lg === 'en' ? pr.weakBulletEn : pr.weakBullet;
+      config.strongBullet = lg === 'en' ? pr.strongBulletEn : pr.strongBullet;
+      config.cta = lg === 'en' ? 'Free ATS Resume X-Ray — link in bio ↓' : 'Check your resume free — link in bio ↓';
+      postCopy.lang = lg;
+      postCopy.manualCaption = false;
+      postCopy.manualHashtags = false;
+      rebuildAndRedraw();
+    }
+
+    function applyRolePreset(key) {
+      const p = ROLE_PRESETS[key];
+      if (!p) return;
+      config.activePreset = key;
+      config.candidateName = p.candidateName;
+      config.startScore = p.startScore;
+      config.endScore = p.endScore;
+      config.salaryBefore = p.salaryBefore;
+      config.salaryAfter = p.salaryAfter;
+      config.salaryBoostPct = p.salaryBoostPct;
+      config.weakBullet = config.videoLang === 'en' ? p.weakBulletEn : p.weakBullet;
+      config.strongBullet = config.videoLang === 'en' ? p.strongBulletEn : p.strongBullet;
+      config.companiesRaw = p.companies;
+      config.keywordsRaw = p.keywords;
+      config.redFlagText = p.redFlag;
+      config.hook = config.videoLang === 'en' ? p.hookEn : p.hookRu;
+      rebuildAndRedraw();
+      showToast(`Applied case "${p.label}"`, 'info');
+    }
+
+    function onCaseNumberChange() {
+      config.activePreset = null;
+      config.startScore = Math.round(parseSafeNum(document.getElementById('inpStartScore').value, 38, 15, 70));
+      config.endScore = Math.round(parseSafeNum(document.getElementById('inpEndScore').value, 96, 75, 99));
+      rebuildAndRedraw();
+    }
+
+    function onCaseTextChange() {
+      config.activePreset = null;
+      config.salaryBefore = document.getElementById('inpSalaryBefore').value;
+      config.salaryAfter = document.getElementById('inpSalaryAfter').value;
+      config.weakBullet = document.getElementById('inpWeakBullet').value;
+      config.strongBullet = document.getElementById('inpStrongBullet').value;
+      config.companiesRaw = document.getElementById('inpCompanies').value;
+      config.keywordsRaw = document.getElementById('inpKeywords').value;
+      rebuildAndRedraw();
+    }
+
+    function appendKeyword(kw) {
+      const cur = parseList(config.keywordsRaw, []);
+      if (!cur.includes(kw)) {
+        cur.push(kw);
+        config.keywordsRaw = cur.join(', ');
+        document.getElementById('inpKeywords').value = config.keywordsRaw;
+        rebuildAndRedraw();
+      }
+    }
+
+    function onTextChange() {
+      config.hook = document.getElementById('inpHook').value;
+      config.serviceName = document.getElementById('inpServiceName').value || 'LaunchPad AI';
+      config.cta = document.getElementById('inpCta').value || 'Link in bio ↓';
+      config.handle = document.getElementById('inpHandle').value;
+      syncAllUI();
+      refreshAutoPostCopy(false);
+      renderFrame(playback.progress);
+    }
+
+    function applyTextHint(inputId, text) { document.getElementById(inputId).value = text; onTextChange(); }
+
+    function toggleBoolean(prop, btnId) {
+      config[prop] = !config[prop];
+      if (prop === 'soundEnabled' && config.soundEnabled) audioEngine.ensureInit();
+      document.getElementById(btnId).setAttribute('aria-checked', String(config[prop]));
+      syncAllUI();
+      renderFrame(playback.progress);
+    }
+
+    function onVolumeChange(val) { config.volume = Math.round(parseSafeNum(val, 75, 0, 100)); syncAllUI(); }
+    function selectSoundProfile(profile) {
+      config.soundProfile = profile;
+      config.soundEnabled = profile !== 'silent';
+      if (config.soundEnabled) audioEngine.ensureInit();
+      closeAllDropdowns();
+      syncAllUI();
+      if (profile !== 'silent') audioEngine.playStepCue(2);
+    }
+    function setQuality(q) { if (!playback.isExporting) { config.quality = q; syncAllUI(); } }
+
+    function randomizeCreative(withToast = true) {
+      if (playback.isExporting) return;
+      const formats = ['atsXray', 'hrChat', 'kanbanFlow'];
+      const presets = Object.keys(ROLE_PRESETS);
+      const fmt = formats[Math.floor(Math.random() * formats.length)];
+      const prKey = presets[Math.floor(Math.random() * presets.length)];
+      const acc = ACCENT_PALETTE[Math.floor(Math.random() * ACCENT_PALETTE.length)];
+      config.format = fmt;
+      config.accentId = acc.id;
+      config.accentHex = acc.hex;
+      applyRolePreset(prKey);
+      const hooks = config.videoLang === 'en' ? RANDOM_HOOKS_EN : RANDOM_HOOKS_RU;
+      config.hook = hooks[Math.floor(Math.random() * hooks.length)];
+      const angles = ['viral', 'breakdown', 'short', 'offer'];
+      postCopy.angle = angles[Math.floor(Math.random() * angles.length)];
+      postCopy.variantIdx = Math.floor(Math.random() * 10);
+      postCopy.hashtagSeed = Math.floor(1000 + Math.random() * 999999);
+      postCopy.manualCaption = false;
+      postCopy.manualHashtags = false;
+      rebuildAndRedraw();
+      if (withToast) showToast(`Format: ${FORMAT_LABELS[fmt]} (${ROLE_PRESETS[prKey].label})`, 'info');
+    }
+
+    function resetToDefaults() {
+      if (playback.isExporting) return;
+      config = getDefaultConfig();
+      postCopy.lang = 'en';
+      postCopy.platform = 'tiktok';
+      postCopy.angle = 'viral';
+      postCopy.variantIdx = 0;
+      postCopy.hashtagSeed = 303;
+      postCopy.manualCaption = false;
+      postCopy.manualHashtags = false;
+      const canvas = document.getElementById('adCanvas');
+      canvas.width = config.width;
+      canvas.height = config.height;
+      rebuildAndRedraw();
+      showToast('Settings reset (EN Edition)', 'info');
+    }
+
+    // =========================================================================
+    // 10. MEDIARECORDER EXPORT ENGINE (SINGLE + 3-FORMAT BATCH)
+    // =========================================================================
+    function pickBestMimeType() {
+      if (typeof MediaRecorder === 'undefined') return null;
+      const candidates = [
+        { mime: 'video/mp4;codecs=avc1,mp4a.40.2', ext: 'mp4',  label: 'MP4 (H.264)' },
+        { mime: 'video/mp4',                       ext: 'mp4',  label: 'MP4' },
+        { mime: 'video/webm;codecs=vp9,opus',      ext: 'webm', label: 'WebM (VP9)' },
+        { mime: 'video/webm;codecs=vp8,opus',      ext: 'webm', label: 'WebM (VP8)' },
+        { mime: 'video/webm;codecs=vp8',           ext: 'webm', label: 'WebM (VP8)' },
+        { mime: 'video/webm',                      ext: 'webm', label: 'WebM' },
+      ];
+      for (const c of candidates) {
+        try { if (MediaRecorder.isTypeSupported(c.mime)) return c; } catch {}
+      }
+      return { mime: '', ext: 'webm', label: 'WebM (Auto)' };
+    }
+
+    function setControlsLocked(locked) {
+      document.getElementById('btnExportSingle').disabled = locked;
+      document.getElementById('btnExportBatch').disabled = locked;
+      document.getElementById('btnRandomize').disabled = locked;
+      document.getElementById('btnReset').disabled = locked;
+    }
+
+    function recordCurrentCreative(labelPrefix, autoDownload) {
+      return new Promise((resolve, reject) => {
+        const codec = pickBestMimeType();
+        if (!codec) { reject(new Error('Browser does not support the MediaRecorder API')); return; }
+
+        const canvas = document.getElementById('adCanvas');
+        playback.isExporting = true;
+        playback.cancelRequested = false;
+        playback.playing = false;
+        playback.progress = 0;
+
+        const videoStream = canvas.captureStream(config.fps);
+        const tracks = [...videoStream.getVideoTracks()];
+        if (audioEngine.isSoundActive()) {
+          try {
+            if (audioEngine.ensureInit() && audioEngine.dest) {
+              const aTracks = audioEngine.dest.stream.getAudioTracks();
+              if (aTracks.length > 0) tracks.push(aTracks[0]);
+            }
+          } catch {}
+        }
+
+        const combinedStream = new MediaStream(tracks);
+        const bps = config.quality === 'high' ? (config.width >= 1080 ? 8_500_000 : 6_500_000) : (config.width >= 1080 ? 5_200_000 : 4_200_000);
+        const options = { videoBitsPerSecond: bps };
+        if (codec.mime) options.mimeType = codec.mime;
+
+        let recorder;
+        try { recorder = new MediaRecorder(combinedStream, options); }
+        catch { recorder = new MediaRecorder(combinedStream); }
+        activeRecorder = recorder;
+
+        const chunks = [];
+        recorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+        let thumbUrl = '';
+
+        recorder.onstop = () => {
+          activeRecorder = null;
+          if (playback.cancelRequested) { resolve(null); return; }
+          const mimeFinal = recorder.mimeType || codec.mime || 'video/webm';
+          const ext = mimeFinal.includes('mp4') ? 'mp4' : 'webm';
+          const blob = new Blob(chunks, { type: mimeFinal });
+          const url = URL.createObjectURL(blob);
+          const filename = `launchpad-${config.format}-${config.durationSec}s-${config.fps}fps-${Date.now().toString().slice(-4)}.${ext}`;
+
+          const clip = {
+            id: `clip-${Date.now()}-${Math.floor(Math.random() * 999)}`,
+            title: `${FORMAT_LABELS[config.format]} · ${config.hook.slice(0, 22)}${config.hook.length > 22 ? '…' : ''}`,
+            duration: config.durationSec,
+            fps: config.fps,
+            resolution: `${config.width}×${config.height}`,
+            sizeBytes: blob.size,
+            format: ext.toUpperCase(),
+            filename,
+            url,
+            thumb: thumbUrl,
+            scoreText: `${scenario.startScore}→${scenario.endScore}%`,
+            caption: postCopy.caption,
+            hashtags: postCopy.hashtags,
+            platform: postCopy.platform,
+          };
+
+          renderedClips.unshift(clip);
+          renderClipsLibrary();
+          if (autoDownload) triggerDownload(url, filename);
+          resolve(clip);
+        };
+
+        recorder.onerror = (ev) => { activeRecorder = null; reject(ev.error || new Error('MediaRecorder recording error')); };
+
+        playback.lastSceneIdx = -1;
+        playback.lastStepCue = -1;
+        renderFrame(0);
+
+        document.getElementById('recordingOverlay').classList.remove('hidden');
+        document.getElementById('feed45GuideOverlay').classList.add('hidden');
+        document.getElementById('exportProgressBox').classList.remove('hidden');
+
+        recorder.start(250);
+        const startTs = performance.now();
+        const totalMs = config.durationSec * 1000;
+
+        function stepRecord(now) {
+          if (playback.cancelRequested) {
+            if (recorder.state !== 'inactive') recorder.stop();
+            return;
+          }
+          const elapsed = now - startTs;
+          const p = clamp01(elapsed / totalMs);
+          playback.progress = p;
+          renderFrame(p);
+          processAudioTriggers(p);
+          updateTimelineUI();
+
+          if (!thumbUrl && p >= 0.50) {
+            try { thumbUrl = canvas.toDataURL('image/jpeg', 0.72); } catch {}
+          }
+
+          const pct = Math.round(p * 100);
+          document.getElementById('recordingStatusText').textContent = `REC · ${pct}%`;
+          document.getElementById('exportProgressTitle').textContent = labelPrefix;
+          document.getElementById('exportProgressPct').textContent = `${pct}%`;
+          document.getElementById('exportProgressFill').style.width = `${pct}%`;
+
+          if (elapsed < totalMs) requestAnimationFrame(stepRecord);
+          else {
+            renderFrame(1.0);
+            setTimeout(() => { if (recorder.state !== 'inactive') recorder.stop(); }, 130);
+          }
+        }
+        requestAnimationFrame(stepRecord);
+      });
+    }
+
+    async function exportSingleVideo() {
+      if (playback.isExporting) return;
+      setControlsLocked(true);
+      try {
+        const clip = await recordCurrentCreative(`Rendering (${FORMAT_LABELS[config.format]}, ${config.durationSec}s)...`, true);
+        if (clip) showToast(`Video saved (${formatFileSize(clip.sizeBytes)})`, 'success');
+        else showToast('Recording canceled', 'warn');
+      } catch (err) {
+        showToast(`Export error: ${err.message}`, 'danger');
+      } finally {
+        cleanupAfterExport();
+      }
+    }
+
+    async function exportBatchVariations() {
+      if (playback.isExporting) return;
+      setControlsLocked(true);
+      const allPresets = pickSeededItems(Object.keys(ROLE_PRESETS), 3, mulberry32(Date.now()));
+      const batchPlan = [
+        { format: 'atsXray',    preset: allPresets[0], accent: 'mint',   angle: 'viral' },
+        { format: 'hrChat',     preset: allPresets[1], accent: 'indigo', angle: 'breakdown' },
+        { format: 'kanbanFlow', preset: allPresets[2], accent: 'cyan',   angle: 'offer' },
+      ];
+      let done = 0;
+      try {
+        for (let i = 0; i < batchPlan.length; i++) {
+          if (playback.cancelRequested) break;
+          const step = batchPlan[i];
+          const acc = ACCENT_PALETTE.find((a) => a.id === step.accent) || ACCENT_PALETTE[0];
+          config.format = step.format;
+          config.accentId = acc.id;
+          config.accentHex = acc.hex;
+          applyRolePreset(step.preset);
+          postCopy.angle = step.angle;
+          postCopy.variantIdx = i;
+          postCopy.hashtagSeed = Math.floor(1000 + Math.random() * 999999);
+          postCopy.manualCaption = false;
+          postCopy.manualHashtags = false;
+          syncAllUI();
+          refreshAutoPostCopy(true);
+
+          const clip = await recordCurrentCreative(`Bundle ${i + 1}/3: ${FORMAT_LABELS[step.format]}...`, false);
+          if (!clip) break;
+          done += 1;
+        }
+        if (done > 0) showToast(`Bundle ready: ${done} distinct formats rendered!`, 'success');
+        else showToast('Batch render canceled', 'warn');
+      } catch (err) {
+        showToast(`Bundle error: ${err.message}`, 'danger');
+      } finally {
+        cleanupAfterExport();
+      }
+    }
+
+    function cancelRecording() {
+      playback.cancelRequested = true;
+      if (activeRecorder && activeRecorder.state !== 'inactive') { try { activeRecorder.stop(); } catch {} }
+    }
+
+    function cleanupAfterExport() {
+      playback.isExporting = false;
+      playback.cancelRequested = false;
+      playback.playing = true;
+      playback.lastFrameTs = performance.now();
+      document.getElementById('recordingOverlay').classList.add('hidden');
+      document.getElementById('exportProgressBox').classList.add('hidden');
+      setControlsLocked(false);
+      syncAllUI();
+      updateTimelineUI();
+    }
+
+    function triggerDownload(url, filename) {
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click();
+      setTimeout(() => a.remove(), 200);
+    }
+
+    function formatFileSize(bytes) {
+      if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+    }
+
+    function renderClipsLibrary() {
+      const container = document.getElementById('clipsListContainer');
+      document.getElementById('clipsCountBadge').textContent = String(renderedClips.length);
+      document.getElementById('btnClearClips').classList.toggle('hidden', renderedClips.length === 0);
+
+      if (renderedClips.length === 0) {
+        container.innerHTML = `
+          <div class="py-7 px-3 rounded-2xl border border-dashed border-[#242e45] bg-[#0a0d15] text-center">
+            <div class="text-2xl mb-1.5 opacity-85">🎞️</div>
+            <p class="text-xs font-bold text-slate-300">No clips yet</p>
+            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
+              Click "Generate & Download Video" or "Bundle: 3 Different Formats"
+            </p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = renderedClips.map((clip) => `
+        <div class="p-2.5 rounded-2xl bg-[#111624] border border-[#232d44] hover:border-[#344363] transition-all flex items-center justify-between gap-2.5 min-w-0">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-14 rounded-lg bg-black border border-white/15 overflow-hidden shrink-0 flex items-center justify-center">
+              ${clip.thumb ? `<img src="${clip.thumb}" alt="preview" class="w-full h-full object-cover" />` : `<span class="text-[9px] font-mono-num text-[#00ff88]">9:16</span>`}
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">${escapeHtml(clip.title)}</div>
+              <div class="mt-1 flex flex-wrap items-center gap-1 text-[10px] font-mono-num text-slate-400">
+                <span class="px-1.5 py-0.5 rounded bg-[#00ff88]/15 text-[#00ff88] font-bold">${escapeHtml(clip.format)}</span>
+                <span>${clip.duration}s</span><span>·</span><span>${clip.fps}fps</span><span>·</span><span>${formatFileSize(clip.sizeBytes)}</span>
+                <span class="text-emerald-400 font-bold">${escapeHtml(clip.scoreText)}</span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="copyClipPostById('${clip.id}')" class="h-8 px-2 rounded-lg bg-[#182135] hover:bg-[#24314d] text-slate-200 border border-[#2c3a57] text-[11px] font-bold">📋</button>
+            <button type="button" onclick="openClipPreview('${clip.id}')" class="h-8 px-2.5 rounded-lg bg-[#1c2538] hover:bg-[#26324d] text-white text-[11px] font-bold">▶</button>
+            <button type="button" onclick="downloadClipById('${clip.id}')" class="h-8 px-2.5 rounded-lg bg-[#00ff88]/15 hover:bg-[#00ff88]/25 text-[#00ff88] border border-[#00ff88]/30 text-[11px] font-bold">↓</button>
+            <button type="button" onclick="deleteClipById('${clip.id}')" class="h-8 w-8 rounded-lg bg-[#161d2c] hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 flex items-center justify-center">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openClipPreview(id) {
+      const clip = renderedClips.find((c) => c.id === id);
+      if (!clip) return;
+      activeModalClipId = clip.id;
+      document.getElementById('modalClipTitle').textContent = clip.title;
+      document.getElementById('modalClipMeta').textContent = `${clip.format} · ${clip.resolution} · ${clip.fps} FPS · ${clip.duration}s · ${formatFileSize(clip.sizeBytes)}`;
+      document.getElementById('modalClipCopyText').textContent = [clip.caption || '', clip.hashtags || ''].filter(Boolean).join('\n\n') || '—';
+      const player = document.getElementById('modalVideoPlayer');
+      player.src = clip.url;
+      player.play().catch(() => {});
+      const dl = document.getElementById('modalDownloadLink');
+      dl.href = clip.url;
+      dl.download = clip.filename;
+      document.getElementById('videoModal').classList.remove('hidden');
+    }
+
+    function closeVideoModal() {
+      activeModalClipId = null;
+      const player = document.getElementById('modalVideoPlayer');
+      player.pause();
+      player.removeAttribute('src');
+      document.getElementById('videoModal').classList.add('hidden');
+    }
+
+    function downloadClipById(id) { const clip = renderedClips.find((c) => c.id === id); if (clip) triggerDownload(clip.url, clip.filename); }
+    function deleteClipById(id) {
+      const idx = renderedClips.findIndex((c) => c.id === id);
+      if (idx === -1) return;
+      URL.revokeObjectURL(renderedClips[idx].url);
+      renderedClips.splice(idx, 1);
+      renderClipsLibrary();
+    }
+    function clearLibrary() { renderedClips.forEach((c) => URL.revokeObjectURL(c.url)); renderedClips = []; renderClipsLibrary(); }
+
+    function showToast(message, type = 'info') {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      const styles = {
+        info:    'bg-[#131926] border-[#2e3b56] text-slate-100',
+        success: 'bg-emerald-950/95 border-[#00ff88]/45 text-emerald-200',
+        warn:    'bg-amber-950/95 border-amber-400/45 text-amber-200',
+        danger:  'bg-rose-950/95 border-rose-400/45 text-rose-200',
+      };
+      el.className = `pointer-events-auto animate-toast px-3.5 py-2.5 rounded-2xl border text-xs font-bold shadow-2xl ${styles[type] || styles.info}`;
+      el.textContent = message;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        el.style.transition = 'all 0.22s ease';
+        setTimeout(() => el.remove(), 230);
+      }, 2700);
+    }
+
+    document.addEventListener('click', (e) => { if (!e.target.closest('.custom-dd')) closeAllDropdowns(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAllDropdowns(); closeVideoModal(); } });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      buildAccentSwatches();
+      buildRolePresetGrid();
+      scenario = buildScenario();
+      switchTab('format');
+      syncAllUI();
+      refreshAutoPostCopy(true);
+      renderClipsLibrary();
+
+      const codec = pickBestMimeType();
+      document.getElementById('detectedCodecBadge').textContent = codec ? codec.label : 'Not supported';
+
+      const unlockAudio = () => {
+        if (config.soundEnabled) audioEngine.ensureInit();
+        window.removeEventListener('pointerdown', unlockAudio);
+      };
+      window.addEventListener('pointerdown', unlockAudio);
+
+      playback.progress = 0.0;
+      playback.playing = true;
+      renderFrame(0);
+      updateTimelineUI();
+      requestAnimationFrame(animationLoop);
+    });
+  </script>
+</body>
+</html>

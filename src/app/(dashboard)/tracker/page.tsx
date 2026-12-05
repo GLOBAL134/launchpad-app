@@ -62,6 +62,7 @@ export default function TrackerPage() {
     setCoverLetterTargetJob,
     showToast,
     authSession,
+    activeResumeText,
   } = useApp();
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -104,7 +105,7 @@ export default function TrackerPage() {
     setScannerTargetJob({
       company: app.company,
       position: app.position,
-      description: app.job_description || `Требования к роли ${app.position} в компании ${app.company}. Необходим релевантный опыт, знание современных инструментов и участие в запуске ключевых фич.`,
+      description: app.job_description || `Requirements for the ${app.position} role at ${app.company}. Relevant experience, knowledge of modern tools, and involvement in launching key features.`,
     });
     router.push("/scanner");
   };
@@ -130,7 +131,7 @@ export default function TrackerPage() {
     link.download = `FollowUp_${app.company.replace(/\s+/g, "_")}.ics`;
     link.click();
     URL.revokeObjectURL(url);
-    showToast(`✓ Напоминание в календарь (.ics на +6 дней) для «${app.company}» скачано!`);
+    showToast(`✓ Calendar reminder (.ics for +6 days) for "${app.company}" downloaded!`);
   };
 
   return (
@@ -140,7 +141,7 @@ export default function TrackerPage() {
         <div className="relative flex-1 max-w-md">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Поиск по компании, должности или городу..."
+            placeholder="Search by company, role, or city..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-9 text-xs"
@@ -149,7 +150,7 @@ export default function TrackerPage() {
 
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline" className="text-xs py-1 px-3 bg-muted/40">
-            Всего в пайплайне: <span className="font-bold ml-1 text-foreground">{applications.length}</span>
+            Total in pipeline: <span className="font-bold ml-1 text-foreground">{applications.length}</span>
           </Badge>
 
           {/* Quick Clear Demo Button */}
@@ -159,30 +160,30 @@ export default function TrackerPage() {
               size="sm"
               onClick={clearAllApplications}
               className="text-xs border-border/80 text-muted-foreground hover:text-rose-400 hover:border-rose-500/30 cursor-pointer"
-              title="Очистить демо-вакансии и начать с чистого листа"
+              title="Clear demo jobs and start fresh"
             >
               <Trash2 className="w-3.5 h-3.5 mr-1 text-rose-400" />
-              Очистить демо / С чистого листа
+              Clear Demo / Start Fresh
             </Button>
           )}
 
-          {/* Database management dropdown (Сбросить демо / Очистить базу) */}
+          {/* Database management dropdown (Reset demo / Clear database) */}
           <DropdownMenu>
             <DropdownMenuTrigger
               render={
                 <Button variant="outline" size="sm" className="text-xs border-border/80 cursor-pointer">
                   <RotateCcw className="w-3.5 h-3.5 mr-1 text-muted-foreground" />
-                  База данных
+                  Database
                 </Button>
               }
             />
             <DropdownMenuContent align="end" className="text-xs">
               <DropdownMenuItem onClick={resetToDemo} className="cursor-pointer">
-                ↺ Восстановить демо-вакансии (10 шт.)
+                ↺ Restore demo jobs (10)
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={clearAllApplications} className="text-rose-400 focus:text-rose-400 cursor-pointer">
-                🗑 Очистить базу для личных откликов
+                🗑 Clear database for your own applications
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -193,7 +194,7 @@ export default function TrackerPage() {
             className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-semibold cursor-pointer shadow-sm shadow-primary/20"
           >
             <Plus className="w-4 h-4 mr-1" />
-            Быстрое добавление
+            Quick Add
           </Button>
         </div>
       </div>
@@ -203,10 +204,10 @@ export default function TrackerPage() {
         <div className="p-3 sm:px-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2 text-left">
             <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold text-xs uppercase border border-amber-500/30 shrink-0">
-              Демо-режим
+              Demo Mode
             </span>
             <span className="text-xs sm:text-sm text-slate-200">
-              Сейчас показаны демонстрационные примеры для наглядности работы пайплайна.
+              Demo examples are shown to illustrate how the pipeline works.
             </span>
           </div>
           <Button
@@ -215,7 +216,7 @@ export default function TrackerPage() {
             className="w-full sm:w-auto h-7 text-xs bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 cursor-pointer font-semibold shrink-0"
           >
             <Trash2 className="w-3.5 h-3.5 mr-1 text-amber-400" />
-            🗑 Очистить примеры и начать с чистого листа
+            🗑 Clear examples and start fresh
           </Button>
         </div>
       )}
@@ -248,7 +249,7 @@ export default function TrackerPage() {
                 <div className="p-2.5 flex-1 overflow-y-auto space-y-2.5">
                   {columnApps.length === 0 ? (
                     <div className="h-28 border border-dashed border-border/50 rounded-xl flex items-center justify-center text-xs text-muted-foreground/60 text-center px-4">
-                      Переместите карточку сюда
+                      Drag a card here
                     </div>
                   ) : (
                     columnApps.map((app) => (
@@ -274,7 +275,7 @@ export default function TrackerPage() {
                                 </h4>
                                 {app.user_id === "demo" && (
                                   <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 border border-amber-500/30 shrink-0">
-                                    ПРИМЕР
+                                    SAMPLE
                                   </span>
                                 )}
                               </div>
@@ -301,34 +302,34 @@ export default function TrackerPage() {
                               <DropdownMenuContent align="end" className="text-xs">
                                 <DropdownMenuItem onClick={() => handleInspectInScanner(app)} className="cursor-pointer">
                                   <ScanSearch className="w-3.5 h-3.5 mr-2 text-primary" />
-                                  Проверить в ATS-сканере
+                                  Inspect in ATS Scanner
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => handleGenerateCoverLetter(app)} className="cursor-pointer">
                                   <PenTool className="w-3.5 h-3.5 mr-2 text-indigo-400" />
-                                  Создать сопроводительное письмо
+                                  Create Cover Letter
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => handleDownloadIcs(app)} className="cursor-pointer">
                                   <Calendar className="w-3.5 h-3.5 mr-2 text-amber-400" />
-                                  Напоминание в календарь (.ics)
+                                  Calendar reminder (.ics)
                                 </DropdownMenuItem>
                                 <DropdownMenuSeparator />
                                 <DropdownMenuItem onClick={() => moveStage(app.id, "wishlist")} className="cursor-pointer">
-                                  📌 В Избранное
+                                  📌 Move to Wishlist
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => moveStage(app.id, "applied")} className="cursor-pointer">
-                                  📨 В Отправлено
+                                  📨 Move to Applied
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => moveStage(app.id, "screening")} className="cursor-pointer">
-                                  🔍 В Скрининг
+                                  🔍 Move to Screening
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => moveStage(app.id, "interviewing")} className="cursor-pointer">
-                                  📞 В Интервью
+                                  📞 Move to Interviewing
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => moveStage(app.id, "offer")} className="cursor-pointer text-emerald-400">
-                                  🎉 Получен оффер
+                                  🎉 Offer Received
                                 </DropdownMenuItem>
                                 <DropdownMenuItem onClick={() => moveStage(app.id, "rejected")} className="cursor-pointer">
-                                  ❌ Отказ
+                                  ❌ Rejected
                                 </DropdownMenuItem>
                                 <DropdownMenuSeparator />
                                 <DropdownMenuItem
@@ -336,7 +337,7 @@ export default function TrackerPage() {
                                   className="text-rose-400 focus:text-rose-400 cursor-pointer"
                                 >
                                   <Trash2 className="w-3.5 h-3.5 mr-2" />
-                                  Удалить карточку
+                                  Delete Card
                                 </DropdownMenuItem>
                               </DropdownMenuContent>
                             </DropdownMenu>
@@ -353,7 +354,7 @@ export default function TrackerPage() {
                           )}
                           {app.salary_min && (
                             <span className="font-mono px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                              {app.salary_min.toLocaleString("ru-RU")} — {app.salary_max!.toLocaleString("ru-RU")} ₽
+                              {app.salary_min.toLocaleString("en-US")} — ${app.salary_max!.toLocaleString("en-US")}
                             </span>
                           )}
                           {app.location && (
@@ -371,7 +372,7 @@ export default function TrackerPage() {
                           <div className="flex items-center gap-2">
                             {app.next_follow_up && (
                               <span className="text-amber-400 font-semibold flex items-center gap-1">
-                                Пора написать
+                                Time to reach out
                               </span>
                             )}
 
@@ -383,14 +384,14 @@ export default function TrackerPage() {
                               <button
                                 onClick={(e) => handleShiftStage(e, app, "prev")}
                                 className="p-0.5 hover:bg-muted rounded text-muted-foreground hover:text-foreground cursor-pointer"
-                                title="Сдвинуть этап влево"
+                                title="Move stage left"
                               >
                                 <ChevronLeft className="w-3.5 h-3.5" />
                               </button>
                               <button
                                 onClick={(e) => handleShiftStage(e, app, "next")}
                                 className="p-0.5 hover:bg-muted rounded text-muted-foreground hover:text-foreground cursor-pointer"
-                                title="Сдвинуть этап вправо"
+                                title="Move stage right"
                               >
                                 <ChevronRight className="w-3.5 h-3.5" />
                               </button>
@@ -440,7 +441,7 @@ export default function TrackerPage() {
                   className="text-xs justify-center cursor-pointer"
                 >
                   <ScanSearch className="w-3.5 h-3.5 mr-1.5 text-primary" />
-                  ATS-аудит резюме
+                  ATS Resume Audit
                 </Button>
                 <Button
                   size="sm"
@@ -452,7 +453,7 @@ export default function TrackerPage() {
                   className="text-xs justify-center cursor-pointer"
                 >
                   <PenTool className="w-3.5 h-3.5 mr-1.5 text-indigo-400" />
-                  Написать письмо
+                  Write Cover Letter
                 </Button>
                 <Button
                   size="sm"
@@ -463,7 +464,7 @@ export default function TrackerPage() {
                   className="text-xs justify-center cursor-pointer col-span-2 border-purple-500/40 text-purple-300 hover:bg-purple-500/10 font-semibold h-auto py-2 whitespace-normal text-center"
                 >
                   <Target className="w-3.5 h-3.5 mr-1.5 text-purple-400 shrink-0" />
-                  <span>🎯 Подготовиться к собеседованию с ИИ под эту компанию</span>
+                  <span>🎯 Prepare for the interview with AI for this company</span>
                 </Button>
 
                 <Button
@@ -476,7 +477,7 @@ export default function TrackerPage() {
                   className="text-xs justify-center cursor-pointer col-span-2 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 font-semibold h-auto py-2 whitespace-normal text-center"
                 >
                   <DollarSign className="w-3.5 h-3.5 mr-1.5 text-emerald-400 shrink-0" />
-                  <span>💰 Торг по зарплате (+15–25% к офферу с ИИ)</span>
+                  <span>💰 Salary negotiation (+15–25% on the offer with AI)</span>
                 </Button>
 
                 <div className="grid grid-cols-2 gap-2 col-span-2">
@@ -490,12 +491,12 @@ export default function TrackerPage() {
                         applied_at: selectedJob.applied_at,
                       });
                       window.open(gCalUrl, "_blank", "noopener,noreferrer");
-                      showToast("✓ Напоминание открыто в Google Календаре (+5 дней)!");
+                      showToast("✓ Reminder opened in Google Calendar (+5 days)!");
                     }}
                     className="text-xs justify-center cursor-pointer border-primary/40 bg-primary/5 hover:bg-primary/10 text-primary"
                   >
                     <Calendar className="w-3.5 h-3.5 mr-1 text-primary" />
-                    Google Календарь
+                    Google Calendar
                   </Button>
                   <Button
                     size="sm"
@@ -506,7 +507,7 @@ export default function TrackerPage() {
                     className="text-xs justify-center cursor-pointer border-border/80 text-amber-300 hover:bg-amber-500/10"
                   >
                     <Calendar className="w-3.5 h-3.5 mr-1 text-amber-400" />
-                    Скачать .ICS
+                    Download .ICS
                   </Button>
                 </div>
               </div>
@@ -514,7 +515,7 @@ export default function TrackerPage() {
               {/* Quick Move Stage Selector */}
               <div>
                 <label className="text-xs font-semibold text-muted-foreground block mb-1.5">
-                  Переместить на этап:
+                  Move to stage:
                 </label>
                 <div className="grid grid-cols-3 gap-1.5">
                   {STAGE_COLUMNS.map((col) => (
@@ -539,18 +540,18 @@ export default function TrackerPage() {
                 <div className="p-3 bg-indigo-500/10 border border-indigo-500/20 rounded-xl space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-indigo-300 flex items-center gap-1">
-                      <PenTool className="w-3 h-3" /> Прикрепленное Cover Letter
+                      <PenTool className="w-3 h-3" /> Attached Cover Letter
                     </span>
                     <Button
                       size="sm"
                       variant="ghost"
                       onClick={() => {
                         navigator.clipboard.writeText(selectedJob.cover_letter!);
-                        showToast("Сопроводительное письмо скопировано!");
+                        showToast("Cover letter copied!");
                       }}
                       className="h-7 text-xs text-indigo-300 hover:bg-indigo-500/20 cursor-pointer"
                     >
-                      <Copy className="w-3 h-3 mr-1" /> Скопировать
+                      <Copy className="w-3 h-3 mr-1" /> Copy
                     </Button>
                   </div>
                   <div className="text-xs text-foreground leading-relaxed whitespace-pre-wrap max-h-32 overflow-y-auto">
@@ -564,18 +565,18 @@ export default function TrackerPage() {
                 <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-emerald-300 flex items-center gap-1">
-                      <FileText className="w-3 h-3" /> Адаптированное резюме под вакансию
+                      <FileText className="w-3 h-3" /> Resume tailored to the job
                     </span>
                     <Button
                       size="sm"
                       variant="ghost"
                       onClick={() => {
                         navigator.clipboard.writeText(selectedJob.resume_version!);
-                        showToast("Резюме скопировано!");
+                        showToast("Resume copied!");
                       }}
                       className="h-7 text-xs text-emerald-300 hover:bg-emerald-500/20 cursor-pointer"
                     >
-                      <Copy className="w-3 h-3 mr-1" /> Скопировать
+                      <Copy className="w-3 h-3 mr-1" /> Copy
                     </Button>
                   </div>
                   <div className="text-xs text-foreground font-mono leading-relaxed whitespace-pre-wrap max-h-32 overflow-y-auto">
@@ -587,26 +588,26 @@ export default function TrackerPage() {
               {/* Compensation & Location */}
               <div className="grid grid-cols-2 gap-3 p-3 bg-muted/30 rounded-xl border border-border/60">
                 <div>
-                  <span className="text-muted-foreground block text-xs uppercase font-bold">Уровень дохода</span>
+                  <span className="text-muted-foreground block text-xs uppercase font-bold">Salary Range</span>
                   <span className="font-semibold text-emerald-400 text-sm">
                     {selectedJob.salary_min
-                      ? `${selectedJob.salary_min.toLocaleString("ru-RU")} — ${selectedJob.salary_max!.toLocaleString("ru-RU")} ₽`
-                      : "Не указан"}
+                      ? `$${selectedJob.salary_min.toLocaleString("en-US")} — $${selectedJob.salary_max!.toLocaleString("en-US")}`
+                      : "Not specified"}
                   </span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground block text-xs uppercase font-bold">Локация</span>
-                  <span className="text-foreground text-sm">{selectedJob.location || "Удаленно"}</span>
+                  <span className="text-muted-foreground block text-xs uppercase font-bold">Location</span>
+                  <span className="text-foreground text-sm">{selectedJob.location || "Remote"}</span>
                 </div>
               </div>
 
               {/* Notes */}
               <div>
                 <span className="text-muted-foreground block text-xs uppercase font-bold mb-1">
-                  Заметки и история отклика
+                  Notes and application history
                 </span>
                 <div className="p-3 bg-background/50 rounded-xl border border-border text-xs leading-relaxed text-foreground">
-                  {selectedJob.notes || selectedJob.job_description || "Заметок пока нет."}
+                  {selectedJob.notes || selectedJob.job_description || "No notes yet."}
                 </div>
               </div>
             </div>
@@ -622,7 +623,7 @@ export default function TrackerPage() {
                 className="text-xs cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5 mr-1" />
-                Удалить
+                Delete
               </Button>
               <Button
                 variant="outline"
@@ -630,7 +631,7 @@ export default function TrackerPage() {
                 onClick={() => setSelectedJob(null)}
                 className="text-xs cursor-pointer"
               >
-                Закрыть
+                Close
               </Button>
             </div>
           </DialogContent>
@@ -644,10 +645,10 @@ export default function TrackerPage() {
           onOpenChange={setInterviewPrepOpen}
           company={interviewPrepJob.company}
           position={interviewPrepJob.position}
-          resumeText={interviewPrepJob.resume_version || userProfile.title}
+          resumeText={activeResumeText || interviewPrepJob.resume_version || userProfile.title}
           jobDesc={
             interviewPrepJob.job_description ||
-            `Вакансия: ${interviewPrepJob.position} в компании ${interviewPrepJob.company}. Релевантный опыт, компетенции, выполнение KPI.`
+            `Job: ${interviewPrepJob.position} at ${interviewPrepJob.company}. Relevant experience, competencies, and KPI delivery.`
           }
         />
       )}
@@ -659,11 +660,11 @@ export default function TrackerPage() {
           onOpenChange={setSalaryNegotiatorOpen}
           positionName={salaryNegotiatorJob.position}
           companyName={salaryNegotiatorJob.company}
-          resumeText={salaryNegotiatorJob.resume_version || userProfile.title}
+          resumeText={activeResumeText || salaryNegotiatorJob.resume_version || userProfile.title}
           defaultOfferedSalary={
             salaryNegotiatorJob.salary_max
-              ? `${salaryNegotiatorJob.salary_max.toLocaleString("ru-RU")} ₽`
-              : "180 000 ₽"
+              ? `$${salaryNegotiatorJob.salary_max.toLocaleString("en-US")}`
+              : "$150,000"
           }
           onToast={showToast}
         />

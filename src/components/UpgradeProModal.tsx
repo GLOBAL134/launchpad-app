@@ -58,12 +58,12 @@ export default function UpgradeProModal({
 
     const trimmed = promoCode.trim().toUpperCase();
 
-    // 1. Проверяем скидочные промокоды из наших рекламных видео в Reels/TikTok (START30)
+    // 1. Check discount promo codes from our Reels/TikTok ads (START30)
     const discountCheck = checkDiscountPromoCode(trimmed);
     if (discountCheck.valid && discountCheck.checkoutUrl) {
       setCodeSuccess(
         discountCheck.message ||
-          '🎉 Промокод START30 применен! Скидка 30% активирована: 490 ₽ вместо 690 ₽. Переходим к оплате...'
+          '🎉 Promo code START30 applied! 30% discount activated: 490 RUB instead of 690 RUB. Redirecting to checkout...'
       );
       setTimeout(() => {
         window.location.href = discountCheck.checkoutUrl!;
@@ -71,19 +71,19 @@ export default function UpgradeProModal({
       return;
     }
 
-    // 2. Проверяем ключи активации PRO после оплаты (TRIBUTE_VIP_990 / ADMIN777)
+    // 2. Check PRO activation keys after payment (TRIBUTE_VIP_990 / ADMIN777)
     if (verifyAndActivateProKey(trimmed)) {
       if (trimmed === 'ADMIN777') {
-        setCodeSuccess('🎉 Секретный код владельца принят! Безлимитный PRO активирован!');
+        setCodeSuccess('🎉 Owner secret code accepted! Unlimited PRO activated!');
       } else {
-        setCodeSuccess('🎉 Ключ активации успешно применён! PRO активирован!');
+        setCodeSuccess('🎉 Activation key applied successfully! PRO activated!');
       }
       setTimeout(() => {
         onActivated();
         onClose();
       }, 1000);
     } else {
-      setCodeError('Неверный промокод или ключ активации. Введите промокод START30 или ключ после оплаты.');
+      setCodeError('Invalid promo code or activation key. Enter promo code START30 or the key you received after payment.');
     }
   };
 
@@ -124,7 +124,7 @@ export default function UpgradeProModal({
         {/* Close Button */}
         <button
           onClick={onClose}
-          aria-label="Закрыть"
+          aria-label="Close"
           className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition cursor-pointer z-10"
         >
           ✕
@@ -138,12 +138,12 @@ export default function UpgradeProModal({
               <span>LaunchPad AI PRO</span>
             </span>
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
-              Разовый платёж без автосписаний
+              One-time payment, no auto-renewal
             </span>
           </div>
 
           <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight leading-tight">
-            Инвестиция в оффер: выберите ваш тариф
+            Invest in your offer: choose your plan
           </h3>
 
           {reasonMessage ? (
@@ -153,7 +153,7 @@ export default function UpgradeProModal({
             </div>
           ) : (
             <p className="text-xs sm:text-sm text-slate-400">
-              ATS-роботы отсекают 80% резюме. Получите адаптированное резюме 90%+, шпаргалку к интервью и скрипт торга по зарплате.
+              ATS bots reject 80% of resumes. Get a resume scored 90%+, an interview cheatsheet, and a salary negotiation script.
             </p>
           )}
         </div>
@@ -200,11 +200,11 @@ export default function UpgradeProModal({
                   {/* Price */}
                   <div className="pt-1 flex items-baseline gap-2">
                     <span className="text-2xl sm:text-3xl font-black text-white font-mono">
-                      {plan.priceRub} ₽
+                      {plan.priceRub} RUB
                     </span>
                     {plan.oldPriceRub && (
                       <span className="text-xs text-slate-500 line-through font-mono">
-                        {plan.oldPriceRub} ₽
+                        {plan.oldPriceRub} RUB
                       </span>
                     )}
                     <span className="text-xs text-slate-400 font-sans">
@@ -235,7 +235,7 @@ export default function UpgradeProModal({
                         }}
                         className="w-full font-bold text-xs h-9 bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 hover:from-emerald-500 hover:to-indigo-500 text-white shadow-md shadow-emerald-500/20 cursor-pointer"
                       >
-                        💳 Оплатить картой (490 ₽)
+                        💳 Pay by card (490 RUB)
                         <ArrowRight className="w-3.5 h-3.5 ml-1" />
                       </Button>
                       <button
@@ -246,7 +246,7 @@ export default function UpgradeProModal({
                         }}
                         className="w-full text-center text-xs font-semibold text-indigo-300 hover:text-white transition py-1 cursor-pointer flex items-center justify-center gap-1"
                       >
-                        <span>✈️ Оплатить через Telegram / Stars</span>
+                        <span>✈️ Pay via Telegram / Stars</span>
                       </button>
                     </div>
                   ) : (
@@ -262,11 +262,11 @@ export default function UpgradeProModal({
                       {isProcessingPayment && selectedPlanId === plan.id ? (
                         <>
                           <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
-                          Переход к оплате...
+                          Redirecting to checkout...
                         </>
                       ) : (
                         <>
-                          <span>Выбрать Турбо-Старт (290 ₽)</span>
+                          <span>Choose Turbo Start (290 RUB)</span>
                           <ArrowRight className="w-3.5 h-3.5 ml-1" />
                         </>
                       )}
@@ -283,10 +283,10 @@ export default function UpgradeProModal({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
             <span className="text-xs font-bold text-indigo-300 uppercase tracking-wider flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-              Тариф PRO (на 30 дней): 490 ₽
+              PRO plan (30 days): 490 RUB
             </span>
             <span className="text-xs text-emerald-400 font-semibold">
-              Мгновенная выдача доступа
+              Instant access
             </span>
           </div>
 
@@ -296,14 +296,14 @@ export default function UpgradeProModal({
               onClick={() => window.open(TRIBUTE_LINKS.WEB_CHECKOUT, '_blank', 'noopener,noreferrer')}
               className="flex-1 py-3 px-3 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 hover:from-emerald-500 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 hover:shadow-indigo-500/30 transition-all flex items-center justify-center gap-2 cursor-pointer text-center"
             >
-              <span>💳 Оплатить картой в браузере (МИР / СБП / Visa / Mastercard)</span>
+              <span>💳 Pay by card in browser (Visa / Mastercard / Amex)</span>
             </button>
             <button
               type="button"
               onClick={() => window.open(TRIBUTE_LINKS.TG_APP_CHECKOUT, '_blank', 'noopener,noreferrer')}
               className="py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-indigo-500/40 hover:border-indigo-400 text-indigo-200 hover:text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0 text-center"
             >
-              <span>✈️ Оплатить через Telegram / Stars</span>
+              <span>✈️ Pay via Telegram / Stars</span>
             </button>
           </div>
         </div>
@@ -314,7 +314,7 @@ export default function UpgradeProModal({
             <div className="flex items-center justify-between">
               <label className="text-xs text-slate-300 font-semibold flex items-center gap-1.5">
                 <Gift className="w-3.5 h-3.5 text-indigo-400" />
-                <span>Промокод на скидку или ключ активации PRO</span>
+                <span>Discount promo code or PRO activation key</span>
               </label>
             </div>
 
@@ -323,7 +323,7 @@ export default function UpgradeProModal({
                 type="text"
                 value={promoCode}
                 onChange={(e) => setPromoCode(e.target.value)}
-                placeholder="Промокод (START30) или ключ активации..."
+                placeholder="Promo code (START30) or activation key..."
                 className="flex-1 rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs text-white uppercase placeholder:normal-case placeholder:text-slate-600 focus:border-indigo-500 focus:outline-none font-mono"
               />
               <Button
@@ -331,7 +331,7 @@ export default function UpgradeProModal({
                 size="sm"
                 className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 h-9 cursor-pointer shrink-0"
               >
-                Применить
+                Apply
               </Button>
             </div>
 
@@ -353,10 +353,10 @@ export default function UpgradeProModal({
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-1 border-t border-slate-800">
           <div className="flex items-center gap-1.5">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>Безопасная оплата через ЮKassa / СБП / Карты РФ</span>
+            <span>Secure payment via YooKassa / Cards</span>
           </div>
           <div className="text-slate-500">
-            Никаких скрытых списаний • Разовый платёж
+            No hidden charges • One-time payment
           </div>
         </div>
       </div>

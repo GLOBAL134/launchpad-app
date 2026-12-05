@@ -13,6 +13,11 @@ export interface AICallOptions {
   userPrompt: string;
   temperature?: number;
   mode?: "text" | "json" | "resume_rewrite" | "embed_skill" | "cover_letter" | "follow_up" | "interview_prep" | "salary_negotiator" | "pr_studio" | "job_xray" | "ping";
+  skillToEmbed?: string;
+  missingSkills?: string[];
+  resumeText?: string;
+  vacancyText?: string;
+  candidateName?: string;
 }
 
 export interface AICallResponse {
@@ -21,7 +26,17 @@ export interface AICallResponse {
 }
 
 export async function callAI(options: AICallOptions): Promise<AICallResponse> {
-  const { systemPrompt, userPrompt, temperature = 0.3, mode = "text" } = options;
+  const {
+    systemPrompt,
+    userPrompt,
+    temperature = 0.3,
+    mode = "text",
+    skillToEmbed,
+    missingSkills,
+    resumeText,
+    vacancyText,
+    candidateName,
+  } = options;
 
   let groqKey = "";
   let geminiKey = "";
@@ -46,6 +61,11 @@ export async function callAI(options: AICallOptions): Promise<AICallResponse> {
         userPrompt,
         temperature,
         mode,
+        skillToEmbed,
+        missingSkills,
+        resumeText,
+        vacancyText,
+        candidateName,
       }),
       signal: AbortSignal.timeout(timeoutMs),
     });
@@ -86,7 +106,7 @@ export async function callAI(options: AICallOptions): Promise<AICallResponse> {
 
   // Graceful fallback
   return {
-    text: userPrompt.length > 500 ? userPrompt : "• Успешно внедрил ключевые отраслевые процессы, повысив операционную эффективность на 30% и обеспечив своевременное выполнение целевых KPI.",
+    text: userPrompt.length > 500 ? userPrompt : "• Successfully implemented key industry processes, improving operational efficiency by 30% and ensuring on-time delivery of target KPIs.",
     provider: "client_fallback",
   };
 }

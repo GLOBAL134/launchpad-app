@@ -21,21 +21,21 @@ function cleanHtmlDescription(html: string): string {
 }
 
 function formatSalary(salaryObj: any): string {
-  if (!salaryObj) return "Не указана";
+  if (!salaryObj) return "Not specified";
   const currency =
     salaryObj.currency === "RUR" || salaryObj.currency === "RUB"
-      ? "₽"
-      : salaryObj.currency || "₽";
+      ? "RUB"
+      : salaryObj.currency || "RUB";
   if (salaryObj.from && salaryObj.to) {
-    return `${salaryObj.from.toLocaleString("ru-RU")} — ${salaryObj.to.toLocaleString("ru-RU")} ${currency}`;
+    return `${salaryObj.from.toLocaleString("en-US")} — ${salaryObj.to.toLocaleString("en-US")} ${currency}`;
   }
   if (salaryObj.from) {
-    return `от ${salaryObj.from.toLocaleString("ru-RU")} ${currency}`;
+    return `from ${salaryObj.from.toLocaleString("en-US")} ${currency}`;
   }
   if (salaryObj.to) {
-    return `до ${salaryObj.to.toLocaleString("ru-RU")} ${currency}`;
+    return `up to ${salaryObj.to.toLocaleString("en-US")} ${currency}`;
   }
-  return "Не указана";
+  return "Not specified";
 }
 
 /** Parses public HH.ru vacancy web page when api.hh.ru blocks or has DDoS-Guard */
@@ -46,7 +46,7 @@ async function scrapeHhVacancyWeb(vacancyId: string) {
       "User-Agent":
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
       Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-      "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
+      "Accept-Language": "en-US,en;q=0.9",
     },
     next: { revalidate: 60 },
   });
@@ -57,11 +57,11 @@ async function scrapeHhVacancyWeb(vacancyId: string) {
 
   const html = await resp.text();
 
-  let position = "Специалист";
-  let company = "Работодатель";
+  let position = "Professional";
+  let company = "Employer";
   let descriptionHtml = "";
-  let location = "РФ";
-  let salary = "Не указана";
+  let location = "Remote";
+  let salary = "Not specified";
 
   // 1. Extract JSON-LD JobPosting
   const jsonLdMatches = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi) || [];
@@ -123,16 +123,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           error:
-            "Не удалось определить ID вакансии. Пожалуйста, укажите ссылку формата https://hh.ru/vacancy/12345678",
+            "Could not determine the vacancy ID. Please provide a URL in the format https://hh.ru/vacancy/12345678",
         },
         { status: 400 }
       );
     }
 
-    let position = "Специалист";
-    let company = "Работодатель";
-    let location = "РФ";
-    let salaryText = "Не указана";
+    let position = "Professional";
+    let company = "Employer";
+    let location = "Remote";
+    let salaryText = "Not specified";
     let keySkillsList: string[] = [];
     let cleanDescription = "";
 
@@ -149,9 +149,9 @@ export async function POST(req: NextRequest) {
 
       if (hhRes.ok) {
         const data = await hhRes.json();
-        position = (data.name || "Специалист").trim();
-        company = (data.employer?.name || "Работодатель").trim();
-        location = (data.area?.name || "РФ").trim();
+        position = (data.name || "Professional").trim();
+        company = (data.employer?.name || "Employer").trim();
+        location = (data.area?.name || "Remote").trim();
         salaryText = formatSalary(data.salary);
 
         keySkillsList = Array.isArray(data.key_skills)
@@ -172,14 +172,14 @@ export async function POST(req: NextRequest) {
         position = webData.position || position;
         company = webData.company || company;
         location = webData.location || location;
-        salaryText = webData.salary !== "Не указана" ? webData.salary : salaryText;
+        salaryText = webData.salary !== "Not specified" ? webData.salary : salaryText;
         keySkillsList = webData.keySkills.length > 0 ? webData.keySkills : keySkillsList;
         cleanDescription = webData.description || cleanDescription;
       } catch (err: any) {
         if (!apiSuccess) {
           return NextResponse.json(
             {
-              error: `Не удалось загрузить данные вакансии #${vacancyId}. Проверьте, активна ли вакансия на hh.ru.`,
+              error: `Could not load vacancy #${vacancyId}. Check whether the vacancy is still active on hh.ru.`,
             },
             { status: 404 }
           );
@@ -190,15 +190,15 @@ export async function POST(req: NextRequest) {
     // Format full structured vacancy text for ATS Scanner
     const skillsBlock =
       keySkillsList.length > 0
-        ? `ОФИЦИАЛЬНЫЕ КЛЮЧЕВЫЕ НАВЫКИ ИЗ ФИЛЬТРА HR (HH.RU):\n${keySkillsList.join(", ")}\n\n`
+        ? `OFFICIAL KEY SKILLS FROM THE HR FILTER (HH.RU):\n${keySkillsList.join(", ")}\n\n`
         : "";
 
-    const fullJobText = `ВАКАНСИЯ: ${position}
-КОМПАНИЯ: ${company}
-ЛОКАЦИЯ: ${location} | ЗАРПЛАТА: ${salaryText}
-ССЫЛКА: https://hh.ru/vacancy/${vacancyId}
+    const fullJobText = `POSITION: ${position}
+COMPANY: ${company}
+LOCATION: ${location} | SALARY: ${salaryText}
+LINK: https://hh.ru/vacancy/${vacancyId}
 
-${skillsBlock}ОПИСАНИЕ И ТРЕБОВАНИЯ ВАКАНСИИ:
+${skillsBlock}JOB DESCRIPTION AND REQUIREMENTS:
 ${cleanDescription}`;
 
     return NextResponse.json({
@@ -215,7 +215,7 @@ ${cleanDescription}`;
   } catch (error: any) {
     console.error("[HH Parse API Error]:", error);
     return NextResponse.json(
-      { error: "Ошибка при подключении к сервису HeadHunter", details: error?.message },
+      { error: "Error connecting to the HeadHunter service", details: error?.message },
       { status: 500 }
     );
   }

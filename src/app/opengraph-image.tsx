@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "LaunchPad AI PRO — Проходите фильтры роботов ATS на 95%+";
+export const alt = "LaunchPad AI PRO — Pass ATS robot filters at 95%+";
 export const size = {
   width: 1200,
   height: 630,
@@ -111,15 +111,15 @@ export default function Image() {
               maxWidth: "1050px",
             }}
           >
-            <span>Проходите фильтры роботов ATS и получайте </span>
+            <span>Beat ATS robot filters and get </span>
             <span style={{ color: "#38bdf8", marginLeft: "12px", marginRight: "12px" }}>
-              в 3 раза больше
+              3x more
             </span>
-            <span>офферов</span>
+            <span>offers</span>
           </div>
 
           <div style={{ display: "flex", fontSize: "20px", color: "#94a3b8", lineHeight: 1.5, maxWidth: "980px" }}>
-            Детерминированный аудит резюме по формуле 55/15/15/15, генератор писем без нейрозвёздочек и Канбан-трекер с центром напоминаний.
+            Deterministic resume audits with the 55/15/15/15 formula, cover letters without AI artifacts, and a Kanban tracker with a reminders hub.
           </div>
         </div>
 
@@ -161,7 +161,7 @@ export default function Image() {
                 fontWeight: 600,
               }}
             >
-              15% XYZ Метрики
+              15% XYZ Metrics
             </div>
             <div
               style={{

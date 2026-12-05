@@ -32,7 +32,7 @@ export default function HiringFunnelCalculator() {
     const normalOffers = Math.max(0, Math.round(normalInterviews * 0.18));
     const normalMonths = Math.max(3, Math.round(20 / Math.max(1, normalInterviews)));
     const lostSalaryMonths = Math.max(1, normalMonths - 1);
-    const lostIncome = lostSalaryMonths * 280000; // 280k avg IT salary
+    const lostIncome = lostSalaryMonths * 12000; // $12k avg monthly tech salary
 
     // 2. LaunchPad AI PRO search calculations (17% base + 34% follow-up boost = 22.8%)
     const proConversion = 17;
@@ -75,18 +75,18 @@ export default function HiringFunnelCalculator() {
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">
             <Calculator className="w-3.5 h-3.5" />
-            <span>Интерактивный калькулятор потерь</span>
+            <span>Interactive loss calculator</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-            Посчитайте вашу{" "}
+            Calculate your{" "}
             <span className="bg-gradient-to-r from-rose-400 via-amber-400 to-emerald-400 bg-clip-text text-transparent">
-              потерю офферов
+              lost offers
             </span>{" "}
-            и времени
+            and time
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            Роботы ATS отсеивают до 75% резюме без человека, а отсутствие Follow-Up срезает 34% конверсии.
-            Узнайте, сколько приглашений и зарплаты вы теряете прямо сейчас.
+            ATS bots screen out up to 75% of resumes without a human ever seeing them, and missing follow-ups cut conversion by 34%.
+            Find out how many interviews and how much salary you are losing right now.
           </p>
         </div>
 
@@ -96,17 +96,17 @@ export default function HiringFunnelCalculator() {
           <div className="lg:col-span-5 space-y-6 bg-card border border-border p-6 rounded-2xl shadow-xl">
             <h3 className="text-sm font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-primary" />
-              <span>Параметры вашего поиска:</span>
+              <span>Your search parameters:</span>
             </h3>
 
             {/* Slider 1: Submissions per month */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-semibold text-foreground">
-                  Откликов в месяц:
+                  Applications per month:
                 </label>
                 <span className="text-sm font-mono font-black text-primary px-2.5 py-0.5 rounded-lg bg-primary/10 border border-primary/20">
-                  {submissions} вак.
+                  {submissions} apps
                 </span>
               </div>
               <input
@@ -119,9 +119,9 @@ export default function HiringFunnelCalculator() {
                 className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
               />
               <div className="flex justify-between text-xs text-muted-foreground">
-                <span>10 откликов</span>
-                <span>100 откликов</span>
-                <span>200 откликов</span>
+                <span>10 applications</span>
+                <span>100 applications</span>
+                <span>200 applications</span>
               </div>
             </div>
 
@@ -129,7 +129,7 @@ export default function HiringFunnelCalculator() {
             <div className="space-y-3 pt-2">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-semibold text-foreground">
-                  Текущий скор вашего резюме:
+                  Current resume score:
                 </label>
                 <span
                   className={`text-sm font-mono font-black px-2.5 py-0.5 rounded-lg border ${
@@ -153,8 +153,8 @@ export default function HiringFunnelCalculator() {
                 className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
               />
               <div className="flex justify-between text-xs text-muted-foreground">
-                <span>40% (Слабый)</span>
-                <span>65% (Средний)</span>
+                <span>40% (Weak)</span>
+                <span>65% (Average)</span>
                 <span>95% (BigTech)</span>
               </div>
             </div>
@@ -163,32 +163,32 @@ export default function HiringFunnelCalculator() {
             <div className="p-4 rounded-xl border border-rose-500/30 bg-rose-500/5 space-y-1.5">
               <div className="text-xs font-bold text-rose-300 flex items-center gap-1.5">
                 <DollarSign className="w-4 h-4 text-rose-400" />
-                <span>Недополученный доход соискателя:</span>
+                <span>Lost candidate income:</span>
               </div>
               <div className="text-2xl font-black text-rose-400">
-                ~{stats.lostIncome.toLocaleString("ru-RU")} ₽
+                ~${stats.lostIncome.toLocaleString("en-US")}
               </div>
               <p className="text-xs text-muted-foreground leading-tight">
-                Из-за затягивания поиска на лишние {stats.normalMonths - 1} мес. без оптимизированного резюме и Follow-Up.
+                From stretching your search by an extra {stats.normalMonths - 1} months without an optimized resume and follow-ups.
               </p>
             </div>
 
             {/* Channel Yield Matrix */}
             <div className="space-y-2 pt-2 border-t border-border">
               <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground block">
-                Вероятность звонка рекрутера по каналам:
+                Recruiter callback rate by channel:
               </span>
               <div className="grid grid-cols-3 gap-2 text-center text-xs">
                 <div className="p-2.5 rounded-lg bg-background border border-border/80">
-                  <div className="text-xs text-muted-foreground">Рефералка</div>
+                  <div className="text-xs text-muted-foreground">Referral</div>
                   <div className="text-base font-black text-emerald-400 mt-0.5">67%</div>
                 </div>
                 <div className="p-2.5 rounded-lg bg-background border border-border/80">
-                  <div className="text-xs text-muted-foreground">Хабр Карьера</div>
+                  <div className="text-xs text-muted-foreground">Wellfound</div>
                   <div className="text-base font-black text-blue-400 mt-0.5">40%</div>
                 </div>
                 <div className="p-2.5 rounded-lg bg-background border border-border/80">
-                  <div className="text-xs text-muted-foreground">HeadHunter</div>
+                  <div className="text-xs text-muted-foreground">LinkedIn</div>
                   <div className="text-base font-black text-amber-400 mt-0.5">25%</div>
                 </div>
               </div>
@@ -204,41 +204,41 @@ export default function HiringFunnelCalculator() {
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
                     <span className="text-xs font-bold uppercase tracking-wider text-rose-400">
-                      Обычный поиск
+                      Standard search
                     </span>
                   </div>
-                  <span className="text-xs font-mono text-muted-foreground">Без Follow-Up</span>
+                  <span className="text-xs font-mono text-muted-foreground">No follow-ups</span>
                 </div>
 
                 <div className="space-y-3 text-xs">
                   <div className="flex items-center justify-between pb-2 border-b border-border/60">
-                    <span className="text-muted-foreground">Конверсия в ответ:</span>
+                    <span className="text-muted-foreground">Response conversion:</span>
                     <span className="font-bold text-foreground">{stats.normalConversion}%</span>
                   </div>
 
                   <div className="flex items-center justify-between pb-2 border-b border-border/60">
-                    <span className="text-muted-foreground">Интервью в месяц:</span>
+                    <span className="text-muted-foreground">Interviews per month:</span>
                     <span className="font-bold text-rose-300 text-sm">{stats.normalInterviews}</span>
                   </div>
 
                   <div className="flex items-center justify-between pb-2 border-b border-border/60">
-                    <span className="text-muted-foreground">Отсев роботами ATS:</span>
-                    <span className="font-bold text-rose-400">до 75% заявок</span>
+                    <span className="text-muted-foreground">Screened out by ATS bots:</span>
+                    <span className="font-bold text-rose-400">up to 75% of applications</span>
                   </div>
 
                   <div className="flex items-center justify-between pb-2 border-b border-border/60">
-                    <span className="text-muted-foreground">Среднее время ответа:</span>
-                    <span className="font-bold text-foreground">18.5 дней</span>
+                    <span className="text-muted-foreground">Average response time:</span>
+                    <span className="font-bold text-foreground">18.5 days</span>
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">Итоговых офферов:</span>
+                    <span className="text-muted-foreground">Final offers:</span>
                     <span className="font-black text-foreground text-sm">{stats.normalOffers}</span>
                   </div>
                 </div>
 
                 <div className="p-2.5 rounded-lg bg-rose-500/10 text-xs text-rose-300">
-                  ⚠️ Резюме тонет в сотнях заявок на хедхантере без системного подхода.
+                  ⚠️ Your resume drowns in hundreds of job board applications without a systematic approach.
                 </div>
               </div>
 
@@ -248,22 +248,22 @@ export default function HiringFunnelCalculator() {
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
                     <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-                      С LaunchPad AI PRO
+                      With LaunchPad AI PRO
                     </span>
                   </div>
                   <Badge variant="outline" className="text-xs bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
-                    +34% буст
+                    +34% boost
                   </Badge>
                 </div>
 
                 <div className="space-y-3 text-xs">
                   <div className="flex items-center justify-between pb-2 border-b border-border/60">
-                    <span className="text-muted-foreground">Конверсия в ответ:</span>
+                    <span className="text-muted-foreground">Response conversion:</span>
                     <span className="font-bold text-emerald-400">{stats.proBoosted}%</span>
                   </div>
 
                   <div className="flex items-center justify-between pb-2 border-b border-border/60">
-                    <span className="text-muted-foreground">Интервью в месяц:</span>
+                    <span className="text-muted-foreground">Interviews per month:</span>
                     <span className="font-black text-emerald-400 text-sm flex items-center gap-1">
                       <span>{stats.proInterviews}</span>
                       <span className="text-xs text-emerald-300">(+{stats.interviewsDiff})</span>
@@ -271,17 +271,17 @@ export default function HiringFunnelCalculator() {
                   </div>
 
                   <div className="flex items-center justify-between pb-2 border-b border-border/60">
-                    <span className="text-muted-foreground">Прохождение ATS:</span>
-                    <span className="font-bold text-emerald-400">98% (Стандарт 55/15/15/15)</span>
+                    <span className="text-muted-foreground">ATS pass rate:</span>
+                    <span className="font-bold text-emerald-400">98% (Standard 55/15/15/15)</span>
                   </div>
 
                   <div className="flex items-center justify-between pb-2 border-b border-border/60">
-                    <span className="text-muted-foreground">Среднее время ответа:</span>
-                    <span className="font-bold text-emerald-400">3.4 дня</span>
+                    <span className="text-muted-foreground">Average response time:</span>
+                    <span className="font-bold text-emerald-400">3.4 days</span>
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">Итоговых офферов:</span>
+                    <span className="text-muted-foreground">Final offers:</span>
                     <span className="font-black text-emerald-400 text-sm flex items-center gap-1">
                       <span>{stats.proOffers}</span>
                       <span className="text-xs text-emerald-300">(+{stats.offersDiff})</span>
@@ -290,7 +290,7 @@ export default function HiringFunnelCalculator() {
                 </div>
 
                 <div className="p-2.5 rounded-lg bg-emerald-500/10 text-xs text-emerald-300">
-                  ✨ Полная оцифровка буллетов XYZ, адаптация под вакансию и умные напоминания.
+                  ✨ Full XYZ bullet quantification, job-specific tailoring, and smart reminders.
                 </div>
               </div>
             </div>
@@ -300,10 +300,10 @@ export default function HiringFunnelCalculator() {
               <div>
                 <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-primary" />
-                  <span>Перестаньте терять до {stats.offersDiff} офферов каждый месяц</span>
+                  <span>Stop losing up to {stats.offersDiff} offers every month</span>
                 </h4>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Запустите бесплатный аудит резюме прямо сейчас и поднимите свой скор до 94%.
+                  Run a free resume audit right now and raise your score to 94%.
                 </p>
               </div>
 
@@ -311,7 +311,7 @@ export default function HiringFunnelCalculator() {
                 onClick={handleCta}
                 className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-xs shadow-lg shadow-primary/25 h-10 px-6 cursor-pointer shrink-0"
               >
-                <span>Увеличить скор до 94% →</span>
+                <span>Raise my score to 94% →</span>
               </Button>
             </div>
           </div>

@@ -60,7 +60,7 @@ function PrStudioContent() {
   const activeRoleLabel =
     customRole.trim() ||
     PR_TARGET_ROLES.find((r) => r.id === selectedRole)?.label ||
-    "Специалист";
+    "Professional";
 
   // Check saved keys in localStorage
   useEffect(() => {
@@ -86,7 +86,7 @@ function PrStudioContent() {
     setSelectedRole(roleId);
     setCustomRole("");
     const roleObj = PR_TARGET_ROLES.find((r) => r.id === roleId);
-    const label = roleObj?.label || "Специалист";
+    const label = roleObj?.label || "Professional";
     const freshBatch = buildPrBatchWave(label, selectedFeature, undefined, tone);
     setBatchResult(freshBatch);
     const newTexts: Record<string, string> = {};
@@ -143,7 +143,7 @@ function PrStudioContent() {
             roleName: data.roleName || activeRoleLabel,
             featureName: data.featureName || "",
             tone: data.tone || tone,
-            createdAt: data.createdAt || new Date().toLocaleDateString("ru-RU"),
+            createdAt: data.createdAt || new Date().toLocaleDateString("en-US"),
             channels: data.channels,
           };
           setBatchResult(newBatch);
@@ -156,7 +156,7 @@ function PrStudioContent() {
           return;
         }
       }
-      throw new Error("Не удалось получить структурированный ответ от /api/pr-generate");
+      throw new Error("Failed to get a structured response from /api/pr-generate");
     } catch (err) {
       console.warn("Using localized PR engine wave:", err);
       const fallback = buildPrBatchWave(activeRoleLabel, selectedFeature, undefined, tone);
@@ -205,7 +205,7 @@ function PrStudioContent() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `pr-wave-${batchResult.roleName.toLowerCase().replace(/[^a-zа-я0-9]/gi, "-")}.md`;
+    link.download = `pr-wave-${batchResult.roleName.toLowerCase().replace(/[^a-z0-9]/gi, "-")}.md`;
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -239,7 +239,7 @@ function PrStudioContent() {
             className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground font-semibold px-2 py-1.5 rounded-lg hover:bg-muted transition"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">В кабинет</span>
+            <span className="hidden sm:inline">Dashboard</span>
           </Link>
 
           <div className="h-4 w-px bg-border/80 hidden sm:block" />
@@ -258,7 +258,7 @@ function PrStudioContent() {
               <div className="flex items-center gap-1.5">
                 <span className="font-bold text-sm tracking-tight text-foreground">LaunchPad</span>
                 <Badge className="bg-gradient-to-r from-purple-500 to-indigo-500 text-white border-0 text-xs font-black tracking-wider uppercase px-1.5 py-0.5">
-                  PR-Комбайн Основателя
+                  Founder PR Machine
                 </Badge>
               </div>
             </div>
@@ -274,10 +274,17 @@ function PrStudioContent() {
             Founder Mode Active (?admin=pr)
           </Badge>
 
+          <Link href="/ad-studio">
+            <Button size="sm" className="text-xs bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 cursor-pointer">
+              <Video className="w-3.5 h-3.5 mr-1 text-emerald-400" />
+              <span>9:16 Video Generator</span>
+            </Button>
+          </Link>
+
           <Link href="/scanner">
             <Button size="sm" variant="outline" className="text-xs border-border/80 cursor-pointer">
               <Target className="w-3.5 h-3.5 mr-1 text-primary" />
-              <span>ATS-Сканер</span>
+              <span>ATS Scanner</span>
             </Button>
           </Link>
         </div>
@@ -292,15 +299,14 @@ function PrStudioContent() {
           <div className="relative z-10 max-w-3xl space-y-2">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
               <Sparkles className="w-3 h-3 text-purple-400" />
-              <span>Вирусный генератор контента в 7 каналов одновременно</span>
+              <span>Viral content generator for 7 channels at once</span>
             </div>
             <h1 className="text-xl sm:text-3xl font-black text-foreground tracking-tight">
               PR & Growth Wave Generator
             </h1>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Выберите целевую профессию и ключевую фичу LaunchPad AI — нейросеть мгновенно сгенерирует 7
-              адаптированных постов под правила Пикабу, TenChat, LinkedIn, VC.ru, Hashnode, Indie Hackers и
-              промпты для вирусных видео.
+              Choose your target profession and the key LaunchPad AI feature. The AI instantly generates 7
+              posts tailored to each channel's rules, plus prompts for viral short-form videos.
             </p>
           </div>
         </div>
@@ -310,17 +316,17 @@ function PrStudioContent() {
           <div className="flex items-center justify-between pb-3 border-b border-border/70">
             <div className="flex items-center gap-2">
               <Sliders className="w-4 h-4 text-primary" />
-              <h2 className="text-sm font-bold text-foreground">Параметры контент-волны</h2>
+              <h2 className="text-sm font-bold text-foreground">Content Wave Settings</h2>
             </div>
             <div className="flex items-center gap-2">
               {hasCustomKey ? (
                 <span className="text-xs text-emerald-400 font-medium flex items-center gap-1">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  ИИ-движок подключен
+                  AI engine connected
                 </span>
               ) : (
                 <span className="text-xs text-cyan-400 font-medium flex items-center gap-1">
-                  ⚡ Движок LaunchPad AI PRO
+                  ⚡ LaunchPad AI PRO Engine
                 </span>
               )}
             </div>
@@ -329,8 +335,8 @@ function PrStudioContent() {
           {/* 1. Target Profession Selector */}
           <div className="space-y-2.5">
             <label className="text-xs font-bold text-foreground flex items-center justify-between">
-              <span>1. Целевая профессия (для кого пишем):</span>
-              <span className="text-xs text-primary">Поддерживает любые специальности</span>
+              <span>1. Target profession (who we are writing for):</span>
+              <span className="text-xs text-primary">Supports any specialty</span>
             </label>
 
             {/* Quick Pills */}
@@ -353,7 +359,7 @@ function PrStudioContent() {
             {/* Custom Profession Input */}
             <div className="pt-1">
               <Input
-                placeholder="Или введите свою профессию (например: Финансовый директор, Врач, Шеф-повар, Дизайнер интерьеров)..."
+                placeholder="Or enter your own profession (for example: CFO, Physician, Chef, Interior Designer)..."
                 value={customRole}
                 onChange={(e) => {
                   setCustomRole(e.target.value);
@@ -375,7 +381,7 @@ function PrStudioContent() {
           {/* 2. Feature Focus Selector */}
           <div className="space-y-2.5 pt-2">
             <label className="text-xs font-bold text-foreground block">
-              2. Фокусная фича для продвижения:
+              2. Feature to spotlight:
             </label>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5">
               {PR_FEATURES.map((feat) => {
@@ -405,7 +411,7 @@ function PrStudioContent() {
           <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t border-border/60">
             <div className="flex items-center gap-1.5 p-1 rounded-xl bg-background border border-border/70 text-xs">
               <span className="text-xs uppercase font-bold text-muted-foreground px-2">
-                Тон:
+                Tone:
               </span>
               <button
                 onClick={() => handleSelectTone("viral")}
@@ -415,7 +421,7 @@ function PrStudioContent() {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                🔥 Вирусный
+                🔥 Viral
               </button>
               <button
                 onClick={() => handleSelectTone("case_study")}
@@ -425,7 +431,7 @@ function PrStudioContent() {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                📊 Кейс с цифрами
+                📊 Data-Driven Case Study
               </button>
               <button
                 onClick={() => handleSelectTone("guide")}
@@ -435,7 +441,7 @@ function PrStudioContent() {
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                🎓 Гайд
+                🎓 Guide
               </button>
             </div>
 
@@ -447,12 +453,12 @@ function PrStudioContent() {
               {isLoading ? (
                 <>
                   <RefreshCw className="w-4 h-4 animate-spin" />
-                  <span>Генерируем волну из 7 публикаций...</span>
+                  <span>Generating a wave of 7 posts...</span>
                 </>
               ) : (
                 <>
                   <Sparkles className="w-4 h-4" />
-                  <span>Сгенерировать контент-пачку (Волна)</span>
+                  <span>Generate Content Batch (Wave)</span>
                 </>
               )}
             </Button>
@@ -467,7 +473,7 @@ function PrStudioContent() {
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
                 <span className="text-xs font-bold text-foreground">
-                  Готовая контент-пачка для:
+                  Content batch ready for:
                 </span>
                 <Badge variant="outline" className="text-xs border-primary/40 text-primary">
                   {batchResult.roleName}
@@ -484,7 +490,7 @@ function PrStudioContent() {
                   className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-semibold shadow-md shadow-primary/20 cursor-pointer flex-1 sm:flex-none"
                 >
                   {copiedAll ? <Check className="w-3.5 h-3.5 mr-1" /> : <Copy className="w-3.5 h-3.5 mr-1" />}
-                  <span>{copiedAll ? "Скопированы все 7 постов!" : "Скопировать ВСЕ (Markdown)"}</span>
+                  <span>{copiedAll ? "All 7 posts copied!" : "Copy ALL (Markdown)"}</span>
                 </Button>
 
                 <Button
@@ -492,10 +498,10 @@ function PrStudioContent() {
                   variant="outline"
                   onClick={handleDownloadMarkdown}
                   className="text-xs border-border/80 cursor-pointer flex items-center gap-1"
-                  title="Скачать все посты единым .md файлом"
+                  title="Download all posts as a single .md file"
                 >
                   <Download className="w-3.5 h-3.5 text-purple-400" />
-                  <span className="hidden sm:inline">Скачать .md</span>
+                  <span className="hidden sm:inline">Download .md</span>
                 </Button>
 
                 <Button
@@ -506,7 +512,7 @@ function PrStudioContent() {
                   className="text-xs border-border/80 cursor-pointer"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 mr-1 ${isLoading ? "animate-spin" : ""}`} />
-                  <span>Обновить</span>
+                  <span>Refresh</span>
                 </Button>
               </div>
             </div>
@@ -521,7 +527,7 @@ function PrStudioContent() {
                     : "bg-card border border-border text-muted-foreground hover:text-foreground"
                 }`}
               >
-                Все 7 каналов
+                All 7 channels
               </button>
               {Object.entries(batchResult.channels).map(([id, ch]) => (
                 <button
@@ -574,7 +580,7 @@ function PrStudioContent() {
                             rel="noopener noreferrer"
                             className="text-xs text-primary hover:underline flex items-center gap-1"
                           >
-                            <span>Открыть</span>
+                            <span>Open</span>
                             <ExternalLink className="w-3 h-3" />
                           </a>
                         </div>
@@ -597,9 +603,9 @@ function PrStudioContent() {
 
                         <div className="flex items-center justify-between text-xs text-muted-foreground px-1">
                           <span>
-                            {charCount} символов • ~{wordCount} слов
+                            {charCount} characters • ~{wordCount} words
                           </span>
-                          <span className="text-emerald-400">✓ Готово к публикации</span>
+                          <span className="text-emerald-400">✓ Ready to publish</span>
                         </div>
                       </div>
 
@@ -617,12 +623,12 @@ function PrStudioContent() {
                           {isCopied ? (
                             <>
                               <Check className="w-3.5 h-3.5" />
-                              <span>Скопировано в буфер!</span>
+                              <span>Copied to clipboard!</span>
                             </>
                           ) : (
                             <>
                               <Copy className="w-3.5 h-3.5" />
-                              <span>Скопировать для {ch.platformName}</span>
+                              <span>Copy for {ch.platformName}</span>
                             </>
                           )}
                         </Button>
@@ -638,11 +644,11 @@ function PrStudioContent() {
       {/* Footer */}
       <footer className="border-t border-border/60 py-6 text-center text-xs text-muted-foreground bg-card/40 mt-12 flex flex-col items-center gap-2">
         <p>
-          LaunchPad AI PRO Growth Engine • Внутренний закрытый инструмент основателя (?admin=pr)
+          LaunchPad AI PRO Growth Engine • Private founder tool (?admin=pr)
         </p>
         <p className="text-xs text-muted-foreground/70 flex items-center gap-1 font-mono">
           <Terminal className="w-3 h-3 text-primary" />
-          <span>Консольный генератор в терминале: <code>npm run pr-wave</code></span>
+          <span>Terminal generator: <code>npm run pr-wave</code></span>
         </p>
       </footer>
     </div>
@@ -654,7 +660,7 @@ export default function PrStudioPage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-background flex items-center justify-center p-6 text-xs text-muted-foreground">
-          Загрузка PR-комбайна...
+          Loading PR Studio...
         </div>
       }
     >

@@ -17,8 +17,8 @@ interface JobRedFlagsCardProps {
 
 export function JobRedFlagsCard({
   jobText,
-  companyName = "Работодатель",
-  positionName = "Специалист",
+  companyName = "Employer",
+  positionName = "Professional",
   onToast,
 }: JobRedFlagsCardProps) {
   const analysis: JobRedFlagsAnalysis = analyzeJobRedFlags(jobText);
@@ -33,27 +33,27 @@ export function JobRedFlagsCard({
   const handleCopyQuestion = (question: string, index: number) => {
     navigator.clipboard.writeText(question);
     setCopiedQuestionIndex(index);
-    onToast("✓ Вопрос для рекрутера скопирован!");
+    onToast("✓ Recruiter question copied!");
     setTimeout(() => setCopiedQuestionIndex(null), 2000);
   };
 
   const handleGenerateAiDeepCheck = async () => {
     setIsGeneratingAi(true);
 
-    const userPrompt = `Проанализируй вакансию на позицию «${positionName}» в компании «${companyName}» и сформулируй 3 точечных вежливых вопроса рекрутеру или руководителю на первом собеседовании.
-    
-ТЕКСТ ВАКАНСИИ:
+    const userPrompt = `Analyze the "${positionName}" role at "${companyName}" and draft 3 pointed but polite questions for the recruiter or hiring manager at the first interview.
+
+JOB DESCRIPTION:
 ${jobText.slice(0, 1600)}
 
-ТРЕБОВАНИЯ:
-- Напиши ровно 3 вопроса с нумерацией 1, 2, 3.
-- Вопросы должны быть максимально дипломатичными, но вскрывать реальные подводные камни: переработки, реальный размер оклада без скрытых штрафов, причины ухода предыдущего сотрудника.
-- Пиши чистым человеческим текстом БЕЗ звёздочек **, без решёток ###, без лишней воды.`;
+REQUIREMENTS:
+- Write exactly 3 questions numbered 1, 2, 3.
+- Questions should be as diplomatic as possible while surfacing real pitfalls: overtime, actual salary without hidden penalties, and why the previous employee left.
+- Write clean human text WITHOUT asterisks **, without ###, and without filler.`;
 
     try {
       const res = await callAI({
         systemPrompt:
-          "Ты независимый консультант по карьерной безопасности. Формулируй острые дипломатичные проверочные вопросы для кандидатов без разметки markdown.",
+          "You are an independent career safety consultant. Formulate sharp, diplomatic screening questions for candidates without markdown formatting.",
         userPrompt,
         temperature: 0.3,
         mode: "interview_prep",
@@ -63,12 +63,12 @@ ${jobText.slice(0, 1600)}
         const questions = res.text
           .split(/\n+/)
           .map((line) => line.replace(/^\d+[\.\)]\s*/, "").trim())
-          .filter((line) => line.length > 20 && !line.toLowerCase().includes("вопрос"))
+          .filter((line) => line.length > 20 && !line.toLowerCase().includes("question"))
           .slice(0, 3);
 
         if (questions.length > 0) {
           setAiQuestions(questions);
-          onToast("✓ ИИ сформулировал 3 персональных вопроса для собеседования!");
+          onToast("✓ AI drafted 3 personalized interview questions!");
         } else {
           setAiQuestions(analysis.recommendedQuestions);
         }
@@ -76,7 +76,7 @@ ${jobText.slice(0, 1600)}
     } catch (err) {
       console.warn("AI questions generation error:", err);
       setAiQuestions(analysis.recommendedQuestions);
-      onToast("Использованы проверенные вопросы карьерных экспертов.");
+      onToast("Using proven questions from career experts.");
     } finally {
       setIsGeneratingAi(false);
     }
@@ -102,10 +102,10 @@ ${jobText.slice(0, 1600)}
             </div>
             <div>
               <CardTitle className="text-sm font-bold flex items-center gap-2">
-                <span>Рентген вакансии: Детектор «Красных флагов»</span>
+                <span>Job X-Ray: Red Flag Detector</span>
               </CardTitle>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Автоматический разбор текста на скрытые переработки, токсичность и размытые KPI
+                Automatic analysis of the text for hidden overtime, toxicity, and vague KPIs
               </p>
             </div>
           </div>
@@ -113,7 +113,7 @@ ${jobText.slice(0, 1600)}
           <div className="flex items-center gap-2">
             <div className="text-right">
               <span className="text-xs uppercase font-bold text-muted-foreground block">
-                Индекс адекватности
+                Sanity Index
               </span>
               <span
                 className={`text-lg font-black ${
@@ -168,19 +168,19 @@ ${jobText.slice(0, 1600)}
         <div>
           <div className="flex items-center justify-between mb-2">
             <span className="font-bold text-foreground text-xs flex items-center gap-1.5">
-              <span>Обнаруженные сигналы в вакансии:</span>
+              <span>Signals found in the job description:</span>
               <span className="px-2 py-0.5 rounded-full bg-muted text-muted-foreground text-xs">
                 {analysis.triggers.length}
               </span>
             </span>
-            <span className="text-xs text-muted-foreground">Нажмите для перевода с HR-языка</span>
+            <span className="text-xs text-muted-foreground">Click to translate from HR-speak</span>
           </div>
 
           {analysis.triggers.length === 0 ? (
             <div className="p-4 border border-dashed border-border rounded-xl text-center text-muted-foreground text-xs space-y-1">
               <ShieldCheck className="w-6 h-6 text-emerald-400 mx-auto opacity-70" />
-              <div className="font-semibold text-foreground">Прямых скрытых ловушек не обнаружено</div>
-              <p className="text-xs">Работодатель не использует типичные манипулятивные маркеры переработок.</p>
+              <div className="font-semibold text-foreground">No direct hidden traps found</div>
+              <p className="text-xs">The employer does not use typical manipulative overtime markers.</p>
             </div>
           ) : (
             <div className="space-y-2">
@@ -213,7 +213,7 @@ ${jobText.slice(0, 1600)}
 
                       <div className="flex items-center gap-1 text-muted-foreground">
                         <span className="text-xs hidden sm:inline">
-                          {isExpanded ? "Скрыть" : "Что это значит?"}
+                          {isExpanded ? "Hide" : "What does this mean?"}
                         </span>
                         {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                       </div>
@@ -223,13 +223,13 @@ ${jobText.slice(0, 1600)}
                       <div className="p-3 pt-0 border-t border-border/50 bg-background/40 space-y-2 text-xs">
                         <div>
                           <span className="text-muted-foreground block text-xs uppercase font-bold mb-0.5">
-                            🗣 Перевод с языка HR на человеческий:
+                            🗣 HR-speak translated into plain English:
                           </span>
                           <p className="text-foreground leading-relaxed font-sans">{trigger.humanTranslation}</p>
                         </div>
                         <div className="p-2.5 rounded-lg bg-primary/10 border border-primary/20 text-primary-foreground/90">
                           <span className="text-primary font-bold block text-xs uppercase mb-0.5">
-                            💡 Как проверить на интервью:
+                            💡 How to verify in the interview:
                           </span>
                           <p className="text-foreground">{trigger.advice}</p>
                         </div>
@@ -248,10 +248,10 @@ ${jobText.slice(0, 1600)}
             <div>
               <span className="font-bold text-foreground text-xs flex items-center gap-1.5">
                 <HelpCircle className="w-3.5 h-3.5 text-primary" />
-                3 вопроса для первого созвона с рекрутером
+                3 questions for your first call with the recruiter
               </span>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Задайте их, чтобы сразу проверить адекватность руководства и реальные условия
+                Ask them to quickly gauge management sanity and real working conditions
               </p>
             </div>
 
@@ -267,7 +267,7 @@ ${jobText.slice(0, 1600)}
               ) : (
                 <Sparkles className="w-3 h-3 text-amber-400" />
               )}
-              <span>{isGeneratingAi ? "Генерация с ИИ..." : "Сгенерировать с ИИ"}</span>
+              <span>{isGeneratingAi ? "Generating with AI..." : "Generate with AI"}</span>
             </Button>
           </div>
 
@@ -289,7 +289,7 @@ ${jobText.slice(0, 1600)}
                   variant="ghost"
                   onClick={() => handleCopyQuestion(q, idx)}
                   className="h-7 px-2 text-muted-foreground hover:text-foreground cursor-pointer shrink-0"
-                  title="Скопировать вопрос"
+                  title="Copy question"
                 >
                   {copiedQuestionIndex === idx ? (
                     <Check className="w-3.5 h-3.5 text-emerald-400" />

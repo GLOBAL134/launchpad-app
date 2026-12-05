@@ -30,7 +30,7 @@ export default function ProductHuntBanner({
   const handleCopyCode = () => {
     navigator.clipboard.writeText("START30");
     setCopied(true);
-    onToast("Промокод START30 скопирован в буфер обмена!");
+    onToast("Promo code START30 copied to clipboard!");
     setTimeout(() => setCopied(false), 3000);
   };
 
@@ -52,7 +52,7 @@ export default function ProductHuntBanner({
             <span className="sm:hidden">PRO</span>
           </span>
           <span className="text-xs sm:text-sm text-slate-200 truncate">
-            Скидка <strong>30%</strong> с кодом{" "}
+            Get <strong>30% off</strong> with code{" "}
             <code className="font-mono px-1 py-0.5 rounded bg-background/80 text-amber-300 font-bold border border-border">
               START30
             </code>
@@ -68,12 +68,12 @@ export default function ProductHuntBanner({
             {copied ? (
               <>
                 <Check className="w-3 h-3 text-emerald-400" />
-                <span>Скопировано!</span>
+                <span>Copied!</span>
               </>
             ) : (
               <>
                 <Copy className="w-3 h-3 text-amber-400" />
-                <span>Скопировать START30</span>
+                <span>Copy START30</span>
               </>
             )}
           </button>
@@ -83,13 +83,13 @@ export default function ProductHuntBanner({
             className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-primary text-white font-bold text-xs sm:text-sm shadow hover:opacity-90 transition cursor-pointer shrink-0"
           >
             <Sparkles className="w-3 h-3 shrink-0" />
-            <span className="hidden sm:inline">Активировать PRO</span>
+            <span className="hidden sm:inline">Activate PRO</span>
             <span className="sm:hidden">-30% PRO</span>
           </button>
 
           <button
             onClick={handleDismiss}
-            aria-label="Закрыть баннер"
+            aria-label="Close banner"
             className="p-1 rounded-md text-muted-foreground hover:text-foreground transition cursor-pointer shrink-0"
           >
             <X className="w-3.5 h-3.5" />

@@ -61,6 +61,7 @@ export default function DashboardLayout({
     activeFollowUpsCount,
     isPro,
     remainingScans,
+    remainingRewrites,
     isUpgradeModalOpen,
     setIsUpgradeModalOpen,
     upgradeReason,
@@ -73,28 +74,28 @@ export default function DashboardLayout({
   } = useApp();
 
   const navItems = [
-    { href: "/dashboard", label: "Обзор дашборда", icon: LayoutDashboard },
-    { href: "/tracker", label: "Канбан-трекер", icon: Kanban, badge: String(applications.length) },
-    { href: "/scanner", label: "ATS-сканер резюме", icon: ScanSearch, highlight: true },
-    { href: "/cover-letter", label: "Генератор писем", icon: PenTool },
+    { href: "/dashboard", label: "Dashboard Overview", icon: LayoutDashboard },
+    { href: "/tracker", label: "Kanban Tracker", icon: Kanban, badge: String(applications.length) },
+    { href: "/scanner", label: "Resume ATS Scanner", icon: ScanSearch, highlight: true },
+    { href: "/cover-letter", label: "Cover Letter Generator", icon: PenTool },
     {
       href: "/follow-ups",
-      label: "Напоминания",
+      label: "Reminders",
       icon: BellRing,
       badge: String(activeFollowUpsCount),
       badgeColor: activeFollowUpsCount > 0 ? "bg-amber-500/20 text-amber-400" : "bg-muted text-muted-foreground",
     },
-    { href: "/analytics", label: "Аналитика воронки", icon: BarChart3 },
-    { href: "/examples", label: "Примеры резюме (95%)", icon: Sparkles },
+    { href: "/analytics", label: "Pipeline Analytics", icon: BarChart3 },
+    { href: "/examples", label: "Resume Examples (95%)", icon: Sparkles },
   ];
 
   const getPageTitle = () => {
-    if (pathname.includes("/tracker")) return "Канбан-трекер вакансий";
-    if (pathname.includes("/scanner")) return "AI ATS-сканер резюме";
-    if (pathname.includes("/cover-letter")) return "Генератор сопроводительных писем";
-    if (pathname.includes("/follow-ups")) return "Центр напоминаний (Follow-Up)";
-    if (pathname.includes("/analytics")) return "Аналитика конверсий и воронки";
-    return "Командный центр поиска работы";
+    if (pathname.includes("/tracker")) return "Job Application Kanban Tracker";
+    if (pathname.includes("/scanner")) return "AI Resume ATS Scanner";
+    if (pathname.includes("/cover-letter")) return "Cover Letter Generator";
+    if (pathname.includes("/follow-ups")) return "Follow-Up Reminder Center";
+    if (pathname.includes("/analytics")) return "Conversion and Pipeline Analytics";
+    return "Job Search Command Center";
   };
 
   const handleQuickAudit = () => {
@@ -155,7 +156,7 @@ export default function DashboardLayout({
         {/* Navigation list */}
         <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
           <div className="px-3 pb-2 text-xs uppercase font-bold tracking-wider text-muted-foreground/70">
-            Рабочая область
+            Workspace
           </div>
 
           {navItems.map((item) => {
@@ -194,7 +195,7 @@ export default function DashboardLayout({
           })}
 
           <div className="pt-6 px-3 pb-2 text-xs uppercase font-bold tracking-wider text-muted-foreground/70">
-            Переходы
+            Shortcuts
           </div>
           {showPrStudio && (
             <Link
@@ -203,7 +204,7 @@ export default function DashboardLayout({
             >
               <div className="flex items-center gap-3">
                 <Sparkles className="w-4 h-4 text-purple-400" />
-                <span>PR-Комбайн (?admin=pr)</span>
+                <span>PR Engine (?admin=pr)</span>
               </div>
               <span className="text-xs font-bold px-1.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300">
                 GROWTH
@@ -216,7 +217,7 @@ export default function DashboardLayout({
           >
             <div className="flex items-center gap-3">
               <ExternalLink className="w-4 h-4" />
-              <span>Главная страница</span>
+              <span>Home Page</span>
             </div>
             <ChevronRight className="w-3.5 h-3.5 opacity-50" />
           </Link>
@@ -228,7 +229,7 @@ export default function DashboardLayout({
           >
             <div className="flex items-center gap-2.5">
               <GraduationCap className="w-4 h-4 text-indigo-400" />
-              <span>🎓 Обучение / Инструкция</span>
+              <span>🎓 Tutorial / Guide</span>
             </div>
             <ChevronRight className="w-3 h-3 opacity-60" />
           </button>
@@ -239,44 +240,53 @@ export default function DashboardLayout({
           {isPro ? (
             <div className="p-3 rounded-xl border border-emerald-500/40 bg-gradient-to-br from-emerald-500/15 to-card space-y-1.5">
               <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-400">
-                <Sparkles className="w-3.5 h-3.5" /> ✨ PRO Активен
+                <Sparkles className="w-3.5 h-3.5" /> ✨ PRO Active
               </div>
               <p className="text-xs text-muted-foreground leading-tight">
-                Безлимитный AI ATS-сканер, генерация писем и полный доступ к сервису.
+                Unlimited AI ATS scanner, cover letter generation, and full access to the service.
               </p>
             </div>
           ) : (
             <div className="p-3 rounded-xl border border-indigo-500/30 bg-gradient-to-br from-indigo-500/15 to-card space-y-2">
               <div className="flex items-center justify-between text-xs font-bold text-foreground">
                 <span className="flex items-center gap-1.5 text-indigo-400">
-                  <Sparkles className="w-3.5 h-3.5" /> Тариф Free
+                  <Sparkles className="w-3.5 h-3.5" /> Free Plan
                 </span>
-                <span className="text-xs text-indigo-300/80 font-mono">1 улучшение</span>
+                <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-bold ${
+                  remainingRewrites > 0
+                    ? "bg-indigo-500/20 text-indigo-300"
+                    : "bg-rose-500/20 text-rose-300"
+                }`}>
+                  {remainingRewrites > 0 ? `${remainingRewrites} credit` : "0 credits"}
+                </span>
+                <span className="text-xs text-indigo-300/80 font-mono">1 improvement</span>
               </div>
               <p className="text-xs text-muted-foreground leading-tight">
-                Базовый ATS-сканер, рентген вакансий и 1 пробное AI-улучшение.
+                {remainingRewrites > 0
+                  ? "Basic ATS scanner, job X-ray, and 1 trial AI improvement."
+                  : "Trial AI improvement used. Upgrade to Pro for unlimited tailoring."}
               </p>
               <Button
                 size="sm"
                 onClick={() => {
-                  setUpgradeReason("Выберите тариф для безлимитной адаптации резюме и выхода на оффер.");
+                  setUpgradeReason("Choose a plan for unlimited resume tailoring and land your offer.");
                   setIsUpgradeModalOpen(true);
                 }}
                 className="w-full h-7 text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-semibold cursor-pointer"
               >
-                💎 Перейти на Pro (от 290 ₽)
+                💎 Upgrade to Pro (from $9)
               </Button>
             </div>
           )}
         </div>
 
-        {/* User footer (Интерактивный профиль соискателя + Кнопка выхода Logout) */}
+        {/* User footer (Interactive applicant profile + Logout button) */}
         <div className="p-3 border-t border-border/70 bg-card/40">
           <div className="w-full flex items-center justify-between p-2 rounded-lg bg-background/50 hover:bg-muted/70 border border-border/50 transition">
             <button
               onClick={() => setIsProfileModalOpen(true)}
               className="flex items-center gap-2.5 overflow-hidden text-left flex-1 cursor-pointer"
-              title="Нажмите, чтобы редактировать профиль"
+              title="Click to edit your profile"
             >
               <Avatar className="w-8 h-8 rounded-full border border-primary/30 shrink-0">
                 <AvatarFallback className="bg-primary/20 text-primary font-bold text-xs">
@@ -288,7 +298,7 @@ export default function DashboardLayout({
                   <span>{userProfile.name}</span>
                   {authSession?.isDemo && (
                     <span className="text-xs px-1 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono font-bold">
-                      ДЕМО
+                      DEMO
                     </span>
                   )}
                 </div>
@@ -299,21 +309,21 @@ export default function DashboardLayout({
             {/* Logout button */}
             <button
               onClick={handleLogout}
-              title="Выйти из аккаунта (Logout)"
+              title="Sign out of your account (Logout)"
               className="text-muted-foreground hover:text-rose-400 p-1.5 rounded-lg hover:bg-rose-500/10 transition cursor-pointer shrink-0 ml-1"
             >
               <LogOut className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Legal Links (152-ФЗ РФ) */}
+          {/* Legal Links */}
           <div className="mt-2 pt-2 border-t border-border/40 flex items-center justify-between text-xs text-muted-foreground/60 px-1">
             <Link href="/privacy" className="hover:text-primary transition-colors underline">
-              Политика (152-ФЗ)
+              Privacy Policy
             </Link>
             <span>•</span>
             <Link href="/terms" className="hover:text-primary transition-colors underline">
-              Оферта
+              Terms of Service
             </Link>
           </div>
         </div>
@@ -393,10 +403,10 @@ export default function DashboardLayout({
                       >
                         <div className="flex items-center gap-3">
                           <GraduationCap className="w-4 h-4 text-indigo-400" />
-                          <span>🎓 Обучение и инструкция</span>
+                          <span>🎓 Tutorial and Guide</span>
                         </div>
                         <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300">
-                          ГИД
+                          GUIDE
                         </span>
                       </button>
 
@@ -408,7 +418,7 @@ export default function DashboardLayout({
                         >
                           <div className="flex items-center gap-3">
                             <Sparkles className="w-4 h-4 text-purple-400" />
-                            <span>PR-Комбайн (?admin=pr)</span>
+                            <span>PR Engine (?admin=pr)</span>
                           </div>
                           <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300">
                             GROWTH
@@ -435,7 +445,7 @@ export default function DashboardLayout({
                     </div>
                     <button
                       onClick={handleLogout}
-                      title="Выйти"
+                      title="Sign out"
                       className="text-muted-foreground hover:text-rose-400 p-1.5"
                     >
                       <LogOut className="w-4 h-4" />
@@ -456,19 +466,19 @@ export default function DashboardLayout({
             {isPro ? (
               <div className="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-semibold shadow-sm shrink-0">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">✨ PRO Активен</span>
+                <span className="hidden sm:inline">✨ PRO Active</span>
                 <span className="sm:hidden">PRO</span>
               </div>
             ) : (
               <button
                 onClick={() => {
-                  setUpgradeReason("Выберите тариф для безлимитной адаптации резюме и выхода на оффер.");
+                  setUpgradeReason("Choose a plan for unlimited resume tailoring and land your offer.");
                   setIsUpgradeModalOpen(true);
                 }}
                 className="inline-flex items-center gap-1 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/10 text-indigo-300 hover:text-white hover:bg-indigo-500/20 text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Sparkles className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-                <span className="hidden sm:inline">💎 Перейти на PRO (от 290 ₽)</span>
+                <span className="hidden sm:inline">💎 Upgrade to PRO (from $9)</span>
                 <span className="sm:hidden">💎 PRO</span>
               </button>
             )}
@@ -479,13 +489,13 @@ export default function DashboardLayout({
               size="sm"
               onClick={openOnboarding}
               className="hidden md:flex text-xs font-medium border-indigo-500/30 bg-indigo-500/10 text-indigo-300 hover:bg-indigo-500/20 cursor-pointer"
-              title="Интерактивное обучение и инструкция по работе с LaunchPad"
+              title="Interactive tutorial and guide for using LaunchPad"
             >
               <GraduationCap className="w-3.5 h-3.5 mr-1.5 text-indigo-400" />
-              🎓 Обучение
+              🎓 Tutorial
             </Button>
 
-            {/* Быстрый аудит (переводит на /scanner и запускает свежий расчет) */}
+            {/* Quick audit (navigates to /scanner and runs a fresh scan) */}
             <Button
               variant="outline"
               size="sm"
@@ -493,7 +503,7 @@ export default function DashboardLayout({
               className="hidden sm:flex text-xs font-medium border-border/80 cursor-pointer"
             >
               <ScanSearch className="w-3.5 h-3.5 mr-1.5 text-primary" />
-              Быстрый аудит
+              Quick Audit
             </Button>
 
             {/* Quick Add Job Button */}
@@ -503,8 +513,8 @@ export default function DashboardLayout({
               className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-semibold shadow-sm shadow-primary/20 cursor-pointer h-8 sm:h-9 px-2 sm:px-3 shrink-0"
             >
               <Plus className="w-3.5 h-3.5 sm:mr-1" />
-              <span className="hidden sm:inline">Добавить отклик</span>
-              <span className="sm:hidden">Отклик</span>
+              <span className="hidden sm:inline">Add Application</span>
+              <span className="sm:hidden">Apply</span>
             </Button>
           </div>
         </header>
@@ -518,7 +528,7 @@ export default function DashboardLayout({
                 <div className="flex items-center gap-2.5 text-center sm:text-left">
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0" />
                   <span>
-                    Вы просматриваете <strong>демонстрационный кабинет</strong> с примерами вакансий (Яндекс, Т-Банк, Авито).
+                    You are viewing the <strong>demo workspace</strong> with sample jobs (Google, Stripe, eBay).
                   </span>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
@@ -529,14 +539,14 @@ export default function DashboardLayout({
                     className="h-7 text-xs border-amber-500/40 text-amber-300 hover:bg-amber-500/20 hover:text-white cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5 mr-1" />
-                    Очистить демо / С чистого листа
+                    Clear Demo / Start Fresh
                   </Button>
                   <Button
                     size="sm"
                     onClick={() => openAuthModal("register")}
                     className="h-7 text-xs bg-primary hover:bg-primary/90 text-primary-foreground font-semibold cursor-pointer shadow-sm shadow-primary/25"
                   >
-                    ✨ Создать свой личный кабинет
+                    ✨ Create Your Own Workspace
                   </Button>
                 </div>
               </div>
@@ -547,10 +557,10 @@ export default function DashboardLayout({
               <div className="p-3 sm:px-4 rounded-xl bg-gradient-to-r from-primary/15 via-primary/10 to-card border border-primary/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs shadow-sm">
                 <div className="flex items-center gap-2 text-left">
                   <span className="px-1.5 py-0.5 rounded bg-primary text-primary-foreground font-black text-xs tracking-wide uppercase shrink-0">
-                    Акция
+                    Promo
                   </span>
                   <span className="text-foreground text-xs sm:text-sm">
-                    Скидка <strong>30%</strong> на полный доступ к PRO по промокоду <code className="bg-background/80 px-1.5 py-0.5 rounded font-mono font-bold text-primary border border-primary/20">START30</code>
+                    <strong>30% off</strong> full PRO access with promo code <code className="bg-background/80 px-1.5 py-0.5 rounded font-mono font-bold text-primary border border-primary/20">START30</code>
                   </span>
                 </div>
                 <Button
@@ -558,7 +568,7 @@ export default function DashboardLayout({
                   onClick={() => setIsUpgradeModalOpen(true)}
                   className="w-full sm:w-auto h-7 text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shrink-0 cursor-pointer"
                 >
-                  Активировать со скидкой
+                  Activate Discount
                 </Button>
               </div>
             )}

@@ -37,7 +37,7 @@ export function ViralBonusModal({
   onClose,
   beforeScore = 62,
   afterScore = 94,
-  targetRole = "специалиста",
+  targetRole = "specialist",
 }: ViralBonusModalProps) {
   const { remainingScans, isPro, addBonusScans, showToast } = useApp();
   const [copiedReview, setCopiedReview] = useState(false);
@@ -47,13 +47,13 @@ export function ViralBonusModal({
   const actualBefore = beforeScore > 0 ? beforeScore : 62;
   const actualAfter = afterScore >= actualBefore ? afterScore : 94;
 
-  const reviewText = `Прогнал своё резюме через ATS-сканер LaunchPad AI — поднял скор с ${actualBefore}% до ${actualAfter}% за минуту и нашёл скрытые красные флаги работодателя: ${shareUrl}`;
+  const reviewText = `I ran my resume through the LaunchPad AI ATS scanner — raised my score from ${actualBefore}% to ${actualAfter}% in a minute and found the hidden employer red flags: ${shareUrl}`;
 
   const handleClaim = () => {
     if (!claimed) {
       addBonusScans(3);
       setClaimed(true);
-      showToast("🎉 Вам начислено +3 PRO-проверки резюме в подарок!");
+      showToast("🎉 You received +3 free PRO resume scans as a gift!");
     }
   };
 
@@ -69,7 +69,7 @@ export function ViralBonusModal({
     const tgUrl = `https://t.me/share/url?url=${encodeURIComponent(
       shareUrl
     )}&text=${encodeURIComponent(
-      `Прогнал своё резюме через ATS-сканер LaunchPad AI — поднял скор с ${actualBefore}% до ${actualAfter}% за минуту и нашёл красные флаги работодателя:`
+      `I ran my resume through the LaunchPad AI ATS scanner — raised my score from ${actualBefore}% to ${actualAfter}% in a minute and found the employer's red flags:`
     )}`;
     window.open(tgUrl, "_blank", "noopener,noreferrer");
   };
@@ -82,14 +82,14 @@ export function ViralBonusModal({
     window.open(waUrl, "_blank", "noopener,noreferrer");
   };
 
-  const handleShareVk = () => {
+  const handleShareX = () => {
     handleClaim();
-    const vkUrl = `https://vk.com/share.php?url=${encodeURIComponent(
+    const xUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(
       shareUrl
-    )}&title=${encodeURIComponent(
-      `ATS-аудит резюме: поднял скор с ${actualBefore}% до ${actualAfter}%`
-    )}&comment=${encodeURIComponent(reviewText)}`;
-    window.open(vkUrl, "_blank", "noopener,noreferrer");
+    )}&text=${encodeURIComponent(
+      `Resume ATS audit: raised my score from ${actualBefore}% to ${actualAfter}%`
+    )}`;
+    window.open(xUrl, "_blank", "noopener,noreferrer");
   };
 
   const handleShareLinkedIn = () => {
@@ -110,16 +110,16 @@ export function ViralBonusModal({
             </div>
             <div>
               <DialogTitle className="text-base sm:text-lg font-black flex items-center gap-2">
-                <span>Разблокировать +3 PRO-проверки</span>
+                <span>Unlock +3 PRO scans</span>
                 <Badge
                   variant="outline"
                   className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-xs font-bold"
                 >
-                  Бесплатно
+                  Free
                 </Badge>
               </DialogTitle>
               <DialogDescription className="text-xs text-muted-foreground">
-                Поделитесь сервисом с коллегами или друзьями в поиске работы
+                Share the service with colleagues or friends who are job hunting
               </DialogDescription>
             </div>
           </div>
@@ -131,14 +131,14 @@ export function ViralBonusModal({
             <div className="flex items-center justify-between text-xs font-bold text-foreground">
               <span className="flex items-center gap-1.5 text-emerald-400">
                 <TrendingUp className="w-3.5 h-3.5" />
-                <span>Ваш прогресс оптимизации</span>
+                <span>Your optimization progress</span>
               </span>
               <span className="text-xs font-mono text-emerald-300">
                 {actualBefore}% → {actualAfter}% ATS
               </span>
             </div>
             <p className="text-xs text-muted-foreground leading-snug">
-              Ваше резюме проходит фильтры корпоративных ATS-роботов и оцифровано по формуле Google X-Y-Z.
+              Your resume passes corporate ATS bot filters and is quantified using the Google X-Y-Z formula.
             </p>
           </div>
 
@@ -147,24 +147,24 @@ export function ViralBonusModal({
             <div className="flex items-center gap-2.5">
               <Users className="w-4 h-4 text-primary" />
               <div>
-                <p className="text-xs font-semibold text-foreground">Текущий баланс проверок</p>
+                <p className="text-xs font-semibold text-foreground">Current scan balance</p>
                 <p className="text-xs text-muted-foreground">
                   {isPro
-                    ? "У вас безлимитный PRO доступ"
-                    : `Осталось бесплатных проверок: ${remainingScans}`}
+                    ? "You have unlimited PRO access"
+                    : `Free scans remaining: ${remainingScans}`}
                 </p>
               </div>
             </div>
             {claimed ? (
               <Badge className="bg-emerald-500 text-white text-xs font-bold shadow-sm">
-                +3 начислено!
+                +3 added!
               </Badge>
             ) : (
               <Badge
                 variant="outline"
                 className="bg-amber-500/10 text-amber-300 border-amber-500/30 text-xs font-bold"
               >
-                +3 в подарок
+                +3 free
               </Badge>
             )}
           </div>
@@ -174,12 +174,12 @@ export function ViralBonusModal({
             <label className="text-xs font-bold text-muted-foreground flex items-center justify-between">
               <span className="flex items-center gap-1 text-foreground">
                 <MessageSquare className="w-3.5 h-3.5 text-primary" />
-                Готовый текст отзыва (скопировать в 1 клик):
+                Ready-to-share review text (copy in one click):
               </span>
-              <span className="text-xs text-emerald-400">Мгновенный бонус</span>
+              <span className="text-xs text-emerald-400">Instant bonus</span>
             </label>
             <div className="p-3 rounded-xl bg-background/80 border border-border/80 text-xs text-foreground/90 font-sans leading-relaxed">
-              «{reviewText}»
+              &quot;{reviewText}&quot;
             </div>
 
             <Button
@@ -189,12 +189,12 @@ export function ViralBonusModal({
               {copiedReview ? (
                 <>
                   <Check className="w-3.5 h-3.5" />
-                  <span>Текст отзыва скопирован! +3 проверки начислены</span>
+                  <span>Review text copied! +3 scans added</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5" />
-                  <span>Скопировать готовый текст отзыва (+3 проверки)</span>
+                  <span>Copy ready-made review text (+3 scans)</span>
                 </>
               )}
             </Button>
@@ -203,7 +203,7 @@ export function ViralBonusModal({
           {/* 4 Social 1-Click Share Buttons */}
           <div className="space-y-1.5 pt-1">
             <span className="text-xs font-bold text-muted-foreground block">
-              Или поделитесь напрямую в 1 клик:
+              Or share directly in one click:
             </span>
 
             <div className="grid grid-cols-2 gap-2">
@@ -226,11 +226,11 @@ export function ViralBonusModal({
               </button>
 
               <button
-                onClick={handleShareVk}
+                onClick={handleShareX}
                 className="p-2.5 rounded-xl bg-[#0077FF]/15 hover:bg-[#0077FF]/25 border border-[#0077FF]/40 text-[#0077FF] text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"
               >
                 <Share2 className="w-3.5 h-3.5" />
-                <span>ВКонтакте</span>
+                <span>X (Twitter)</span>
                 <ExternalLink className="w-3 h-3 opacity-60" />
               </button>
 
@@ -249,14 +249,14 @@ export function ViralBonusModal({
             <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-center animate-in fade-in">
               <p className="text-xs text-emerald-300 font-semibold flex items-center justify-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                Бонус активирован! +3 проверки уже на вашем балансе.
+                Bonus activated! +3 scans are already in your balance.
               </p>
             </div>
           )}
 
           <div className="flex justify-end pt-1">
             <Button variant="ghost" size="sm" onClick={onClose} className="text-xs">
-              Закрыть
+              Close
             </Button>
           </div>
         </div>

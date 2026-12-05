@@ -70,15 +70,15 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
 
       if (res.ok) {
         const data = await res.json();
-        setTestResult(`✓ Успешно подключено к провайдеру: ${data.provider || "AI Engine"}`);
-        showToast("✓ Настройки нейросети сохранены и проверены!");
+        setTestResult(`✓ Successfully connected to provider: ${data.provider || "AI Engine"}`);
+        showToast("✓ AI settings saved and verified!");
       } else {
-        setTestResult("⚠️ Запрос обработан локальным резервным ИИ-движком");
-        showToast("Настройки сохранены");
+        setTestResult("⚠️ Request handled by the local fallback AI engine");
+        showToast("Settings saved");
       }
     } catch {
-      setTestResult("⚠️ Настройки сохранены, активен автономный ИИ-движок");
-      showToast("Настройки сохранены");
+      setTestResult("⚠️ Settings saved, standalone AI engine is active");
+      showToast("Settings saved");
     } finally {
       setIsTesting(false);
     }
@@ -92,7 +92,7 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
       localStorage.removeItem("lp_gemini_api_key");
     }
     setTestResult(null);
-    showToast("Ключи очищены. Включён встроенный ИИ-движок LaunchPad.");
+    showToast("Keys cleared. LaunchPad built-in AI engine is now enabled.");
   };
 
   const hasCustomKey = Boolean(groqKey.trim() || geminiKey.trim());
@@ -107,7 +107,7 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
             </div>
             <div>
               <DialogTitle className="text-base sm:text-lg font-bold flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                <span>Настройки нейросети (LLM)</span>
+                <span>AI model settings (LLM)</span>
                 <Badge
                   variant="outline"
                   className={
@@ -116,11 +116,11 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
                       : "bg-blue-500/10 text-blue-400 border-blue-500/30 text-xs"
                   }
                 >
-                  {hasCustomKey ? "Пользовательский API" : "Встроенный ИИ"}
+                  {hasCustomKey ? "Custom API" : "Built-in AI"}
                 </Badge>
               </DialogTitle>
               <DialogDescription className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-                Подключите персональный ключ или используйте встроенный ИИ без ключей
+                Connect your personal key or use the built-in AI with no keys
               </DialogDescription>
             </div>
           </div>
@@ -132,15 +132,15 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
             <div className="flex items-center justify-between text-xs font-semibold">
               <span className="flex items-center gap-1.5 text-foreground">
                 <Cpu className="w-4 h-4 text-primary" />
-                Текущий статус генерации:
+                Current generation status:
               </span>
               <span className="text-emerald-400 flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                Всегда активен (100% аптайм)
+                Always on (100% uptime)
               </span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              LaunchPad AI PRO работает «из коробки» на встроенном умном ИИ-движке карьеры. Если вы хотите максимальную мощность моделей 70B параметров (Llama 3.3 70B или Gemini Flash), вы можете бесплатно выпустить персональный ключ за 30 секунд.
+              LaunchPad AI PRO works out of the box on the built-in smart career AI engine. If you want maximum power from 70B-parameter models (Llama 3.3 70B or Gemini Flash), you can issue a personal key for free in 30 seconds.
             </p>
           </div>
 
@@ -149,7 +149,7 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
             <div className="flex items-center justify-between text-xs">
               <label className="font-bold flex items-center gap-1.5 text-foreground">
                 <Key className="w-3.5 h-3.5 text-amber-400" />
-                Ключ Groq API (Llama 3.3 70B — Бесплатно)
+                Groq API key (Llama 3.3 70B — Free)
               </label>
               <a
                 href="https://console.groq.com/keys"
@@ -157,7 +157,7 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
                 rel="noopener noreferrer"
                 className="text-primary hover:underline flex items-center gap-1 text-xs"
               >
-                <span>Получить бесплатно</span>
+                <span>Get one for free</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
             </div>
@@ -169,7 +169,7 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
               className="text-xs font-mono bg-background/80 border-border h-9"
             />
             <p className="text-xs text-muted-foreground">
-              ⚡ Лимит: до 14 400 запросов в сутки без привязки банковской карты.
+              ⚡ Limit: up to 14,400 requests per day with no credit card required.
             </p>
           </div>
 
@@ -178,7 +178,7 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
             <div className="flex items-center justify-between text-xs">
               <label className="font-bold flex items-center gap-1.5 text-foreground">
                 <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-                Ключ Google Gemini (Gemini 1.5 Flash — Бесплатно)
+                Google Gemini key (Gemini 1.5 Flash — Free)
               </label>
               <a
                 href="https://aistudio.google.com/app/apikey"
@@ -186,7 +186,7 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
                 rel="noopener noreferrer"
                 className="text-primary hover:underline flex items-center gap-1 text-xs"
               >
-                <span>Получить бесплатно</span>
+                <span>Get one for free</span>
                 <ExternalLink className="w-3 h-3" />
               </a>
             </div>
@@ -198,7 +198,7 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
               className="text-xs font-mono bg-background/80 border-border h-9"
             />
             <p className="text-xs text-muted-foreground">
-              ⚡ Лимит: 15 запросов в минуту бесплатно через Google AI Studio.
+              ⚡ Limit: 15 requests per minute for free through Google AI Studio.
             </p>
           </div>
 
@@ -222,7 +222,7 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
                 onClick={handleClearKeys}
                 className="text-xs text-rose-400 hover:text-rose-300 hover:bg-rose-500/10"
               >
-                Очистить ключи
+                Clear keys
               </Button>
             ) : (
               <div />
@@ -230,7 +230,7 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
 
             <div className="flex items-center gap-2">
               <Button variant="outline" size="sm" onClick={onClose} className="text-xs">
-                Отмена
+                Cancel
               </Button>
               <Button
                 size="sm"
@@ -241,12 +241,12 @@ export function AiSettingsModal({ isOpen, onClose }: AiSettingsModalProps) {
                 {isTesting ? (
                   <>
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    <span>Проверка...</span>
+                    <span>Testing...</span>
                   </>
                 ) : (
                   <>
                     <Check className="w-3.5 h-3.5" />
-                    <span>Сохранить настройки</span>
+                    <span>Save settings</span>
                   </>
                 )}
               </Button>

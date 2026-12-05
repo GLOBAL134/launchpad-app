@@ -46,8 +46,8 @@ interface JobXRayCardProps {
 
 export function JobXRayCard({
   jobText,
-  companyName = "Работодатель",
-  positionName = "Специалист",
+  companyName = "Employer",
+  positionName = "Professional",
   onToast,
 }: JobXRayCardProps) {
   const [isLoading, setIsLoading] = useState(false);
@@ -64,19 +64,19 @@ export function JobXRayCard({
   const handleAnalyzeXRay = async () => {
     setIsLoading(true);
 
-    const systemPrompt = `Ты эксперт по детекции корпоративной токсичности и автор вирусных разборов вакансий для TikTok/Reels.
-Твоя задача — провести жесткий, честный и зрелищный «Рентген вакансии» с переводом с языка HR на человеческий.
-Для позиции «${positionName}» в компании «${companyName}»:
-1. Оцени честность и токсичность:
-   - toxicityIndex: "high" (если много скрытых переработок) | "medium" | "safe" (если зрелая адекватная вакансия)
-   - toxicityLabel: например, "🔴 Высокий риск переработок" или "🟢 Адекватный работодатель"
-   - adequacyScore: число от 0 до 100
-   - summaryVerdict: хлесткий вердикт на 1-2 предложения
-2. Перевод с HR-языка на человеческий: вытащи 3-4 РЕАЛЬНЫЕ ЦИТАТЫ из текста вакансии и расшифруй их скрытый смысл
-3. Скрытая боль руководителя: чего боится босс и кого на самом деле ищут
-4. Магическая фраза: точная фраза, которую сказать на собеседовании, чтобы получить оффер
+    const systemPrompt = `You are an expert at detecting corporate toxicity and writing viral job breakdowns for TikTok/Reels.
+Your task is to perform a hard-hitting, honest, and entertaining "Job X-Ray" that translates HR-speak into plain human language.
+For the "${positionName}" role at "${companyName}":
+1. Assess honesty and toxicity:
+   - toxicityIndex: "high" (if there is a lot of hidden overtime) | "medium" | "safe" (if it is a mature, sane job)
+   - toxicityLabel: e.g. "🔴 High overtime risk" or "🟢 Reasonable employer"
+   - adequacyScore: a number from 0 to 100
+   - summaryVerdict: a punchy 1-2 sentence verdict
+2. HR-speak to human translation: pull 3-4 REAL QUOTES from the job text and decode their hidden meaning
+3. Hiring manager's hidden pain: what the boss fears and who they are really hiring
+4. Magic phrase: the exact phrase to say in the interview to get the offer
 
-Отвечай СТРОГО в формате валидного JSON (без markdown-оберток):
+Respond STRICTLY in valid JSON (no markdown wrappers):
 {
   "toxicityIndex": "high" | "medium" | "safe",
   "toxicityLabel": "...",
@@ -84,8 +84,8 @@ export function JobXRayCard({
   "summaryVerdict": "...",
   "quotesTranslation": [
     {
-      "hrQuote": "Цитата из вакансии",
-      "realMeaning": "Что это значит на самом деле",
+      "hrQuote": "Quote from the job description",
+      "realMeaning": "What it actually means",
       "severity": "high" | "medium" | "low"
     }
   ],
@@ -93,13 +93,13 @@ export function JobXRayCard({
   "magicOfferPhrase": "..."
 }`;
 
-    const userPrompt = `КОМПАНИЯ: ${companyName}
-ДОЛЖНОСТЬ: ${positionName}
+    const userPrompt = `COMPANY: ${companyName}
+ROLE: ${positionName}
 
-ТЕКСТ ВАКАНСИИ:
+JOB DESCRIPTION:
 ${jobText.slice(0, 1800)}
 
-Сделай зрелищный Рентген вакансии в формате JSON.`;
+Produce a dramatic Job X-Ray in JSON format.`;
 
     try {
       const res = await callAI({
@@ -128,24 +128,24 @@ ${jobText.slice(0, 1800)}
 
   const handleCopySocialPost = () => {
     if (!data) return;
-    const post = `🚩 РЕНТГЕН ВАКАНСИИ: ПЕРЕВОД С HR-ЯЗЫКА НА ЧЕЛОВЕЧЕСКИЙ
-Вакансия: ${positionName} в ${companyName}
-Индекс честности: ${data.toxicityLabel} (${data.adequacyScore}/100)
+    const post = `🚩 JOB X-RAY: HR-SPEAK TRANSLATED INTO PLAIN ENGLISH
+Role: ${positionName} at ${companyName}
+Honesty index: ${data.toxicityLabel} (${data.adequacyScore}/100)
 
-🗣 ЧТО ПИШУТ В ВАКАНСИИ ➔ ЧТО ЭТО ЗНАЧИТ:
+🗣 WHAT THE JOB SAYS ➔ WHAT IT MEANS:
 ${data.quotesTranslation
-  .map((q, idx) => `${idx + 1}) В вакансии: «${q.hrQuote}»\n   На самом деле: ${q.realMeaning}`)
+  .map((q, idx) => `${idx + 1}) The job says: "${q.hrQuote}"\n   Actually: ${q.realMeaning}`)
   .join("\n\n")}
 
-🎯 СКРЫТАЯ БОЛЬ БОССА:
+🎯 THE BOSS'S HIDDEN PAIN:
 ${data.hiddenBossPain}
 
-💬 ФРАЗА, КОТОРАЯ ГАРАНТИРУЕТ ОФФЕР:
-«${data.magicOfferPhrase}»
+💬 THE PHRASE THAT GUARANTEES THE OFFER:
+"${data.magicOfferPhrase}"
 
-Проверено через LaunchPad AI PRO 🚀`;
+Verified with LaunchPad AI PRO 🚀`;
 
-    handleCopyText(post, "social", "✓ Разбор скопирован! Готово для поста в Reels / TikTok / TG");
+    handleCopyText(post, "social", "✓ Breakdown copied! Ready for a Reels / TikTok / TG post");
   };
 
   return (
@@ -158,14 +158,14 @@ ${data.hiddenBossPain}
             </div>
             <div>
               <CardTitle className="text-sm sm:text-base font-bold flex items-center gap-2">
-                <span>Рентген вакансии: Перевод с HR-языка</span>
+                <span>Job X-Ray: HR-Speak Translation</span>
                 <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 hidden sm:inline-flex items-center gap-1">
                   <Flame className="w-3 h-3 text-rose-400" />
                   <span>Viral X-Ray</span>
                 </span>
               </CardTitle>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Автоматическая расшифровка скрытой токсичности, истинных мотивов работодателя и боли босса
+                Automatic decoding of hidden toxicity, the employer's true motives, and the boss's pain
               </p>
             </div>
           </div>
@@ -175,7 +175,7 @@ ${data.hiddenBossPain}
               <div className="flex items-center gap-2 bg-background/60 border border-border/80 px-3 py-1.5 rounded-xl">
                 <div className="text-right">
                   <span className="text-xs uppercase font-bold text-muted-foreground block">
-                    Честность вакансии
+                    Job Honesty
                   </span>
                   <span
                     className={`text-base font-black font-mono leading-none ${
@@ -215,7 +215,7 @@ ${data.hiddenBossPain}
               ) : (
                 <RefreshCw className="w-3.5 h-3.5 text-rose-400" />
               )}
-              <span className="hidden sm:inline">Пересканировать</span>
+              <span className="hidden sm:inline">Rescan</span>
             </Button>
           </div>
         </div>
@@ -229,10 +229,10 @@ ${data.hiddenBossPain}
             </div>
             <div className="space-y-1">
               <h4 className="font-bold text-sm text-foreground">
-                ИИ проводит Рентген вакансии...
+                AI is running the Job X-Ray...
               </h4>
               <p className="text-xs text-muted-foreground max-w-md mx-auto">
-                Ищем скрытые манипулятивные маркеры, расшифровываем цитаты HR и формулируем точную фразу для оффера.
+                We're looking for hidden manipulative markers, decoding HR quotes, and crafting the exact phrase for your offer.
               </p>
             </div>
           </div>
@@ -240,14 +240,14 @@ ${data.hiddenBossPain}
           <div className="p-6 border border-dashed border-border rounded-xl text-center space-y-2 text-muted-foreground">
             <Eye className="w-8 h-8 text-rose-400 mx-auto opacity-70" />
             <div className="font-semibold text-foreground text-sm">
-              Узнайте, что на самом деле скрыто за красивыми словами в вакансии
+              Discover what's really hidden behind the buzzwords in the job description
             </div>
             <Button
               size="sm"
               onClick={handleAnalyzeXRay}
               className="bg-primary text-primary-foreground font-bold text-xs"
             >
-              Запустить Рентген вакансии
+              Run Job X-Ray
             </Button>
           </div>
         ) : (
@@ -269,7 +269,7 @@ ${data.hiddenBossPain}
               )}
               <div className="space-y-1">
                 <span className="font-bold text-xs block">
-                  Вердикт Рентгена: {data.toxicityLabel}
+                  X-Ray Verdict: {data.toxicityLabel}
                 </span>
                 <p className="text-xs leading-relaxed opacity-90">
                   {data.summaryVerdict}
@@ -282,10 +282,10 @@ ${data.hiddenBossPain}
               <div className="flex items-center justify-between">
                 <span className="font-bold text-foreground text-xs flex items-center gap-1.5">
                   <MessageSquare className="w-3.5 h-3.5 text-rose-400" />
-                  <span>Перевод с HR-языка на человеческий (реальные цитаты):</span>
+                  <span>HR-speak translated into plain English (real quotes):</span>
                 </span>
                 <span className="text-xs text-muted-foreground font-mono">
-                  {data.quotesTranslation.length} цитаты
+                  {data.quotesTranslation.length} quotes
                 </span>
               </div>
 
@@ -307,15 +307,15 @@ ${data.hiddenBossPain}
                           }`}
                         />
                         <span className="text-xs uppercase font-bold text-muted-foreground tracking-wider">
-                          Цитата #{idx + 1}
+                          Quote #{idx + 1}
                         </span>
                       </div>
                       <span className="text-xs text-muted-foreground italic">
                         {item.severity === "high"
-                          ? "🔴 Высокий риск переработок"
+                          ? "🔴 High overtime risk"
                           : item.severity === "medium"
-                          ? "🟡 Размытая ответственность"
-                          : "🔵 Корпоративный штамп"}
+                          ? "🟡 Vague responsibilities"
+                          : "🔵 Corporate cliché"}
                       </span>
                     </div>
 
@@ -323,10 +323,10 @@ ${data.hiddenBossPain}
                       {/* HR Text */}
                       <div className="p-2.5 rounded-lg bg-muted/40 border border-border/60 text-muted-foreground space-y-1">
                         <span className="text-xs uppercase font-bold text-slate-400 block">
-                          🗣 В тексте вакансии:
+                          🗣 In the job description:
                         </span>
                         <p className="italic font-medium text-foreground/90 leading-snug">
-                          «{item.hrQuote}»
+                          "{item.hrQuote}"
                         </p>
                       </div>
 
@@ -334,7 +334,7 @@ ${data.hiddenBossPain}
                       <div className="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-200 space-y-1">
                         <span className="text-xs uppercase font-bold text-rose-400 block flex items-center gap-1">
                           <ArrowRight className="w-3 h-3" />
-                          <span>На самом деле:</span>
+                          <span>What it really means:</span>
                         </span>
                         <p className="font-semibold text-rose-100 leading-snug">
                           {item.realMeaning}
@@ -355,22 +355,22 @@ ${data.hiddenBossPain}
                   </div>
                   <div>
                     <h4 className="font-bold text-xs text-foreground">
-                      Скрытая боль руководителя и фраза для оффера
+                      The hiring manager's hidden pain and the phrase for your offer
                     </h4>
                     <p className="text-xs text-muted-foreground">
-                      Кого они ищут на самом деле и как зацепить нанимающего менеджера
+                      Who they are really looking for and how to win over the hiring manager
                     </p>
                   </div>
                 </div>
                 <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                  🎯 Секретный триггер
+                  🎯 Secret trigger
                 </span>
               </div>
 
               {/* Hidden pain */}
               <div className="space-y-1">
                 <span className="text-xs uppercase font-bold text-indigo-300 block">
-                  Чего боится нанимающий директор (скрытая боль):
+                  What the hiring director fears (hidden pain):
                 </span>
                 <p className="text-xs text-muted-foreground leading-relaxed pl-2 border-l-2 border-indigo-500/50">
                   {data.hiddenBossPain}
@@ -382,7 +382,7 @@ ${data.hiddenBossPain}
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs uppercase font-bold text-emerald-400 flex items-center gap-1">
                     <Sparkles className="w-3 h-3 text-emerald-400" />
-                    <span>Скажите это на собеседовании, чтобы получить оффер:</span>
+                    <span>Say this in the interview to get the offer:</span>
                   </span>
                   <Button
                     size="sm"
@@ -391,7 +391,7 @@ ${data.hiddenBossPain}
                       handleCopyText(
                         data.magicOfferPhrase,
                         "phrase",
-                        "✓ Магическая фраза для собеседования скопирована!"
+                        "✓ Magic interview phrase copied!"
                       )
                     }
                     className="h-7 text-xs border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/20 cursor-pointer flex items-center gap-1 px-2 shrink-0 font-semibold"
@@ -401,11 +401,11 @@ ${data.hiddenBossPain}
                     ) : (
                       <Copy className="w-3 h-3" />
                     )}
-                    <span>{copiedKey === "phrase" ? "Скопировано!" : "Скопировать фразу"}</span>
+                    <span>{copiedKey === "phrase" ? "Copied!" : "Copy phrase"}</span>
                   </Button>
                 </div>
                 <p className="text-xs text-emerald-100 font-medium leading-relaxed italic bg-background/60 p-2.5 rounded-lg border border-emerald-500/20">
-                  «{data.magicOfferPhrase}»
+                  "{data.magicOfferPhrase}"
                 </p>
               </div>
             </div>
@@ -414,7 +414,7 @@ ${data.hiddenBossPain}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border/60">
               <span className="text-xs text-muted-foreground flex items-center gap-1">
                 <Flame className="w-3.5 h-3.5 text-rose-400" />
-                <span>Идеально для видео в TikTok, Reels, Shorts или поста в Telegram</span>
+                <span>Perfect for TikTok, Reels, Shorts videos or a Telegram post</span>
               </span>
 
               <Button
@@ -429,8 +429,8 @@ ${data.hiddenBossPain}
                 )}
                 <span>
                   {copiedKey === "social"
-                    ? "Пост скопирован!"
-                    : "📋 Скопировать весь Рентген для соцсетей"}
+                    ? "Post copied!"
+                    : "📋 Copy the full X-Ray for social media"}
                 </span>
               </Button>
             </div>
@@ -457,22 +457,22 @@ function parseXRayResponse(
       if (Array.isArray(parsed.quotesTranslation) && parsed.quotesTranslation.length > 0) {
         return {
           toxicityIndex: parsed.toxicityIndex || "medium",
-          toxicityLabel: parsed.toxicityLabel || "🟡 Умеренный темп и размытые KPI",
+          toxicityLabel: parsed.toxicityLabel || "🟡 Moderate pace and vague KPIs",
           adequacyScore: typeof parsed.adequacyScore === "number" ? parsed.adequacyScore : 68,
           summaryVerdict:
             parsed.summaryVerdict ||
-            "Вакансия содержит скрытые требования к переработкам без соразмерной компенсации.",
+            "The job contains hidden overtime expectations without commensurate compensation.",
           quotesTranslation: parsed.quotesTranslation.slice(0, 4).map((q: any) => ({
-            hrQuote: q.hrQuote || "Стрессоустойчивость и динамичная среда",
-            realMeaning: q.realMeaning || "Переработки без доплат",
+            hrQuote: q.hrQuote || "Stress tolerance and a fast-paced environment",
+            realMeaning: q.realMeaning || "Overtime with no extra pay",
             severity: q.severity || "medium",
           })),
           hiddenBossPain:
             parsed.hiddenBossPain ||
-            "Руководитель устал контролировать рутину и ищет автономного эксперта, который закроет фронт работ без микроменеджмента.",
+            "The manager is tired of managing routine work and wants an autonomous expert who can own the workload without micromanagement.",
           magicOfferPhrase:
             parsed.magicOfferPhrase ||
-            "«Я привык работать на оцифрованный результат и беру полную ответственность за свой участок без отвлечения руководства».",
+            "\"I'm used to working toward measurable results and take full ownership of my area without distracting leadership.\"",
         };
       }
     }
@@ -493,61 +493,61 @@ function getFallbackXRayData(
 
   const quotes: XRayQuoteItem[] = [];
 
-  if (lower.includes("стрессоустойчив") || lower.includes("динамичн")) {
+  if (lower.includes("stress") || lower.includes("dynamic")) {
     quotes.push({
-      hrQuote: "Стрессоустойчивость и динамичная среда",
-      realMeaning: "Придется регулярно тушить пожары, перерабатывать и тянуть задачи за двоих без доплат.",
+      hrQuote: "Stress tolerance and a fast-paced environment",
+      realMeaning: "You'll be putting out fires regularly, working overtime, and carrying the workload of two people with no extra pay.",
       severity: "high",
     });
   } else {
     quotes.push({
-      hrQuote: "Готовность работать в режиме многозадачности",
-      realMeaning: "Обязанности трёх разных ролей свалят на одного человека.",
+      hrQuote: "Ability to work in multitasking mode",
+      realMeaning: "The responsibilities of three different roles will be dumped on one person.",
       severity: "high",
     });
   }
 
-  if (lower.includes("коллектив") || lower.includes("семья") || lower.includes("стартап")) {
+  if (lower.includes("team") || lower.includes("family") || lower.includes("startup")) {
     quotes.push({
-      hrQuote: "Молодой дружный коллектив и атмосфера стартапа",
-      realMeaning: "Текучка кадров, отсутствие регламентов и надежда на энтузиазм вместо бонусов.",
+      hrQuote: "A young, close-knit team and startup atmosphere",
+      realMeaning: "High turnover, no processes, and hope for enthusiasm instead of bonuses.",
       severity: "medium",
     });
   } else {
     quotes.push({
-      hrQuote: "Широкий спектр интересных и амбициозных задач",
-      realMeaning: "Нет четкой должностной инструкции, в случае ошибки крайним назначат вас.",
+      hrQuote: "A wide range of interesting and ambitious tasks",
+      realMeaning: "There's no clear job description, and if something goes wrong, you'll be the one to blame.",
       severity: "medium",
     });
   }
 
-  if (lower.includes("результат") || lower.includes("kpi") || lower.includes("преми")) {
+  if (lower.includes("result") || lower.includes("kpi") || lower.includes("bonus")) {
     quotes.push({
-      hrQuote: "Конкурентная зарплата и премии по результатам работы",
-      realMeaning: "Окладная часть занижена, а чтобы получить премию, придется выполнить плавающий KPI.",
+      hrQuote: "Competitive salary and performance-based bonuses",
+      realMeaning: "The base salary is low, and to earn a bonus you'll have to hit a moving KPI target.",
       severity: "medium",
     });
   } else {
     quotes.push({
-      hrQuote: "Оформление по ТК РФ после испытательного срока",
-      realMeaning: "Первые 3 месяца серая или урезанная ставка без социальных гарантий.",
+      hrQuote: "Full-time contract after the probation period",
+      realMeaning: "The first 3 months are an under-the-table or reduced rate with no benefits.",
       severity: "high",
     });
   }
 
   quotes.push({
-    hrQuote: "Инициативность и проактивная жизненная позиция",
-    realMeaning: "Руководство не знает, как решать проблему, и ждет, что вы сами всё настроите с нуля.",
+    hrQuote: "Initiative and a proactive attitude",
+    realMeaning: "Leadership doesn't know how to solve the problem and expects you to set everything up from scratch.",
     severity: "low",
   });
 
   return {
     toxicityIndex: "medium",
-    toxicityLabel: "🔴 Высокий риск переработок",
+    toxicityLabel: "🔴 High overtime risk",
     adequacyScore: 54,
-    summaryVerdict: `В вакансии компании «${company}» обнаружены классические манипулятивные маркеры: размытая зона ответственности и риск неоплачиваемых переработок.`,
+    summaryVerdict: `The job at "${company}" shows classic manipulative markers: a vague scope of responsibility and a risk of unpaid overtime.`,
     quotesTranslation: quotes.slice(0, 4),
-    hiddenBossPain: `Руководитель направления в «${company}» перегружен текучкой и боится нанять сотрудника, которого придется обучать с нуля. Ему нужен автономный специалист, который сразу возьмет на себя регламентные задачи и не будет требовать постоянного контроля.`,
-    magicOfferPhrase: `«Я внимательно изучил ваши требования и ценю автономию. На предыдущих проектах я настроил процессы так, что все контрольные точки и отчеты сдавались день в день без микроменеджмента со стороны руководства. В ${company} готов показать такой же результат уже в первый месяц».`,
+    hiddenBossPain: `The department lead at "${company}" is overwhelmed by day-to-day work and fears hiring someone who will need training from scratch. They need an autonomous specialist who can immediately take over routine tasks without constant supervision.`,
+    magicOfferPhrase: `"I've carefully reviewed your requirements and value autonomy. On previous projects I set up processes so that every checkpoint and report was delivered on time without micromanagement from leadership. At ${company} I'm ready to deliver the same result in my first month."`,
   };
 }

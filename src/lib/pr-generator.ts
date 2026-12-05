@@ -1,10 +1,10 @@
 /**
  * PR & Growth Content Engine for LaunchPad AI PRO
  * Generates tailored, high-converting, platform-compliant content for 7 channels:
- * 1. Pikabu (storytelling, promo START30, strictly NO links)
- * 2. TenChat (business bullets, link in 1st comment, closing question for Zeus algorithm)
+ * 1. Reddit (storytelling, promo START30, no direct links)
+ * 2. X / Twitter (business bullets, link in first reply, closing question for engagement)
  * 3. LinkedIn (punchy hook, ✅ bullets, comment-bait for viral engagement)
- * 4. VC.ru / DTF (in-depth case study with numbers 60% -> 95% and Google X-Y-Z formula)
+ * 4. Medium / Substack (in-depth case study with numbers 60% -> 95% and Google X-Y-Z formula)
  * 5. Hashnode / Medium (English technical career deep dive)
  * 6. Indie Hackers (English build-in-public, no vercel.app links, no "free/promo/discount")
  * 7. Visual Creatives (Nano Banana image prompt + 10-sec storyboard script for Veo / Reels)
@@ -32,42 +32,42 @@ export interface PrBatchResult {
 }
 
 export const PR_TARGET_ROLES = [
-  { id: "accountant", label: "💼 Бухгалтер (ОСНО, 1С, НДС, аудит)" },
-  { id: "sales", label: "📈 Менеджер по продажам / РОП (B2B, CRM, сделки)" },
-  { id: "marketing", label: "🎯 Маркетолог / Head of Marketing (Директ, SEO, CPL)" },
-  { id: "lawyer", label: "⚖️ Корпоративный юрист (Договоры, Арбитраж, Комплаенс)" },
-  { id: "logistics", label: "🚛 Руководитель логистики / ВЭД (SCM, Склад, Инкотермс)" },
-  { id: "hr", label: "👥 HR-директор / Рекрутер (Подбор, ATS-системы, Адаптация)" },
-  { id: "engineer", label: "⚙️ Инженер / Главный инженер (ПТО, ГОСТ, Автоматизация)" },
-  { id: "executive", label: "👔 Руководитель / Директор (P&L, Стратегия, Управление)" },
-  { id: "it", label: "💻 IT-специалист (Senior PM, Разработчик, Архитектура)" },
+  { id: "accountant", label: "💼 Accountant (GAAP, QuickBooks, Tax, Audit)" },
+  { id: "sales", label: "📈 Sales Manager / Head of Sales (B2B, CRM, Deals)" },
+  { id: "marketing", label: "🎯 Marketer / Head of Marketing (Google Ads, SEO, CPL)" },
+  { id: "lawyer", label: "⚖️ Corporate Lawyer (Contracts, Litigation, Compliance)" },
+  { id: "logistics", label: "🚛 Logistics / Supply Chain Lead (SCM, Warehousing, Incoterms)" },
+  { id: "hr", label: "👥 HR Director / Recruiter (Hiring, ATS, Onboarding)" },
+  { id: "engineer", label: "⚙️ Engineer / Chief Engineer (CAD, Codes, Automation)" },
+  { id: "executive", label: "👔 Executive / Director (P&L, Strategy, Operations)" },
+  { id: "it", label: "💻 Tech Professional (Senior PM, Engineer, Architecture)" },
 ];
 
 export const PR_FEATURES = [
   {
     id: "ats_55",
-    label: "🎯 ATS-сканер 55/15/15/15",
-    desc: "HR-роботы отсекают 80% резюме до человека из-за сиротских навыков и двух колонок",
+    label: "🎯 ATS Scanner 55/15/15/15",
+    desc: "HR bots reject 80% of resumes before a human sees them because of orphaned skills and two-column layouts",
   },
   {
     id: "red_flags",
-    label: "🚩 Детектор «Красных флагов» вакансий",
-    desc: "Распознавание скрытой токсичности, неоплачиваемых переработок и ловушек по окладу",
+    label: "🚩 Job Red Flag Detector",
+    desc: "Spot hidden toxicity, unpaid overtime, and salary traps before you apply",
   },
   {
     id: "salary_negotiator",
-    label: "💰 Торг по зарплате +15–25%",
-    desc: "Дипломатичные скрипты для переписки и созвона с обоснованием ценности",
+    label: "💰 Salary Negotiation +15–25%",
+    desc: "Diplomatic scripts for email and calls, backed by the value you bring",
   },
   {
     id: "career_transition",
-    label: "🔄 Режим «Декрет / Смена профессии / Перерыв»",
-    desc: "Упаковка опыта через transferable skills без белых пятен в трудовой",
+    label: "🔄 Career Break / Career Change Mode",
+    desc: "Frame your experience through transferable skills with no unexplained gaps",
   },
   {
     id: "batch_comparator",
-    label: "📊 Пакетное сравнение 5 вакансий",
-    desc: "Матричный аудит условий, рисков и реальной совместимости с кандидатом",
+    label: "📊 Batch Comparison of 5 Jobs",
+    desc: "A matrix audit of conditions, risks, and real fit with the candidate",
   },
 ];
 
@@ -88,129 +88,129 @@ interface DomainProfile {
 
 const DOMAIN_KNOWLEDGE: Record<string, DomainProfile> = {
   sales: {
-    category: "B2B-продажи и коммерция",
-    heroRole: "Менеджер по B2B-продажам / РОП",
-    targetRole: "Руководитель отдела корпоративных продаж (Head of Sales)",
-    tools: ["AmoCRM", "Bitrix24", "C-Level переговоры", "воронка продаж", "скрипты продаж", "LTV", "дебиторка"],
-    metrics: ["перевыполнение плана KPI на 135%", "рост выручки с 38 до 54 млн руб.", "сокращение цикла сделки с 35 до 14 дней", "средний чек 2.5 млн руб."],
-    painPoints: "отсутствие оцифровки в рублях и конверсиях в резюме, ключевик AmoCRM затерян в хобби, сиротские навыки холодных переговоров",
-    redFlagsSample: "«доход без потолка при МРОТ 25 000 руб.», «холодная база без лидогенерации и маркетинга», «ненормированный день без выходных»",
-    weakBullet: "Занимался развитием клиентской базы, проведением переговоров и выполнением плана.",
-    strongBullet: "Выстроил воронку в AmoCRM и закрыл 18 сделок со средним чеком 2.5 млн руб., перевыполнив план KPI на 135% и увеличив годовую выручку с 38 до 54 млн руб.",
-    salaryBefore: "130 000 ₽",
-    salaryAfter: "185 000 ₽ (+42%)",
+    category: "B2B Sales & Commercial",
+    heroRole: "B2B Sales Manager / Head of Sales",
+    targetRole: "Head of Corporate Sales",
+    tools: ["Salesforce", "HubSpot", "C-level negotiations", "sales pipeline", "sales scripts", "LTV", "accounts receivable"],
+    metrics: ["135% of KPI target", "revenue growth from $3.8M to $5.4M", "deal cycle cut from 35 to 14 days", "$250k average deal size"],
+    painPoints: "no dollar figures or conversion metrics in the resume, the Salesforce keyword buried in a hobby section, orphaned cold-outreach skills",
+    redFlagsSample: "“uncapped income with a $2,000 base,” “cold list with no lead generation or marketing,” “unlimited hours with no days off”",
+    weakBullet: "Worked on growing the client base, holding negotiations, and meeting the target.",
+    strongBullet: "Built a Salesforce pipeline and closed 18 deals at a $250k average deal size, exceeding the KPI target at 135% and growing annual revenue from $3.8M to $5.4M.",
+    salaryBefore: "$130,000",
+    salaryAfter: "$185,000 (+42%)",
     imagePromptTheme: "A high-tech digital sales pipeline command dashboard, glowing neon cyan and emerald revenue graphs jumping 135%, holographic CRM nodes",
   },
   accountant: {
-    category: "Бухгалтерия и аудит",
-    heroRole: "Главный бухгалтер (ОСНО, 1С, НДС)",
-    targetRole: "Финансовый контролер / Главный бухгалтер холдинга",
-    tools: ["1С:Бухгалтерия 8.3", "1С:ЗУП", "ОСНО", "УСН", "расчет НДС", "налог на прибыль", "ЭДО (Диадок, СБИС)", "ФНС"],
-    metrics: ["сопровождение оборота 480 млн руб.", "предотвращение налоговых разрывов на 6.8 млн руб.", "закрытие периода за 3 дня вместо 10", "4 камеральные проверки без штрафов"],
-    painPoints: "двухколоночные шаблоны из Canva сбивают парсер в кашу, нет названий конкретных регистров и систем ЭДО в опыте",
-    redFlagsSample: "«материальная ответственность за 3 юрлица сразу без доплаты», «размытые обязанности финдиректора при окладе рядового бухгалтера»",
-    weakBullet: "Вела бухгалтерский и налоговый учет, сдавала отчетность в налоговую и фонды.",
-    strongBullet: "Организовала учет по ОСНО и УСН с годовым оборотом 480 млн руб., предотвратив налоговые разрывы на 6.8 млн руб. и сократив время закрытия месяца с 10 до 3 дней через ЭДО.",
-    salaryBefore: "110 000 ₽",
-    salaryAfter: "150 000 ₽ (+36%)",
+    category: "Accounting & Audit",
+    heroRole: "Senior Accountant (GAAP, QuickBooks, Tax)",
+    targetRole: "Financial Controller / Chief Accountant",
+    tools: ["QuickBooks", "NetSuite", "GAAP", "IFRS", "tax reporting", "corporate tax", "Bill.com", "IRS e-filing"],
+    metrics: ["managed $48M in annual transaction volume", "prevented $680k in tax exposure", "closed the period in 3 days instead of 10", "4 audits with zero penalties"],
+    painPoints: "two-column Canva templates scramble the parser, no named ledgers or ERP systems in the experience block",
+    redFlagsSample: "“financial liability for 3 entities at once with no extra pay,” “CFO-level duties at a junior accountant salary”",
+    weakBullet: "Handled bookkeeping and tax accounting, filed reports with the IRS and state agencies.",
+    strongBullet: "Owned GAAP and IFRS accounting for $48M in annual volume, preventing $680k in tax exposure and cutting month-end close from 10 to 3 days via Bill.com.",
+    salaryBefore: "$110,000",
+    salaryAfter: "$150,000 (+36%)",
     imagePromptTheme: "A clean minimalist financial audit ledger with glowing emerald verification badges, 100% tax compliance hologram, obsidian modern desktop",
   },
   marketing: {
-    category: "Маркетинг и Лидогенерация",
-    heroRole: "Head of Marketing / Performance-маркетолог",
-    targetRole: "Директор по маркетингу (CMO)",
-    tools: ["Яндекс.Директ", "VK Реклама", "сквозная аналитика", "Яндекс.Метрика", "GA4", "Telegram Ads", "A/B-тесты", "CPL / CAC / ROMI"],
-    metrics: ["управление бюджетом 6.5 млн руб./мес.", "снижение CPL на 34%", "рост конверсии посадочной страницы с 2.3% до 5.1%", "привлечение 9 200 лидов в месяц"],
-    painPoints: "метрики указаны без абсолютных цифр бюджетов, отсутствие ключевиков сквозной аналитики и сплит-тестов в буллетах",
-    redFlagsSample: "«маркетолог-оркестр: настраивает Директ, ведет SMM, монтирует Reels и отвечает на звонки за 50к», «KPI привязаны к выручке без рекламного бюджета»",
-    weakBullet: "Настраивала контекстную и таргетированную рекламу, анализировала трафик и вела соцсети.",
-    strongBullet: "Масштабировала каналы Яндекс.Директ и VK Реклама при бюджете 6.5 млн руб./мес., снизив стоимость лида (CPL) на 34% и обеспечив приток 9 200 квалифицированных заявок.",
-    salaryBefore: "140 000 ₽",
-    salaryAfter: "195 000 ₽ (+39%)",
+    category: "Marketing & Lead Generation",
+    heroRole: "Head of Marketing / Performance Marketer",
+    targetRole: "Chief Marketing Officer (CMO)",
+    tools: ["Google Ads", "Meta Ads", "attribution", "GA4", "LinkedIn Ads", "A/B testing", "CPL / CAC / ROMI"],
+    metrics: ["managed a $650k/month budget", "reduced CPL by 34%", "raised landing-page conversion from 2.3% to 5.1%", "generated 9,200 leads per month"],
+    painPoints: "metrics listed without absolute budget numbers, no attribution or split-test keywords in the bullets",
+    redFlagsSample: "“marketing orchestra: runs Google Ads, owns social, edits Reels, and answers calls for $50k,” “KPI tied to revenue with no ad budget”",
+    weakBullet: "Set up search and paid social ads, analyzed traffic, and ran social accounts.",
+    strongBullet: "Scaled Google Ads and Meta Ads on a $650k/month budget, cutting cost per lead (CPL) by 34% and generating 9,200 qualified leads.",
+    salaryBefore: "$140,000",
+    salaryAfter: "$195,000 (+39%)",
     imagePromptTheme: "Futuristic growth marketing analytics matrix, glowing neon conversion funnel rising upward, holographic traffic nodes and ROI charts",
   },
   lawyer: {
-    category: "Юриспруденция и Право",
-    heroRole: "Корпоративный юрист / Ведущий юрисконсульт",
-    targetRole: "Руководитель юридического департамента (Head of Legal)",
-    tools: ["Арбитражные суды", "договорная работа", "претензионно-исковая деятельность", "комплаенс", "ФАС", "ТК РФ", "ГК РФ", "ВЭД"],
-    metrics: ["сопровождение портфеля контрактов на 920 млн руб.", "94% выигранных судебных дел", "предотвращение взыскания 48 млн руб.", "ускорение согласования на 42%"],
-    painPoints: "формальные термины без указания видов договоров (поставка, подряд, ВЭД) и без сумм защищенных интересов компании",
-    redFlagsSample: "«совмещение обязанностей юриста и кадровика», «ненормированный рабочий день без компенсаций и дежурства по выходным»",
-    weakBullet: "Составлял договоры, вел претензионную переписку и участвовал в судебных заседаниях.",
-    strongBullet: "Сопроводил более 350 сложных договоров поставки и подряда на 920 млн руб., выиграл 22 арбитражных спора (94% побед) и предотвратил убытки компании на 48 млн руб.",
-    salaryBefore: "135 000 ₽",
-    salaryAfter: "180 000 ₽ (+33%)",
+    category: "Legal & Corporate Law",
+    heroRole: "Corporate Lawyer / Senior Counsel",
+    targetRole: "Head of Legal",
+    tools: ["litigation", "contract work", "claims & disputes", "compliance", "FTC", "employment law", "corporate law", "international trade"],
+    metrics: ["managed a $92M contract portfolio", "94% of cases won", "prevented $4.8M in claims", "sped up approvals by 42%"],
+    painPoints: "formal terms without contract types (supply, construction, international trade) or the value of protected company interests",
+    redFlagsSample: "“combined lawyer and HR duties,” “unlimited hours with no compensation and weekend on-call”",
+    weakBullet: "Drafted contracts, handled claim correspondence, and participated in court hearings.",
+    strongBullet: "Managed 350+ complex supply and construction contracts worth $92M, won 22 disputes (94% win rate), and prevented $4.8M in company losses.",
+    salaryBefore: "$135,000",
+    salaryAfter: "$180,000 (+33%)",
     imagePromptTheme: "A striking legal scale of justice made of glowing titanium and neon blue cyber glass, corporate contract compliance hologram",
   },
   logistics: {
-    category: "Логистика и Цепочки поставок",
-    heroRole: "Руководитель отдела логистики и ВЭД",
-    targetRole: "Директор по логистике и SCM (Supply Chain Director)",
-    tools: ["SCM", "WMS системы", "Инкотермс (FOB, CIF, DAP)", "таможенное оформление", "мультимодальные перевозки", "OTIF 98%"],
-    metrics: ["управление складом 14 000 кв.м", "грузооборот 210 тонн/сутки", "экономия бюджета на 15.6 млн руб./год", "соблюдение OTIF 98.7%"],
-    painPoints: "отсутствие кодов Инкотермс и названий WMS в описании опыта, общие фразы «организация поставок» вместо метрик соблюдения сроков",
-    redFlagsSample: "«материальная ответственность за задержки сторонних перевозчиков», «круглосуточная доступность на связи без дежурных смен»",
-    weakBullet: "Контролировал отгрузки со склада, работал с транспортными компаниями и таможней.",
-    strongBullet: "Внедрил адресное хранение WMS на складе 14 000 кв.м, оптимизировал мультимодальные маршруты ВЭД по Инкотермс и снизил издержки на 15.6 млн руб. при OTIF 98.7%.",
-    salaryBefore: "125 000 ₽",
-    salaryAfter: "170 000 ₽ (+36%)",
+    category: "Logistics & Supply Chain",
+    heroRole: "Head of Logistics & Trade Compliance",
+    targetRole: "Supply Chain Director",
+    tools: ["SCM", "WMS systems", "Incoterms (FOB, CIF, DAP)", "customs clearance", "multimodal freight", "OTIF 98%"],
+    metrics: ["managed a 150,000 sq ft warehouse", "210 tons/day throughput", "$1.56M in annual budget savings", "98.7% OTIF compliance"],
+    painPoints: "no Incoterms codes or WMS names in the experience description, vague phrases like “managing supply” instead of on-time metrics",
+    redFlagsSample: "“liable for delays caused by third-party carriers,” “24/7 availability with no on-call rotation”",
+    weakBullet: "Monitored warehouse shipments and worked with carriers and customs.",
+    strongBullet: "Implemented WMS slotting in a 150,000 sq ft warehouse, optimized multimodal Incoterms routes, and cut costs by $1.56M while sustaining 98.7% OTIF.",
+    salaryBefore: "$125,000",
+    salaryAfter: "$170,000 (+36%)",
     imagePromptTheme: "A dynamic global supply chain map with glowing cyan cargo routes, automated high-tech robotic warehouse interior, 8k render",
   },
   hr: {
-    category: "Управление персоналом и HR",
-    heroRole: "HR-директор / Руководитель подбора (HRBP)",
-    targetRole: "Директор по персоналу (HRD)",
-    tools: ["Huntflow", "E-Staff", "Поток", "Cost-per-Hire", "Time-to-Fill", "оценка 360", "грейдинг", "eNPS", "онбординг", "HR-бренд"],
-    metrics: ["закрытие 190 вакансий в год", "сокращение Time-to-Fill с 42 до 17 дней", "снижение Cost-per-Hire на 30%", "удержание на испытательном сроке 94%"],
-    painPoints: "отсутствие оцифрованных метрик воронки найма (Time-to-Fill, Offer Acceptance Rate), нет названий внедренных ATS-систем",
-    redFlagsSample: "«закрытие 45 вакансий в месяц в одиночку без бюджета на работные сайты», «отсутствие бюджета на корпоративное обучение и онбординг»",
-    weakBullet: "Проводила собеседования, вела кадровое делопроизводство и занималась адаптацией.",
-    strongBullet: "Внедрила ATS Huntflow и сквозную аналитику воронки найма, сократив срок закрытия вакансий с 42 до 17 дней и повысив retention испытательного срока до 94%.",
-    salaryBefore: "130 000 ₽",
-    salaryAfter: "175 000 ₽ (+35%)",
+    category: "People & HR",
+    heroRole: "HR Director / Head of Talent (HRBP)",
+    targetRole: "Chief People Officer (CPO)",
+    tools: ["Greenhouse", "Workday", "Lever", "Cost-per-Hire", "Time-to-Fill", "360 reviews", "leveling", "eNPS", "onboarding", "employer brand"],
+    metrics: ["filled 190 roles per year", "cut Time-to-Fill from 42 to 17 days", "reduced Cost-per-Hire by 30%", "94% probation retention"],
+    painPoints: "no quantified hiring-funnel metrics (Time-to-Fill, Offer Acceptance Rate), no named ATS platforms implemented",
+    redFlagsSample: "“fill 45 roles a month solo with no job-board budget,” “no budget for corporate training or onboarding”",
+    weakBullet: "Interviewed candidates, handled HR administration, and ran onboarding.",
+    strongBullet: "Implemented Greenhouse ATS and end-to-end hiring analytics, cutting time-to-fill from 42 to 17 days and raising probation retention to 94%.",
+    salaryBefore: "$130,000",
+    salaryAfter: "$175,000 (+35%)",
     imagePromptTheme: "A futuristic talent acquisition interface showing candidate match networks, glowing emerald scorecards and neural organization tree",
   },
   engineer: {
-    category: "Инженерия и Производство",
-    heroRole: "Главный инженер проекта / Ведущий инженер-конструктор",
-    targetRole: "Технический директор / Главный инженер предприятия (CTO)",
-    tools: ["AutoCAD", "Компас-3D", "SolidWorks", "Revit", "ЕСКД", "СПДС", "разделы ТХ/АТХ", "Главгосэкспертиза", "авторский надзор"],
-    metrics: ["проектирование 5 объектов на 1.3 млрд руб.", "4 заключения Главгосэкспертизы с 1-го раза", "экономия на материалах 16 млн руб.", "0 рекламаций при ПНР"],
-    painPoints: "нет точных названий САПР в блоке опыта, отсутствие упоминаний успешной защиты в органах государственной экспертизы",
-    redFlagsSample: "«ненормированные командировки на стройплощадки за свой счет», «совмещение функций ГИПа и инженера по охране труда»",
-    weakBullet: "Разрабатывал чертежи и схемы, согласовывал документацию и выезжал на объекты.",
-    strongBullet: "Спроектировал 5 промышленных комплексов с бюджетом 1.3 млрд руб., защитил проекты в Главгосэкспертизе с первого предъявления и сэкономил 16 млн руб. сметы в SolidWorks.",
-    salaryBefore: "140 000 ₽",
-    salaryAfter: "190 000 ₽ (+36%)",
+    category: "Engineering & Manufacturing",
+    heroRole: "Lead Project Engineer / Senior Design Engineer",
+    targetRole: "CTO / Chief Engineer",
+    tools: ["AutoCAD", "SolidWorks", "Revit", "BIM", "OSHA", "building codes", "HVAC", "site supervision"],
+    metrics: ["designed 5 facilities worth $130M", "4 permits approved on the first submission", "$1.6M in material savings", "0 commissioning claims"],
+    painPoints: "no exact CAD software names in the experience block, no mention of successful permitting or code approvals",
+    redFlagsSample: "“unpaid travel to job sites,” “combined project engineer and safety officer duties”",
+    weakBullet: "Produced drawings and schematics, coordinated documentation, and visited job sites.",
+    strongBullet: "Designed 5 industrial facilities with a $130M budget, secured first-pass permit approvals, and saved $1.6M in materials using SolidWorks.",
+    salaryBefore: "$140,000",
+    salaryAfter: "$190,000 (+36%)",
     imagePromptTheme: "High-tech engineering blueprint glowing with neon cyan schematic lines, 3D industrial robot prototype rendering in holographic viewport",
   },
   executive: {
-    category: "Топ-менеджмент и Руководство",
-    heroRole: "Операционный директор (COO) / Заместитель генерального",
-    targetRole: "Генеральный директор / Managing Director (CEO)",
-    tools: ["Управление P&L", "1С:ERP", "Lean / Kaizen", "Six Sigma", "EBITDA", "сквозные KPI", "координация 500+ человек", "стратегическое планирование"],
-    metrics: ["оборот 3.1 млрд руб.", "рост EBITDA на 4.9 п.п.", "экономия 26 млн руб./год за счет бережливого производства", "рост производительности труда на 28%"],
-    painPoints: "отсутствие масштаба бизнеса в цифрах (оборот, штат, число филиалов), абстрактные фразы «руководство коллективом»",
-    redFlagsSample: "«субсидиарная ответственность по долгам прошлых собственников», «KPI без полномочий на изменение бюджета и структуры»",
-    weakBullet: "Руководил операционной деятельностью компании, контролировал отделы и ставил задачи.",
-    strongBullet: "Управлял дивизионом из 14 филиалов (штат 480 человек, оборот 3.1 млрд руб.), повысил EBITDA на 4.9 п.п. и сэкономил 26 млн руб./год за счет внедрения Lean и 1С:ERP.",
-    salaryBefore: "320 000 ₽",
-    salaryAfter: "440 000 ₽ (+37%)",
+    category: "Executive & Operations",
+    heroRole: "COO / Deputy General Manager",
+    targetRole: "CEO / Managing Director",
+    tools: ["P&L management", "SAP", "Lean / Kaizen", "Six Sigma", "EBITDA", "company-wide KPIs", "500+ person org", "strategic planning"],
+    metrics: ["$310M revenue", "EBITDA up 4.9 pp", "$2.6M/year saved through lean operations", "28% productivity growth"],
+    painPoints: "no business scale in numbers (revenue, headcount, number of locations), vague phrases like “led a team”",
+    redFlagsSample: "“joint liability for debts from prior owners,” “KPI accountability without budget or org control”",
+    weakBullet: "Ran company operations, supervised departments, and assigned tasks.",
+    strongBullet: "Led a 14-location division (480 employees, $310M revenue), raised EBITDA by 4.9 pp, and saved $2.6M/year through Lean and SAP.",
+    salaryBefore: "$320,000",
+    salaryAfter: "$440,000 (+37%)",
     imagePromptTheme: "Executive boardroom of the future overlooking a cyber city skyline, glowing obsidian interactive table showing financial growth curves",
   },
   it: {
-    category: "IT и Технологии",
+    category: "IT & Technology",
     heroRole: "Senior Product Manager / Tech Lead",
     targetRole: "Head of Product / VP of Engineering",
-    tools: ["Product Strategy", "Roadmap", "CustDev", "Scrum", "PRD", "Unit-экономика", "A/B-тестирование", "SQL", "Docker", "Kubernetes", "CI/CD"],
-    metrics: ["рост DAU с 7 000 до 55 000", "рост конверсии в оплату на 25%", "сокращение time-to-market фичи с 5 недель до 8 дней", "LTV вырос на 31%"],
-    painPoints: "сиротские технические навыки в конце резюме, отсутствие продуктовых и продуктовых метрик (Retention, LTV, Churn, ARR)",
-    redFlagsSample: "«круглосуточная доступность для хотфиксов без дежурной ставки», «требование совмещать разработку, проджект и продюсерство»",
-    weakBullet: "Управлял разработкой продукта, писал технические задания и проводил созвоны с командой.",
-    strongBullet: "Руководил продуктовым роадмапом SaaS-платформы, внедрил A/B-тестирование и сократил time-to-market с 5 недель до 8 дней, увеличив DAU с 7 000 до 55 000 пользователей.",
-    salaryBefore: "260 000 ₽",
-    salaryAfter: "340 000 ₽ (+31%)",
+    tools: ["Product Strategy", "Roadmap", "Customer Discovery", "Scrum", "PRD", "unit economics", "A/B testing", "SQL", "Docker", "Kubernetes", "CI/CD"],
+    metrics: ["grew DAU from 7,000 to 55,000", "raised paid conversion by 25%", "cut time-to-market from 5 weeks to 8 days", "LTV up 31%"],
+    painPoints: "orphaned technical skills at the bottom of the resume, missing product metrics (Retention, LTV, Churn, ARR)",
+    redFlagsSample: "“24/7 availability for hotfixes with no on-call pay,” “expected to combine development, project management, and product ownership”",
+    weakBullet: "Managed product development, wrote specs, and held calls with the team.",
+    strongBullet: "Owned the product roadmap for a SaaS platform, introduced A/B testing, and cut time-to-market from 5 weeks to 8 days while growing DAU from 7,000 to 55,000.",
+    salaryBefore: "$260,000",
+    salaryAfter: "$340,000 (+31%)",
     imagePromptTheme: "A modern developer terminal and product roadmap canvas glowing with cyan code branches, architectural cloud microservice mesh",
   },
 };
@@ -221,48 +221,48 @@ const DOMAIN_KNOWLEDGE: Record<string, DomainProfile> = {
 function resolveProfile(roleRaw: string): DomainProfile {
   const r = roleRaw.toLowerCase().trim();
 
-  if (r.includes("продаж") || r.includes("sales") || r.includes("роп") || r.includes("коммерческ") || r.includes("сделк")) {
+  if (r.includes("sales") || r.includes("rop") || r.includes("commercial") || r.includes("deal") || r.includes("account executive") || r.includes("business development")) {
     return DOMAIN_KNOWLEDGE.sales;
   }
-  if (r.includes("бухгалтер") || r.includes("accountant") || r.includes("финанс") || r.includes("ндс") || r.includes("налог")) {
+  if (r.includes("accountant") || r.includes("accounting") || r.includes("financ") || r.includes("tax") || r.includes("gaap") || r.includes("bookkeep")) {
     return DOMAIN_KNOWLEDGE.accountant;
   }
-  if (r.includes("маркетолог") || r.includes("marketing") || r.includes("cmo") || r.includes("трафик") || r.includes("seo") || r.includes("директ")) {
+  if (r.includes("marketing") || r.includes("cmo") || r.includes("traffic") || r.includes("seo") || r.includes("ads") || r.includes("growth")) {
     return DOMAIN_KNOWLEDGE.marketing;
   }
-  if (r.includes("юрист") || r.includes("lawyer") || r.includes("legal") || r.includes("право") || r.includes("арбитраж")) {
+  if (r.includes("lawyer") || r.includes("legal") || r.includes("attorney") || r.includes("counsel") || r.includes("litigation") || r.includes("paralegal")) {
     return DOMAIN_KNOWLEDGE.lawyer;
   }
-  if (r.includes("логист") || r.includes("logistics") || r.includes("склад") || r.includes("вэд") || r.includes("scm")) {
+  if (r.includes("logist") || r.includes("supply chain") || r.includes("warehouse") || r.includes("scm") || r.includes("customs") || r.includes("fulfillment")) {
     return DOMAIN_KNOWLEDGE.logistics;
   }
-  if (r.includes("hr") || r.includes("кадр") || r.includes("рекрутер") || r.includes("персонал") || r.includes("найм")) {
+  if (r.includes("hr") || r.includes("recruit") || r.includes("talent") || r.includes("people") || r.includes("onboarding")) {
     return DOMAIN_KNOWLEDGE.hr;
   }
-  if (r.includes("инженер") || r.includes("engineer") || r.includes("гип") || r.includes("пто") || r.includes("сапр") || r.includes("гост")) {
+  if (r.includes("civil") || r.includes("structural") || r.includes("mechanical") || r.includes("cad") || r.includes("construction") || r.includes("hvac") || (r.includes("engineer") && !/(software|frontend|backend|fullstack|full stack|devops|qa|tech professional|product|architect)/.test(r))) {
     return DOMAIN_KNOWLEDGE.engineer;
   }
-  if (r.includes("руководител") || r.includes("директор") || r.includes("executive") || r.includes("coo") || r.includes("ceo") || r.includes("управлен")) {
+  if (r.includes("director") || r.includes("executive") || r.includes("coo") || r.includes("ceo") || r.includes("chief") || r.includes("operations") || r.includes("vp")) {
     return DOMAIN_KNOWLEDGE.executive;
   }
-  if (r.includes("it") || r.includes("разработчик") || r.includes("программист") || r.includes("pm") || r.includes("product") || r.includes("dev")) {
+  if (r === "it" || /\bit\b/.test(r) || r.includes("developer") || r.includes("software") || r.includes("programmer") || r.includes("frontend") || r.includes("backend") || r.includes("fullstack") || r.includes("full stack") || r.includes("devops") || r.includes("architect") || r.includes("tech professional") || /\bpm\b/.test(r) || r.includes("product manager")) {
     return DOMAIN_KNOWLEDGE.it;
   }
 
   // Dynamic Custom Role Construction
-  const cleanTitle = roleRaw.replace(/^[^\wа-яА-ЯёЁ]+/, "").trim() || "Специалист";
+  const cleanTitle = roleRaw.replace(/^[^\w]+/, "").trim() || "Specialist";
   return {
-    category: `Сфера «${cleanTitle}»`,
+    category: `Field: ${cleanTitle}`,
     heroRole: cleanTitle,
-    targetRole: `Ведущий специалист / Руководитель (${cleanTitle})`,
-    tools: ["профессиональные стандарты", "отраслевое ПО", "профильные регламенты", "контроль качества", "управление процессами"],
-    metrics: ["повышение эффективности на 32%", "сокращение сроков выполнения задач на 40%", "выполнение целевых KPI на 120%", "0 рекламаций от заказчиков"],
-    painPoints: `отсутствие точных профессиональных ключевых слов сферы «${cleanTitle}», не оцифрованный опыт и графические шаблоны`,
-    redFlagsSample: `«размытые обязанности за двоих сотрудников», «ненормированный рабочий день без доплаты», «обещания дохода без оклада»`,
-    weakBullet: `Выполнял обязанности в сфере ${cleanTitle}, решал текущие задачи руководства.`,
-    strongBullet: `Стандартизировал ключевые рабочие процессы по направлению «${cleanTitle}», сократив временные издержки на 35% и обеспечив стабильное выполнение KPI на 125%.`,
-    salaryBefore: "120 000 ₽",
-    salaryAfter: "165 000 ₽ (+37%)",
+    targetRole: `Senior Specialist / Head of ${cleanTitle}`,
+    tools: ["industry standards", "specialized software", "professional playbooks", "quality control", "process management"],
+    metrics: ["improved efficiency by 32%", "cut task turnaround time by 40%", "achieved 120% of target KPIs", "0 customer complaints"],
+    painPoints: `no precise professional keywords for ${cleanTitle}, unquantified experience, and graphic-heavy templates`,
+    redFlagsSample: `“vague responsibilities for two employees,” “unlimited hours with no extra pay,” “income promises with no base salary”`,
+    weakBullet: `Handled ${cleanTitle} responsibilities and resolved day-to-day requests from leadership.`,
+    strongBullet: `Standardized key ${cleanTitle} workflows, cutting turnaround time by 35% and sustaining 125% KPI attainment.`,
+    salaryBefore: "$120,000",
+    salaryAfter: "$165,000 (+37%)",
     imagePromptTheme: `A cinematic professional workspace depicting an elite expert in ${cleanTitle}, futuristic holographic metrics and data nodes, 8k render`,
   };
 }
@@ -277,11 +277,11 @@ export function buildPrBatchWave(
   tone: "viral" | "case_study" | "guide" = "viral"
 ): PrBatchResult {
   const feature = PR_FEATURES.find((f) => f.id === featureId) || PR_FEATURES[0];
-  const roleClean = roleLabel.replace(/^[^\wа-яА-ЯёЁ]+/, "").trim();
+  const roleClean = roleLabel.replace(/^[^\w]+/, "").trim();
   const profile = resolveProfile(roleClean);
 
   // Extract from AI if delimiter tags are present
-  const extractedPikabu = extractSection(rawAiText, "PIKABU");
+  const extractedReddit = extractSection(rawAiText, "PIKABU");
   const extractedTenchat = extractSection(rawAiText, "TENCHAT");
   const extractedLinkedin = extractSection(rawAiText, "LINKEDIN");
   const extractedVc = extractSection(rawAiText, "VC");
@@ -295,116 +295,116 @@ export function buildPrBatchWave(
   const metricSample = profile.metrics[0];
   const metricSecond = profile.metrics[1] || profile.metrics[0];
 
-  // 1. PIKABU (Engaging Storytelling, START30, strictly NO links)
+  // 1. REDDIT (section marker: PIKABU) (Engaging Storytelling, START30, strictly NO links)
   const pikabuContent =
-    extractedPikabu ||
-    `Как я искал работу (${profile.heroRole}) и вскрыл причину, почему 80% резюме отсекают роботы ещё до живого HR
+    extractedReddit ||
+    `How I job-hunted (${profile.heroRole}) and uncovered why 80% of resumes are rejected by bots before a human ever sees them
 
-Если вы прямо сейчас отправляете отклики по специальности «${profile.heroRole}» и в ответ получаете только гробовую тишину или автоматический отказ через 5 минут — не спешите сомневаться в своём профессионализме. Скорее всего, ваше резюме даже не открыл человек.
+If you are sending applications for ${profile.heroRole} roles right now and only getting dead silence or an automated rejection five minutes later, do not start doubting your professionalism. Most likely, a human never even opened your resume.
 
-Я сам в этой сфере не первый год. Месяц назад решил сменить компанию и закинул удочки. Из 25 откликов — ровно 2 вялых просмотра и ноль звонков. Я не выдержал, связался со знакомой, которая руководит подбором в крупном холдинге, и прямо спросил: «Что со мной не так? Опыт солидный, косяков нет».
+I have been in this field for years. A month ago I decided to change companies and cast my net. Out of 25 applications I got exactly 2 sluggish profile views and zero calls. I could not take it anymore, so I reached out to a friend who leads recruiting at a large company and asked point-blank: “What is wrong with me? Solid experience, no screwups.”
 
-Она рассмеялась и показала изнутри их корпоративную систему ATS (Applicant Tracking System). Оказалось:
-1. Красивые двухколоночные шаблоны из Canva с цветными шкалами навыков алгоритм парсит как бессвязную кашу из символов.
-2. Если в вакансии требуются ${toolList}, а у вас написано общими словами вроде «уверенный пользователь ПК» — система ставит резюме балл соответствия 30% и автоматически сваливает его в архив отказников.
-3. Опыт без оцифрованных результатов (без конкретных цифр %, руб., x) считается системой «водой».
+She laughed and showed me their corporate ATS (Applicant Tracking System) from the inside. It turned out:
+1. Pretty two-column Canva templates with colorful skill bars are parsed by the algorithm as an incoherent mess of characters.
+2. If the job asks for ${toolList} but your resume says something generic like “proficient computer user,” the system gives you a 30% match score and automatically dumps you into the rejected archive.
+3. Experience without quantified results (specific %, $, or x figures) is treated by the system as fluff.
 
-В итоге наткнулся на сервис LaunchPad AI PRO. Там есть независимый ATS-сканер, который анализирует текст по стандарту 55/15/15/15 (Hard Skills, оцифровка Google X-Y-Z, Soft Skills и Harvard-верстка) и сразу находит скрытые красные флаги работодателя (${profile.redFlagsSample}). 
+Eventually I found LaunchPad AI PRO. It has an independent ATS scanner that analyzes text against the 55/15/15/15 standard (Hard Skills, Google X-Y-Z quantification, Soft Skills, and Harvard layout) and immediately surfaces an employer’s hidden red flags (${profile.redFlagsSample}).
 
-Прогнал своё резюме — балл был всего 56%. Сервис за 1 минуту переписал буллеты опыта по формуле Google:
-• Было: «${profile.weakBullet}»
-• Стало: «${profile.strongBullet}»
+I ran my resume through it — the score was only 56%. The service rewrote my experience bullets in one minute using the Google formula:
+• Before: “${profile.weakBullet}”
+• After: “${profile.strongBullet}”
 
-На следующий день разослал обновленный вариант: из 10 откликов получил 7 приглашений на интервью за одну неделю.
+The next day I sent out the updated version: 10 applications turned into 7 interview invitations in a single week.
 
-Полезная фишка: у них сейчас работает промокод START30 на скидку 30% на PRO-доступ.
-Прямых ссылок не даю (на Пикабу за это сразу бан), сервис называется LaunchPad AI PRO, находится в Яндексе в два счёта. Всем удачи и адекватных офферов!`;
+A useful tip: they currently have promo code START30 for 30% off PRO access.
+I am not posting direct links (many subreddits remove them immediately); the service is called LaunchPad AI PRO and it is easy to find on Google. Good luck and may you get sane offers!`;
 
-  // 2. TENCHAT (Business Expert Breakdown, bullets, link in 1st comment, question for Zeus)
+  // 2. X / TWITTER (business expert breakdown, bullets, link in first reply, closing question)
   const tenchatContent =
     extractedTenchat ||
-    `Почему эксперты с 8-летним стажем проигрывают новичкам на первом этапе отбора? (${profile.heroRole})
+    `Why experts with 8 years of experience lose to newcomers at the first screening stage (${profile.heroRole})
 
-В TenChat часто говорят о кризисе найма, но мало кто обсуждает техническую сторону отсева соискателей.
+On X, people often talk about the hiring crisis, but few discuss the technical side of candidate rejection.
 
-В 2026 году первичный фильтр резюме в 75% средних и крупных компаний выполняют ATS-алгоритмы (Workday, Taleo, E-Staff, Поток). Рекрутер видит только топ-5 кандидатов с максимальным Match Score.
+In 2026, the first resume filter at 75% of mid-size and large companies is run by ATS algorithms (Workday, Taleo, Greenhouse, Lever). The recruiter only sees the top 5 candidates with the highest Match Score.
 
-Вместе с командой мы исследовали свыше 1 200 откликов в категории «${profile.category}» и выделили 4 критические ошибки опытных кандидатов:
+Together with the team, we studied over 1,200 applications in the ${profile.category} category and identified 4 critical mistakes experienced candidates make:
 
-1. Сиротские ключевые навыки (Orphan Skills)
-Кандидат указывает ${toolList} в плашке «Обо мне», но ни разу не упоминает их в конкретных задачах и результатах в блоке «Опыт работы». Для ATS-парсера такой навык имеет нулевой вес.
+1. Orphan Skills
+The candidate lists ${toolList} in the “About Me” badge but never mentions them in specific tasks and results in the “Work Experience” block. For an ATS parser, that skill has zero weight.
 
-2. Отсутствие формулы Google X-Y-Z
-Вместо описания обязанностей алгоритм ждёт доказанную формулу: «Достиг [X], измеряемого [Y], путем совершения [Z]».
-Пример оцифровки:
-❌ «${profile.weakBullet}»
-✅ «${profile.strongBullet}»
+2. Missing the Google X-Y-Z Formula
+Instead of a list of duties, the algorithm expects a proven formula: “Achieved [X], measured by [Y], by doing [Z].”
+Quantification example:
+❌ “${profile.weakBullet}”
+✅ “${profile.strongBullet}”
 
-3. Скрытые «красные флаги» в вакансиях
-Кандидаты часто тратят недели на токсичные вакансии с ловушками: ${profile.redFlagsSample}.
+3. Hidden “red flags” in job postings
+Candidates often waste weeks on toxic roles full of traps: ${profile.redFlagsSample}.
 
-4. Двухколоночная верстка и графические элементы
-Таблицы, прогресс-бары и текстовые блоки превращаются в кракозябры при парсинге.
+4. Two-column layouts and graphic elements
+Tables, progress bars, and text boxes turn into gibberish during parsing.
 
-⚡️ Для решения этой боли разработан сервис LaunchPad AI PRO: он проверяет резюме глазами роботов ATS по формуле 55/15/15/15, оцифровывает буллеты и подсвечивает подводные камни работодателя.
+⚡️ LaunchPad AI PRO was built to solve this pain: it checks your resume through the eyes of ATS bots using the 55/15/15/15 formula, quantifies bullets, and highlights employer pitfalls.
 
-👉 Ссылку на интерактивный сканер резюме для вашей профессии прикрепил в первом комментарии к этой записи 👇
+👉 I attached a link to the interactive resume scanner for your profession in the first comment under this post 👇
 
-Коллеги, сталкивались ли вы с тем, что сильных специалистов срезают на этапе формального скоринга? Делитесь в комментариях!`;
+Colleagues, have you ever seen strong specialists get filtered out during formal scoring? Share in the comments!`;
 
   // 3. LINKEDIN (Punchy Hook, ✅ Bullets, Comment-Bait)
   const linkedinContent =
     extractedLinkedin ||
-    `78% резюме отсеиваются роботами ещё до того, как их увидит живой рекрутер. 
+    `78% of resumes are filtered out by bots before a human recruiter ever sees them.
 
-Особенно тяжело это бьёт по сильным экспертам в сфере: ${profile.heroRole}.
+This hits strong experts especially hard in roles like: ${profile.heroRole}.
 
-Вы можете иметь за плечами впечатляющий трекшн (${metricSample}), но если ваше резюме не откалибровано под алгоритмы ATS (Applicant Tracking Systems), конверсия в интервью будет около нуля.
+You may have an impressive track record (${metricSample}), but if your resume is not calibrated for ATS (Applicant Tracking Systems) algorithms, your interview conversion rate will be close to zero.
 
-Вот что мы внедрили в LaunchPad AI PRO, чтобы кандидаты получали 92%+ Match Score:
+Here is what we built into LaunchPad AI PRO so candidates reach a 92%+ Match Score:
 
-✅ Формула Google X-Y-Z: автоматическая оцифровка буллетов опыта с доказанными метриками.
-✅ Одноколоночный Harvard-стандарт: идеальное распознавание любым корпоративным парсером (Workday, Taleo, Greenhouse).
-✅ Детектор Red Flags: мгновенный рентген текста вакансии на токсичность и переработки (${profile.redFlagsSample}).
-✅ Вплетение целевых навыков (${toolList}) прямо в контекст проектов.
-✅ Дипломатичный скрипт торга по зарплате при получении оффера (${profile.salaryBefore} ➔ ${profile.salaryAfter}).
+✅ Google X-Y-Z formula: automatic quantification of experience bullets with proven metrics.
+✅ Single-column Harvard standard: perfect recognition by any corporate parser (Workday, Taleo, Greenhouse).
+✅ Red Flag Detector: an instant X-ray of the job text for toxicity and overwork (${profile.redFlagsSample}).
+✅ Weaving target skills (${toolList}) directly into project context.
+✅ A diplomatic salary negotiation script for when the offer arrives (${profile.salaryBefore} ➔ ${profile.salaryAfter}).
 
-Результат: кандидаты получают в 3 раза больше приглашений на интервью уже в первые 10 дней.
+The result: candidates get 3x more interview invitations within the first 10 days.
 
-🔥 Хотите проверить ваше резюме? 
-Напишите в комментариях вашу текущую должность — я прогоню её через ATS-матрицу LaunchPad AI и пришлю вам в личные сообщения персональный чек-лист ключевых навыков!`;
+🔥 Want to test your resume?
+Drop your current job title in the comments — I will run it through the LaunchPad AI ATS matrix and send you a personalized checklist of key skills!`;
 
-  // 4. VC.RU / DTF (In-depth Case Study, 60% -> 95%, XYZ formula, salary boost)
+  // 4. MEDIUM / SUBSTACK (in-depth case study, 60% -> 95%, XYZ formula, salary boost)
   const vcContent =
     extractedVc ||
-    `Кейс: как соискатель (${profile.heroRole}) поднял ATS-скор резюме с 58% до 94% за 2 минуты и согласовал оффер ${profile.salaryAfter}
+    `Case study: how a candidate (${profile.heroRole}) raised their resume ATS score from 58% to 94% in 2 minutes and negotiated an offer of ${profile.salaryAfter}
 
-Сфера: ${profile.category}
-Кандидат: опыт 6+ лет, подтвержденные результаты (${metricSample}).
-Проблема: 38 откликов на HeadHunter и Хабр Карьере, 4 просмотра, 0 приглашений на технический созвон.
-Инструмент: платформа карьерной аналитики LaunchPad AI PRO.
+Field: ${profile.category}
+Candidate: 6+ years of experience, proven results (${metricSample}).
+Problem: 38 applications on LinkedIn and Indeed, 4 profile views, 0 interview invitations.
+Tool: the LaunchPad AI PRO career analytics platform.
 
-1. Что показал аудит алгоритмами ATS
-Исходный скор резюме составлял 58% из 100%. Роботы E-Staff и Поток отсеивали кандидата по трем причинам:
-• Отсутствовали 7 ключевых терминов: ${toolList}.
-• Опыт описан через процесс, а не результат (глаголы действия без конкретных оцифрованных показателей).
-• Двухколоночный шаблон с иконками, который парсер прочитал со смещением строк.
+1. What the ATS audit revealed
+The original resume score was 58% out of 100%. Workday and Greenhouse bots filtered the candidate out for three reasons:
+• 7 key terms were missing: ${toolList}.
+• Experience was described as process rather than results (action verbs without specific quantified indicators).
+• A two-column template with icons that the parser read with shifted lines.
 
-2. Что сделал алгоритм LaunchPad AI PRO:
-• Переписал буллеты опыта по формуле Google X-Y-Z:
-  Было: «${profile.weakBullet}»
-  Стало: «${profile.strongBullet}»
-• Встроил недостающие профильные компетенции прямо в контекст выполненных задач.
-• Проверил вакансию через Детектор красных флагов: отсеял сомнительные условия (${profile.redFlagsSample}).
-• Сформировал дипломатичные аргументы для торга по зарплате при получении оффера.
+2. What the LaunchPad AI PRO algorithm did:
+• Rewrote experience bullets using the Google X-Y-Z formula:
+  Before: “${profile.weakBullet}”
+  After: “${profile.strongBullet}”
+• Embedded the missing professional competencies directly into the context of completed work.
+• Checked the job posting with the Red Flag Detector and filtered out questionable conditions (${profile.redFlagsSample}).
+• Built diplomatic arguments for salary negotiation when the offer arrived.
 
-3. Итог:
-Балл соответствия вырос с 58% до 94%. Кандидат сделал 12 точечных откликов:
-• 8 приглашений на первый этап интервью (конверсия 66%).
-• 2 финальных оффера через 3 недели.
-• Зарплата согласована на уровне ${profile.salaryAfter} (вместо стартовых ${profile.salaryBefore}).
+3. Outcome:
+Match score rose from 58% to 94%. The candidate sent 12 targeted applications:
+• 8 invitations to the first interview stage (66% conversion).
+• 2 final offers within 3 weeks.
+• Salary agreed at ${profile.salaryAfter} (instead of the initial ${profile.salaryBefore}).
 
-Протестировать независимый ATS-сканер резюме для вашей профессии можно на платформе LaunchPad AI PRO.`;
+You can test the independent resume ATS scanner for your profession on the LaunchPad AI PRO platform.`;
 
   // 5. HASHNODE / MEDIUM (English Technical Article on ATS Architecture)
   const hashnodeContent =
@@ -467,26 +467,26 @@ Happy to answer questions about prompt engineering, keyword extraction algorithm
 ${profile.imagePromptTheme}, sleek obsidian glass holographic user interface analyzing a resume for "${profile.heroRole}", glowing neon cyan and emerald green match score rings displaying "94% ATS MATCH", futuristic cybernetic data nodes, cinematic studio lighting, photorealistic 8k octane render, hyper-detailed commercial tech aesthetics --ar 16:9 --style raw
 
 [10-SECOND VIRAL VIDEO SCRIPT (Reels / Shorts / TikTok / Google Vids / Veo)]
-• 0:00 - 0:03 (ХУК)
-  - Визуал: Крупный план: разочарованный соискатель (${profile.heroRole}) смотрит на экран с шаблонным отказом «К сожалению, мы выбрали другого кандидата».
-  - Текст на экране: «Почему твоё резюме отклоняют за 2 минуты?»
-  - Озвучка: «Думаешь, твоё резюме читает живой HR? Нет, тебя срезает робот-сканер ещё до человека!»
+• 0:00 - 0:03 (HOOK)
+  - Visual: Close-up of a frustrated job seeker (${profile.heroRole}) staring at a screen with a generic rejection: “Unfortunately, we chose another candidate.”
+  - On-screen text: “Why is your resume rejected in 2 minutes?”
+  - Voiceover: “Think a human reads your resume? No — a bot scanner rejects you before a person ever sees it!”
 
-• 0:03 - 0:07 (БОЛЬ И ДЕМОНСТРАЦИЯ)
-  - Визуал: Запись экрана сервиса LaunchPad AI PRO. Загружается резюме. Красные недостающие навыки (${toolList}) мгновенно вплетаются в опыт, скор подлетает с 58% до 94%.
-  - Текст на экране: «Формула Google X-Y-Z + обход фильтров ATS»
-  - Озвучка: «Загрузи резюме в LaunchPad AI — нейросеть за минуту оцифрует буллеты и обойдёт фильтры роботов!»
+• 0:03 - 0:07 (PAIN & DEMO)
+  - Visual: Screen recording of LaunchPad AI PRO. A resume is uploaded. Red missing skills (${toolList}) are instantly woven into the experience, and the score jumps from 58% to 94%.
+  - On-screen text: “Google X-Y-Z formula + beating ATS filters”
+  - Voiceover: “Upload your resume to LaunchPad AI — the neural network quantifies your bullets in a minute and gets you past the bots!”
 
-• 0:07 - 0:10 (CTA / ПРИЗЫВ К ДЕЙСТВИЮ)
-  - Визуал: Чистый экспорт в Harvard ATS формат + всплывает бейдж с промокодом START30 (-30%).
-  - Текст на экране: «Проверь резюме бесплатно 👉 LaunchPad AI PRO»
-  - Озвучка: «Ссылка в профиле. Проверь свой ATS-скор прямо сейчас!»`;
+• 0:07 - 0:10 (CTA / CALL TO ACTION)
+  - Visual: Clean export into Harvard ATS format + a badge with promo code START30 (-30%) pops up.
+  - On-screen text: “Check your resume for free 👉 LaunchPad AI PRO”
+  - Voiceover: “Link in bio. Check your ATS score right now!”`;
 
   return {
     roleName: profile.heroRole,
     featureName: feature.label,
     tone,
-    createdAt: new Date().toLocaleDateString("ru-RU", {
+    createdAt: new Date().toLocaleDateString("en-US", {
       day: "numeric",
       month: "long",
       hour: "2-digit",
@@ -495,34 +495,34 @@ ${profile.imagePromptTheme}, sleek obsidian glass holographic user interface ana
     channels: {
       pikabu: {
         id: "pikabu",
-        title: `Пикабу: Сторителлинг для «${profile.heroRole}»`,
-        platformName: "Пикабу",
-        badge: "БЕЗ ССЫЛОК • ПРОМО START30",
-        rulesHint: "Строго без ссылок (бан). Живой язык от 1-го лица, промокод START30 на 30% скидку.",
+        title: `Reddit: Storytelling for ${profile.heroRole}`,
+        platformName: "Reddit",
+        badge: "NO LINKS • PROMO START30",
+        rulesHint: "Strictly no links (ban risk). First-person storytelling, promo code START30 for 30% off.",
         content: pikabuContent,
       },
       tenchat: {
         id: "tenchat",
-        title: `TenChat: Экспертный разбор («${profile.heroRole}»)`,
-        platformName: "TenChat",
-        badge: "ССЫЛКА В 1-Й КОММЕНТ • ЗЕВС",
-        rulesHint: "Деловой разбор, буллеты, напоминание оставить ссылку в 1-м комментарии, вопрос в конце.",
+        title: `X (Twitter): Expert Breakdown (${profile.heroRole})`,
+        platformName: "X (Twitter)",
+        badge: "LINK IN 1ST COMMENT • ZEUS",
+        rulesHint: "Business breakdown, bullets, reminder to leave the link in the first comment, question at the end.",
         content: tenchatContent,
       },
       linkedin: {
         id: "linkedin",
-        title: `LinkedIn: Вирусный хук («${profile.heroRole}»)`,
+        title: `LinkedIn: Viral Hook (${profile.heroRole})`,
         platformName: "LinkedIn",
-        badge: "ХУК • БУЛЛЕТЫ С ✅ • БАЙТ",
-        rulesHint: "Хук до кнопки «еще», буллеты с ✅, байт в комментариях: «Напишите должность — разберу».",
+        badge: "HOOK • ✅ BULLETS • COMMENT BAIT",
+        rulesHint: "Hook above the “see more” button, ✅ bullets, comment bait: “Drop your title — I'll review it.”",
         content: linkedinContent,
       },
       vc: {
         id: "vc",
-        title: `VC.ru / DTF: Кейс 58% ➔ 94% («${profile.heroRole}»)`,
-        platformName: "VC.ru / DTF",
-        badge: "КЕЙС 58% -> 94% • GOOGLE X-Y-Z",
-        rulesHint: "Оцифрованные метрики, разбор ошибок, наглядный кейс до/после и результаты воронки.",
+        title: `Medium / Substack: Case 58% ➔ 94% (${profile.heroRole})`,
+        platformName: "Medium / Substack",
+        badge: "CASE 58% -> 94% • GOOGLE X-Y-Z",
+        rulesHint: "Quantified metrics, error breakdown, clear before/after case, and funnel results.",
         content: vcContent,
       },
       hashnode: {
@@ -543,10 +543,10 @@ ${profile.imagePromptTheme}, sleek obsidian glass holographic user interface ana
       },
       creative: {
         id: "creative",
-        title: `Креативы: Nano Banana Prompt + 10s Video Script`,
-        platformName: "Креативы (AI Image & Video)",
+        title: `Creatives: Nano Banana Prompt + 10s Video Script`,
+        platformName: "Creatives (AI Image & Video)",
         badge: "NANO BANANA • VEO / REELS 10 SEC",
-        rulesHint: "Готовый арт-промпт для Nano Banana/Midjourney + покадровый сценарий вертикального ролика.",
+        rulesHint: "A ready art prompt for Nano Banana/Midjourney + a shot-by-shot vertical video script.",
         content: creativeContent,
       },
     },

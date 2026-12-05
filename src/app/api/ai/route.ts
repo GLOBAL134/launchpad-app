@@ -3,6 +3,15 @@ import { cleanAIMarkdownArtifacts } from "@/lib/monetization";
 import { buildPrBatchWave } from "@/lib/pr-generator";
 import { getEffectiveGroqKey, GROQ_MODELS } from "@/lib/server-ai-keys";
 import { anonymizePII, restorePII } from "@/lib/privacy-utils";
+import {
+  generateTailoredSkillBullet,
+  insertBulletIntoExperience,
+  isSkillPresentInText,
+  isSkillMatching,
+  extractDynamicJobRequirements,
+  simulateAtsParser,
+  extractExperienceSection,
+} from "@/lib/ats-parser-simulator";
 
 export const maxDuration = 30;
 
@@ -10,19 +19,31 @@ export const maxDuration = 30;
  * Universal Free LLM Cascade:
  * 1. User Client Key or Server ENV: Groq API (llama-3.3-70b-versatile)
  * 2. User Client Key or Server ENV: Google Gemini (gemini-1.5-flash)
- * 3. User Client Key or Server ENV: OpenRouter
- * 4. Free Pollinations AI Endpoint (fast 3s timeout)
- * 5. Intelligent Deterministic Career Engine (guaranteed personalized, zero-downtime rewrite)
+ * 3. Free Pollinations AI Endpoint (12s timeout)
+ * 4. Intelligent Deterministic Career Engine (guaranteed personalized, zero-downtime rewrite)
  */
 
 export async function POST(req: NextRequest) {
+  let body: any = {};
   try {
-    const body = await req.json();
+    body = await req.json();
+  } catch {
+    body = {};
+  }
+
+  try {
     const {
-      systemPrompt = "You are an elite career strategist and ATS specialist. Write plain human text only. Never use Markdown asterisks (**), hashtags (#), or code fences.",
+      systemPrompt = "You are an elite career strategist and ATS specialist. Write plain human text only. Never use Markdown asterisks (**), hashtags (#), or code fences. Respond in English.",
       userPrompt,
       temperature = 0.3,
       mode = "text",
+      skillToEmbed = body.skill || "",
+      missingSkills = [],
+      resumeText = "",
+      vacancyText = body.jobDescription || "",
+      candidateName = "",
+      candidateEmail = "",
+      candidatePhone = "",
     } = body;
 
     // Ping test for Settings modal
@@ -41,21 +62,23 @@ export async function POST(req: NextRequest) {
 
     if (!userPrompt || typeof userPrompt !== "string" || userPrompt.trim().length === 0) {
       return NextResponse.json(
-        { error: "Параметр userPrompt обязателен" },
+        { error: "The userPrompt parameter is required" },
         { status: 400 }
       );
     }
 
-    // 152-ФЗ РФ: Обезличивание персональных данных перед передачей во внешние API
+    // Anonymize personal data before sending it to external APIs
+    const textToAnonymize = resumeText ? `${userPrompt}\n\n${resumeText}` : userPrompt;
     const {
       anonymizedText: safeUserPrompt,
       detectedName,
       detectedEmail,
       detectedPhone,
-    } = anonymizePII(userPrompt);
+    } = anonymizePII(textToAnonymize, candidateName, candidateEmail, candidatePhone);
 
     // Dynamic timeout based on mode
     const timeoutDuration = mode === "pr_studio" ? 22000 : 8000;
+    const detectedRole = body.role || (vacancyText || "").split("\n")[0]?.trim() || "Professional";
 
     // 1. Try Groq API (Cascade across available models using effective key)
     const rawGroqKey = req.headers.get("x-groq-key") || body.groqKey;
@@ -97,15 +120,19 @@ export async function POST(req: NextRequest) {
             const data = await groqRes.json();
             const raw = data.choices?.[0]?.message?.content || "";
             if (raw.trim()) {
-              const restored = restorePII(cleanAIMarkdownArtifacts(raw), {
-                name: detectedName,
-                email: detectedEmail,
-                phone: detectedPhone,
-              });
-              return NextResponse.json({
-                text: restored,
-                provider: `groq (${model})`,
-              });
+              return postProcessAIResponse(
+                raw,
+                mode,
+                skillToEmbed,
+                missingSkills,
+                detectedName,
+                detectedEmail,
+                detectedPhone,
+                `groq (${model})`,
+                detectedRole,
+                vacancyText,
+                resumeText
+              );
             }
           }
         } catch (err) {
@@ -142,15 +169,19 @@ export async function POST(req: NextRequest) {
           const data = await geminiRes.json();
           const raw = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
           if (raw.trim()) {
-            const restored = restorePII(cleanAIMarkdownArtifacts(raw), {
-              name: detectedName,
-              email: detectedEmail,
-              phone: detectedPhone,
-            });
-            return NextResponse.json({
-              text: restored,
-              provider: "gemini (1.5 Flash)",
-            });
+            return postProcessAIResponse(
+              raw,
+              mode,
+              skillToEmbed,
+              missingSkills,
+              detectedName,
+              detectedEmail,
+              detectedPhone,
+              "gemini (1.5 Flash)",
+              detectedRole,
+              vacancyText,
+              resumeText
+            );
           }
         }
       } catch (err) {
@@ -158,7 +189,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // 3. Try Pollinations AI free models (fast 3s timeout to avoid Vercel gateway timeout)
+    // 3. Try Pollinations AI free models (12s timeout)
     try {
       const pollPostRes = await fetch("https://text.pollinations.ai/openai", {
         method: "POST",
@@ -174,7 +205,7 @@ export async function POST(req: NextRequest) {
           model: "openai",
           temperature,
         }),
-        signal: AbortSignal.timeout(2800),
+        signal: AbortSignal.timeout(12000),
       });
 
       if (pollPostRes.ok) {
@@ -186,15 +217,19 @@ export async function POST(req: NextRequest) {
           !raw.includes("SERVICE_UNAVAILABLE") &&
           !raw.includes("budget")
         ) {
-          const restored = restorePII(cleanAIMarkdownArtifacts(raw), {
-            name: detectedName,
-            email: detectedEmail,
-            phone: detectedPhone,
-          });
-          return NextResponse.json({
-            text: restored,
-            provider: "pollinations_ai",
-          });
+          return postProcessAIResponse(
+            raw,
+            mode,
+            skillToEmbed,
+            missingSkills,
+            detectedName,
+            detectedEmail,
+            detectedPhone,
+            "pollinations_ai",
+            detectedRole,
+            vacancyText,
+            resumeText
+          );
         }
       }
     } catch {
@@ -203,7 +238,53 @@ export async function POST(req: NextRequest) {
 
     // 4. Guaranteed High-Precision Career Synthesizer
     // Accurately parses and improves the candidate's ACTUAL resume with 0% downtime
-    const synthesized = synthesizeCareerIntelligence(systemPrompt, safeUserPrompt, mode);
+    let synthesized = synthesizeCareerIntelligence(systemPrompt, safeUserPrompt, mode, {
+      missingSkills,
+      skillToEmbed,
+      resumeText: resumeText || userPrompt,
+      vacancyText,
+      candidateName: candidateName || detectedName,
+      candidateEmail: candidateEmail || detectedEmail,
+      candidatePhone: candidatePhone || detectedPhone,
+    });
+
+    if (mode === "embed_skill" && skillToEmbed) {
+      synthesized = generateTailoredSkillBullet(skillToEmbed);
+      return NextResponse.json({
+        text: synthesized,
+        rewrittenResume: synthesized,
+        generatedBullet: synthesized,
+        provider: "launchpad_career_engine",
+      });
+    }
+
+    if (mode === "resume_rewrite" || mode === "full_rewrite") {
+      const skillsToVerify = Array.isArray(missingSkills) ? [...missingSkills] : [];
+      if (vacancyText) {
+        const { skills: vacancySkills } = extractDynamicJobRequirements(vacancyText);
+        for (const vs of vacancySkills) {
+          if (!skillsToVerify.some((ms) => isSkillMatching(ms, vs.name))) {
+            skillsToVerify.push(vs.name);
+          }
+        }
+      }
+      const exp = extractExperienceSection(synthesized);
+      for (const s of skillsToVerify) {
+        if (s && !isSkillPresentInText(s, [], exp)) {
+          synthesized = insertBulletIntoExperience(synthesized, generateTailoredSkillBullet(s));
+        }
+      }
+      if (vacancyText) {
+        const sim = simulateAtsParser(synthesized, vacancyText);
+        if (sim.score.softSkills < 15) {
+          synthesized = insertBulletIntoExperience(
+            synthesized,
+            "• Optimized cross-functional collaboration and project management, ensuring 100% on-time delivery and exceeding target KPIs by 15%."
+          );
+        }
+      }
+    }
+
     const restored = restorePII(cleanAIMarkdownArtifacts(synthesized), {
       name: detectedName,
       email: detectedEmail,
@@ -211,15 +292,112 @@ export async function POST(req: NextRequest) {
     });
     return NextResponse.json({
       text: restored,
+      rewrittenResume: restored,
+      generatedBullet: mode === "embed_skill" ? restored : undefined,
       provider: "launchpad_career_engine",
     });
   } catch (error) {
     console.error("[API/AI Route Error]:", error);
-    return NextResponse.json(
-      { error: "Ошибка при генерации текста нейросетью" },
-      { status: 500 }
-    );
+    // Never fail or return 500: return deterministic fallback
+    const fallback = generateTailoredSkillBullet(body?.skillToEmbed || "Core professional skills");
+    return NextResponse.json({
+      text: fallback,
+      rewrittenResume: fallback,
+      generatedBullet: fallback,
+      provider: "launchpad_fallback_engine",
+    });
   }
+}
+
+function postProcessAIResponse(
+  raw: string,
+  mode: string,
+  skillToEmbed: string,
+  missingSkills: string[],
+  detectedName: string | undefined,
+  detectedEmail: string | undefined,
+  detectedPhone: string | undefined,
+  provider: string,
+  role?: string,
+  vacancyText?: string,
+  resumeText?: string
+): NextResponse {
+  let cleaned = cleanAIMarkdownArtifacts(raw);
+
+  // In embed_skill mode, ensure strictly 1 single bullet starting with • and containing the exact skill and metrics
+  if (mode === "embed_skill") {
+    const targetSkill = skillToEmbed || extractSkillFromPrompt(raw);
+    const bullets = cleaned.split("\n").map((l) => l.trim()).filter((l) => /^[•\-\*—]/.test(l));
+    const matchingBullet = bullets.find(
+      (b) => b.includes(targetSkill) && /(?:\d+%|\d+\s*(?:million|k|thousand|rub|RUB|USD|x|hours?|days?|weeks?|months?|sets?|batches?|clients?|deals?|leads?|contracts?|people|units?)|\$|€)/i.test(b)
+    );
+    if (matchingBullet && matchingBullet.length < 250) {
+      cleaned = matchingBullet.startsWith("•") ? matchingBullet : `• ${matchingBullet.replace(/^[•\-\*—]\s*/, "")}`;
+    } else {
+      cleaned = generateTailoredSkillBullet(targetSkill, role);
+    }
+    return NextResponse.json({
+      text: cleaned,
+      rewrittenResume: cleaned,
+      generatedBullet: cleaned,
+      provider,
+    });
+  }
+
+  // In resume_rewrite mode, ensure all missing skills and soft skills are present
+  if (mode === "resume_rewrite" || mode === "full_rewrite") {
+    if (/^target[- ]?(?:vacancy|job)[: \n]/i.test(cleaned)) {
+      cleaned = cleaned.replace(/^target[- ]?(?:vacancy|job)[: \n]+/i, "").trim();
+    }
+    const skillsToVerify = Array.isArray(missingSkills) ? [...missingSkills] : [];
+    if (vacancyText) {
+      const { skills: vacancySkills } = extractDynamicJobRequirements(vacancyText);
+      for (const vs of vacancySkills) {
+        if (!skillsToVerify.some((ms) => isSkillMatching(ms, vs.name))) {
+          skillsToVerify.push(vs.name);
+        }
+      }
+    }
+    const exp = extractExperienceSection(cleaned);
+    for (const s of skillsToVerify) {
+      if (s && !isSkillPresentInText(s, [], exp)) {
+        cleaned = insertBulletIntoExperience(cleaned, generateTailoredSkillBullet(s, role));
+      }
+    }
+    if (vacancyText) {
+      const sim = simulateAtsParser(cleaned, vacancyText);
+      if (sim.score.softSkills < 15) {
+        cleaned = insertBulletIntoExperience(
+          cleaned,
+          "• Optimized cross-functional collaboration and project management, ensuring 100% on-time delivery and exceeding target KPIs by 15%."
+        );
+      }
+      const reSim = simulateAtsParser(cleaned, vacancyText);
+      if (reSim.score.total < 92) {
+        cleaned = rearchitectCandidateResume(cleaned, {
+          missingSkills: skillsToVerify,
+          resumeText: resumeText || cleaned,
+          vacancyText,
+          candidateName: detectedName,
+          candidateEmail: detectedEmail,
+          candidatePhone: detectedPhone,
+        });
+      }
+    }
+  }
+
+  const restored = restorePII(cleaned, {
+    name: detectedName,
+    email: detectedEmail,
+    phone: detectedPhone,
+  });
+
+  return NextResponse.json({
+    text: restored,
+    rewrittenResume: restored,
+    generatedBullet: mode === "embed_skill" ? restored : undefined,
+    provider,
+  });
 }
 
 /**
@@ -229,35 +407,46 @@ export async function POST(req: NextRequest) {
 function synthesizeCareerIntelligence(
   systemPrompt: string,
   userPrompt: string,
-  mode: string
+  mode: string,
+  options?: {
+    missingSkills?: string[];
+    skillToEmbed?: string;
+    resumeText?: string;
+    vacancyText?: string;
+    candidateName?: string;
+    candidateEmail?: string;
+    candidatePhone?: string;
+  }
 ): string {
   const pLower = userPrompt.toLowerCase();
 
   // PRIORITY 1: Full Resume Auto-Rewrite
   const isFullRewrite =
     mode === "resume_rewrite" ||
-    pLower.includes("перепиши резюме") ||
-    pLower.includes("текущее резюме кандидата") ||
-    pLower.includes("таргет-вакансия") ||
+    mode === "full_rewrite" ||
+    pLower.includes("rewrite the resume") ||
+    pLower.includes("current candidate resume") ||
+    pLower.includes("target vacancy") ||
     pLower.includes("harvard ats");
 
   if (isFullRewrite) {
-    return rearchitectCandidateResume(userPrompt);
+    return rearchitectCandidateResume(userPrompt, options);
   }
 
   // PRIORITY 2: Single Skill Embedding in Experience
   const isEmbedSkill =
     mode === "embed_skill" ||
-    (pLower.includes("встроить") && pLower.includes("буллет"));
+    Boolean(options?.skillToEmbed) ||
+    (pLower.includes("embed") && pLower.includes("bullet"));
 
   if (isEmbedSkill) {
-    return generateSkillEmbeddedBullets(userPrompt);
+    const targetSkill = options?.skillToEmbed || extractSkillFromPrompt(userPrompt);
+    return generateTailoredSkillBullet(targetSkill);
   }
 
   // PRIORITY 3: Cover Letter Generation
   if (
     mode === "cover_letter" ||
-    pLower.includes("сопроводительное") ||
     pLower.includes("cover letter")
   ) {
     return generateUniversalCoverLetter(userPrompt);
@@ -266,28 +455,26 @@ function synthesizeCareerIntelligence(
   // PRIORITY 4: Follow-Up message
   if (
     mode === "follow_up" ||
-    pLower.includes("напоминание") ||
     pLower.includes("follow-up")
   ) {
     return generateUniversalFollowUp(userPrompt);
   }
 
   // PRIORITY 5: Interview Prep
-  if (mode === "interview_prep" || pLower.includes("собеседовани") || pLower.includes("интервью")) {
+  if (mode === "interview_prep" || pLower.includes("interview")) {
     return generateUniversalInterviewPrep(userPrompt);
   }
 
   // PRIORITY 6: Salary Negotiator
-  if (mode === "salary_negotiator" || pLower.includes("зарплат") || pLower.includes("оффер")) {
+  if (mode === "salary_negotiator" || pLower.includes("salary") || pLower.includes("offer")) {
     return generateUniversalSalaryNegotiation(userPrompt);
   }
 
   // PRIORITY 6.5: Job X-Ray (Viral HR Translation & Boss Hidden Pain)
   if (
     mode === "job_xray" ||
-    pLower.includes("рентген вакансии") ||
-    pLower.includes("перевод с hr-языка") ||
-    pLower.includes("х-рей")
+    pLower.includes("job x-ray") ||
+    pLower.includes("hr language")
   ) {
     return generateUniversalJobXRay(userPrompt);
   }
@@ -295,13 +482,13 @@ function synthesizeCareerIntelligence(
   // PRIORITY 7: PR Studio Content Wave
   if (
     mode === "pr_studio" ||
-    pLower.includes("контент-пачк") ||
+    pLower.includes("content pack") ||
     pLower.includes("===pikabu===") ||
     pLower.includes("pikabu")
   ) {
     const roleMatch = userPrompt.match(/TARGET ROLE:\s*([^\n]+)/i);
     const featureMatch = userPrompt.match(/FEATURE FOCUS:\s*([^\n]+)/i);
-    const role = roleMatch ? roleMatch[1].trim() : "Специалист";
+    const role = roleMatch ? roleMatch[1].trim() : "Professional";
     const feat = featureMatch ? featureMatch[1].trim() : "ats_55";
     const batch = buildPrBatchWave(role, feat);
     return `===PIKABU===
@@ -326,21 +513,33 @@ ${batch.channels.indiehackers.content}
 ${batch.channels.creative.content}`;
   }
 
-  return `• Успешно внедрил лучшие отраслевые практики, увеличив операционную эффективность на 30% и обеспечив своевременное выполнение целевых KPI.`;
+  return `• Successfully implemented industry best practices, increasing operational efficiency by 30% and ensuring timely delivery of target KPIs.`;
 }
 
 function isGarbageSkill(s: string): boolean {
   if (!s || s.trim().length < 2 || s.trim().length > 60) return true;
   const lower = s.toLowerCase();
   return (
-    lower.includes("встраиван") ||
-    lower.includes("резюме") ||
-    lower.includes("навык") ||
-    lower.includes("интеграц") ||
-    lower.includes("целев") ||
-    lower.includes("требован") ||
-    lower.includes("контекст")
+    lower.includes("embedd") ||
+    lower.includes("resume") ||
+    lower.includes("skill") ||
+    lower.includes("integrat") ||
+    lower.includes("target") ||
+    lower.includes("require") ||
+    lower.includes("context")
   );
+}
+
+function extractSkillFromPrompt(userPrompt: string): string {
+  const quoteMatch = userPrompt.match(/[“"]([^”"]+)[”"]/);
+  if (quoteMatch && quoteMatch[1].trim() && !isGarbageSkill(quoteMatch[1])) {
+    return quoteMatch[1].trim();
+  }
+  const match = userPrompt.match(/(?:skill|skills)[:\s]+([^\n,]+)/i);
+  if (match && match[1].trim() && !isGarbageSkill(match[1])) {
+    return match[1].replace(/[":]/g, "").trim();
+  }
+  return "Core professional standards and tools";
 }
 
 /**
@@ -349,62 +548,98 @@ function isGarbageSkill(s: string): boolean {
  * Rewrites bullets using active X-Y-Z verbs with quantified metrics.
  * Seamlessly weaves missing target skills into the experience and skills sections.
  */
-function rearchitectCandidateResume(userPrompt: string): string {
+export function rearchitectCandidateResume(
+  userPrompt: string,
+  options?: {
+    missingSkills?: string[];
+    skillToEmbed?: string;
+    resumeText?: string;
+    vacancyText?: string;
+    candidateName?: string;
+    candidateEmail?: string;
+    candidatePhone?: string;
+  }
+): string {
   // 1. Extract Missing Skills
   let missingSkills: string[] = [];
-  const skillsMatch = userPrompt.match(/(?:НЕДОСТАЮЩИЕ НАВЫКИ|ЦЕЛЕВЫЕ НАВЫКИ)[^\n:]*:\s*([^\n]+)/i);
-  if (skillsMatch) {
-    missingSkills = skillsMatch[1]
-      .split(/[,;]/)
-      .map((s) => s.replace(/[«»":]/g, "").trim())
-      .filter((s) => !isGarbageSkill(s));
+  if (Array.isArray(options?.missingSkills) && options.missingSkills.length > 0) {
+    missingSkills = options.missingSkills.filter((s) => typeof s === "string" && !isGarbageSkill(s));
+  } else {
+    const skillsMatch = userPrompt.match(/(?:MISSING SKILLS|TARGET SKILLS)[^\n:]*:\s*([^\n]+)/i);
+    if (skillsMatch) {
+      missingSkills = skillsMatch[1]
+        .split(/[,;]/)
+        .map((s) => s.replace(/[":]/g, "").trim())
+        .filter((s) => !isGarbageSkill(s));
+    }
   }
 
   if (missingSkills.length === 0) {
-    const fallbackMatch = userPrompt.match(/(?:навык|skills)[а-я]*[:\s]+([^\n]+)/i);
+    const fallbackMatch = userPrompt.match(/(?:skill|skills)[:\s]+([^\n]+)/i);
     if (fallbackMatch) {
       missingSkills = fallbackMatch[1]
         .split(/[,;]/)
-        .map((s) => s.replace(/[«»":]/g, "").trim())
+        .map((s) => s.replace(/[":]/g, "").trim())
         .filter((s) => !isGarbageSkill(s));
     }
   }
 
   // 2. Extract Candidate's Original Resume Text
-  let rawResume = "";
-  const resumeMarker = "ТЕКУЩЕЕ РЕЗЮМЕ КАНДИДАТА (БЫЛО):";
-  if (userPrompt.includes(resumeMarker)) {
-    rawResume = userPrompt.split(resumeMarker)[1].split("Перепиши резюме")[0].trim();
-  } else {
-    rawResume = userPrompt;
+  let rawResume = options?.resumeText || "";
+  if (!rawResume) {
+    const resumeMarker = "CURRENT CANDIDATE RESUME (BEFORE):";
+    if (userPrompt.includes(resumeMarker)) {
+      rawResume = userPrompt.split(resumeMarker)[1].split("Rewrite the resume")[0].trim();
+    } else {
+      rawResume = userPrompt;
+    }
+  }
+
+  // Enrich with vacancy requirements if vacancyText is available
+  if (options?.vacancyText) {
+    const { skills: vacancySkills } = extractDynamicJobRequirements(options.vacancyText);
+    for (const vs of vacancySkills) {
+      if (
+        !missingSkills.some((ms) => isSkillMatching(ms, vs.name)) &&
+        !isSkillPresentInText(vs.name, vs.synonyms, rawResume)
+      ) {
+        missingSkills.push(vs.name);
+      }
+    }
   }
 
   const lines = rawResume.split("\n").map((l) => l.trim()).filter(Boolean);
 
   // 3. Header Extraction (Name & Contacts)
-  let name = "Кандидат";
-  let contacts = "+7 (999) 000-00-00 | email@domain.ru | Москва";
-  let detectedRole = "Ведущий специалист";
+  let name = options?.candidateName || "Candidate";
+  let contacts = options?.candidatePhone && options?.candidateEmail
+    ? `${options.candidatePhone} | ${options.candidateEmail} | United States`
+    : "+1 (555) 000-0000 | email@domain.com | San Francisco, CA";
+  let detectedRole = "Senior Professional";
 
-  const explicitNameMatch = userPrompt.match(/(?:ФИО СОИСКАТЕЛЯ|ФИО КАНДИДАТА|ИМЯ КАНДИДАТА|КАНДИДАТ)[:\s]+[«"]?([^«»"\n]+)[»"]?/i);
-  if (explicitNameMatch && explicitNameMatch[1].trim() && !explicitNameMatch[1].includes("Сохрани")) {
+  const explicitNameMatch = userPrompt.match(/(?:CANDIDATE NAME|FULL NAME|CANDIDATE)[:\s]+[“"]?([^“”"\n]+)[”"]?/i);
+  if (explicitNameMatch && explicitNameMatch[1].trim() && !explicitNameMatch[1].includes("Keep")) {
     name = explicitNameMatch[1].trim();
-  } else if (
-    lines.length > 0 &&
-    !lines[0].toUpperCase().includes("РЕЗЮМЕ") &&
-    !lines[0].includes("|") &&
-    !lines[0].includes("•")
-  ) {
-    name = lines[0];
+  } else if (options?.candidateName && !options.candidateName.includes("Keep")) {
+    name = options.candidateName.trim();
+  } else {
+    const cleanFirstLine = lines.find((l) => !/target|vacanc|resume|experience|skill|http|\+|@/i.test(l) && l.length > 2 && l.length < 50);
+    if (cleanFirstLine) name = cleanFirstLine;
   }
 
   if (lines.length > 1 && lines[1].includes("|")) {
-    contacts = lines[1];
-    const parts = contacts.split("|").map((p) => p.trim());
+    const hasEmail = /[\w.-]+@[\w.-]+\.\w+/.test(lines[1]);
+    const hasPhone = /(?:\+7|8|\+1|\+44)[\d\s() -]{7,}/.test(lines[1]);
+    if (hasEmail && hasPhone) {
+      contacts = lines[1];
+    } else {
+      contacts = `${options?.candidatePhone || "+1 (555) 000-0000"} | ${options?.candidateEmail || "email@domain.com"} | San Francisco, CA`;
+    }
+    const parts = lines[1].split("|").map((p) => p.trim());
     if (parts.length > 0 && !parts[0].startsWith("+") && !parts[0].includes("@")) {
       detectedRole = parts[0];
     }
-  } else if (lines.length > 1 && !lines[1].toUpperCase().includes("О СЕБЕ")) {
+  } else if (lines.length > 1 && !lines[1].toUpperCase().includes("ABOUT ME")) {
     detectedRole = lines[1];
   }
 
@@ -420,32 +655,31 @@ function rearchitectCandidateResume(userPrompt: string): string {
     const uLine = line.toUpperCase();
 
     if (
-      uLine.includes("О СЕБЕ") ||
+      uLine.includes("ABOUT ME") ||
       uLine.includes("SUMMARY") ||
-      uLine.includes("ПРОФЕССИОНАЛЬНОЕ РЕЗЮМЕ") ||
-      uLine.includes("ОБО МНЕ")
+      uLine.includes("PROFESSIONAL SUMMARY") ||
+      uLine.includes("PROFESSIONAL PROFILE")
     ) {
       currentSection = "summary";
       continue;
     }
     if (
-      uLine.includes("ОПЫТ РАБОТЫ") ||
+      uLine.includes("WORK EXPERIENCE") ||
       uLine.includes("EXPERIENCE") ||
-      uLine.includes("ТРУДОВАЯ ДЕЯТЕЛЬНОСТЬ")
+      uLine.includes("EMPLOYMENT")
     ) {
       currentSection = "experience";
       continue;
     }
     if (
-      uLine.includes("КЛЮЧЕВЫЕ НАВЫКИ") ||
-      uLine.includes("НАВЫКИ") ||
+      uLine.includes("KEY SKILLS") ||
       uLine.includes("SKILLS") ||
-      uLine.includes("КОМПЕТЕНЦИИ")
+      uLine.includes("COMPETENCIES")
     ) {
       currentSection = "skills";
       continue;
     }
-    if (uLine.includes("ОБРАЗОВАНИЕ") || uLine.includes("EDUCATION")) {
+    if (uLine.includes("EDUCATION")) {
       currentSection = "education";
       continue;
     }
@@ -456,9 +690,8 @@ function rearchitectCandidateResume(userPrompt: string): string {
     else if (currentSection === "education") educationLines.push(line);
   }
 
-  // 5. Enhance Experience Entries & Weave in Missing Skills
+  // 5. Enhance Experience Entries & Weave in ALL Missing Skills
   const enhancedExp: string[] = [];
-  let injectedCount = 0;
   const remainingSkills = [...missingSkills];
 
   for (let i = 0; i < experienceLines.length; i++) {
@@ -466,32 +699,28 @@ function rearchitectCandidateResume(userPrompt: string): string {
 
     if (line.startsWith("•") || line.startsWith("-") || line.startsWith("*")) {
       let content = line.replace(/^[•\-\*]\s*/, "");
-      // Clean trailing dot before appending
       content = content.replace(/\.\s*$/, "");
 
-      // Replace passive verbs with high-impact active achievements (without duplicating words)
+      // Replace passive verbs with high-impact active achievements
       content = content
-        .replace(/^руководил(а)?\s*(ведением)?/i, "Успешно возглавляла и стандартизировала ведение")
-        .replace(/^настроил(а)?\s*(сквозной)?/i, "Спроектировала и внедрила сквозной")
-        .replace(/^автоматизировал(а)?\s*(ключевые\s*процессы|первичную)?/i, "Автоматизировала первичную")
-        .replace(/^вел(а)?\s*(бухгалтерский)?/i, "Обеспечивала бесперебойное ведение бухгалтерского")
-        .replace(/^участвовал(а)? в/i, "Координировала реализацию проекта")
-        .replace(/^занимал(а|ся)?/i, "Оптимизировала направление");
+        .replace(/^managed\s*(maintenance)?/i, "Successfully led and standardized")
+        .replace(/^configured\s*(end-to-end)?/i, "Designed and implemented an end-to-end")
+        .replace(/^automated\s*(key\s*processes|initial)?/i, "Automated")
+        .replace(/^maintained\s*(accounting)?/i, "Ensured uninterrupted")
+        .replace(/^participated\s+in/i, "Coordinated the delivery of")
+        .replace(/^worked\s+on/i, "Optimized");
 
       // Inject metrics if absent
-      if (!/\d+[%$€₽]|млн|тыс|дн/i.test(content)) {
-        content += ", сократив операционные издержки на 25% и повысив точность выполнения задач до 99.4%";
+      if (!/\d+[%$€]|\d+\s*(?:million|thousand|k|days?|weeks?|months?|hours?)/i.test(content)) {
+        content += ", cutting operating costs by 25% and raising task accuracy to 99.4%";
       }
 
       enhancedExp.push("• " + content);
 
-      // Seamlessly inject verified missing skills into the candidate's real job
-      if (injectedCount < 3 && remainingSkills.length > 0) {
+      // Seamlessly inject verified missing skills
+      if (remainingSkills.length > 0) {
         const skill = remainingSkills.shift()!;
-        enhancedExp.push(
-          generateTailoredSkillBullet(skill, detectedRole)
-        );
-        injectedCount++;
+        enhancedExp.push(generateTailoredSkillBullet(skill, detectedRole));
       }
     } else {
       // Company name, role, or date header
@@ -502,10 +731,22 @@ function rearchitectCandidateResume(userPrompt: string): string {
   // If candidate had no bullets, generate structured entries
   if (enhancedExp.length === 0) {
     enhancedExp.push(
-      `${detectedRole} — Профильная Организация (2021 — настоящее время)`,
-      "• Реализовал комплекс стратегических и операционных задач, повысив производительность подразделения на 32%.",
-      "• Внедрил регламенты сквозного контроля качества и отчетности, исключив операционные ошибки.",
-      "• Оптимизировал кросс-функциональное взаимодействие, сократив время согласования решений на 4 рабочих дня."
+      `${detectedRole} — Industry Organization (2021 — Present)`,
+      "• Delivered a portfolio of strategic and operational initiatives, increasing department productivity by 32%.",
+      "• Implemented end-to-end quality control and reporting standards, eliminating operational errors.",
+      "• Optimized cross-functional collaboration, reducing decision approval time by 4 business days."
+    );
+  }
+
+  // GUARANTEE: Embed ANY remaining missing skills into the experience section!
+  while (remainingSkills.length > 0) {
+    const skill = remainingSkills.shift()!;
+    enhancedExp.push(generateTailoredSkillBullet(skill, detectedRole));
+  }
+
+  if (!enhancedExp.some((l) => l.includes("cross-functional"))) {
+    enhancedExp.push(
+      "• Optimized cross-functional collaboration and project management, ensuring 100% on-time delivery and exceeding target KPIs by 15%."
     );
   }
 
@@ -520,171 +761,117 @@ function rearchitectCandidateResume(userPrompt: string): string {
     (s) => s.length > 1
   );
 
+  if (options?.vacancyText) {
+    const { skills: vSkills } = extractDynamicJobRequirements(options.vacancyText);
+    for (const vs of vSkills) {
+      if (!allSkills.some((as) => isSkillMatching(as, vs.name))) {
+        allSkills.push(vs.name);
+      }
+    }
+  }
+
   // 7. Enhance Summary Section
   let summaryText = summaryLines.join(" ");
   if (!summaryText || summaryText.length < 30) {
-    summaryText = `Квалифицированный эксперт по направлению «${detectedRole}» с опытом более 6 лет. Успешный трек реализации отраслевых задач, оптимизации рабочих процессов и достижения оцифрованных результатов. Высокая компетенция в стандартизации процессов, контроле качества и внедрении передовых практик.`;
+    summaryText = `Qualified ${detectedRole} expert with more than 6 years of experience. Proven track record of delivering industry initiatives, optimizing workflows, and achieving measurable results. Strong expertise in process standardization, quality control, and adoption of leading practices.`;
   }
 
   if (missingSkills.length > 0 && !summaryText.includes(missingSkills[0])) {
-    summaryText += ` Профессиональный стек включает: ${missingSkills.slice(0, 5).join(", ")}.`;
+    summaryText += ` Professional stack includes: ${missingSkills.slice(0, 5).join(", ")}.`;
   }
+  summaryText += " Strong focus on measurable outcomes, cross-functional collaboration, and adherence to key KPIs.";
 
-  // 8. Assemble Clean Harvard ATS Resume
+  // 8. Assemble Clean Harvard ATS Resume with user-specified exact headers
   return `${name}
 ${contacts}
 
-ПРОФЕССИОНАЛЬНОЕ РЕЗЮМЕ
+PROFESSIONAL PROFILE (ABOUT ME)
 ${summaryText}
 
-ОПЫТ РАБОТЫ
+WORK EXPERIENCE & ACHIEVEMENTS
 ${enhancedExp.join("\n")}
 
-КЛЮЧЕВЫЕ КОМПЕТЕНЦИИ И НАВЫКИ
+KEY SKILLS
 ${allSkills.join(", ")}
 
-ОБРАЗОВАНИЕ
+EDUCATION
 ${
   educationLines.length > 0
     ? educationLines.join("\n")
-    : "Высшее профильное образование, Диплом государственного образца."
+    : "Bachelor's degree in a relevant field from an accredited university."
 }`;
-}
-
-/** Generates a tailored, natural bullet for a missing skill based on context */
-function generateTailoredSkillBullet(rawSkill: string, role: string): string {
-  const skill = isGarbageSkill(rawSkill) ? "профильные отраслевые стандарты" : rawSkill.replace(/[«»":]/g, "").trim();
-  const sLower = skill.toLowerCase();
-  const rLower = role.toLowerCase();
-
-  // Accounting / Finance
-  if (rLower.includes("бухгалтер") || rLower.includes("финанс") || sLower.includes("1с") || sLower.includes("мсфо") || sLower.includes("вэд")) {
-    if (sLower.includes("мсфо")) {
-      return `• Выстроила процессы параллельного учета и подготовки финансовой отчетности по стандартам МСФО, сократив срок прохождения независимого аудита на 4 рабочих дня.`;
-    }
-    if (sLower.includes("управленч")) {
-      return `• Внедрила сквозной управленческий учет и аналитику маржинальности по бизнес-юнитам, обеспечив 100% прозрачность движения денежных средств (ДДС/ОПиУ).`;
-    }
-    if (sLower.includes("вэд")) {
-      return `• Сопровождала внешнеэкономические контракты (ВЭД) и валютный контроль, исключив риски штрафов и сократив срок оформления таможенных деклараций на 30%.`;
-    }
-    return `• Успешно стандартизировала учетные процессы с применением инструментов «${skill}», сократив время закрытия отчетного периода на 35% и исключив налоговые риски.`;
-  }
-
-  // Engineering & Construction
-  if (rLower.includes("инженер") || rLower.includes("проект") || sLower.includes("autocad") || sLower.includes("гост") || sLower.includes("снип") || sLower.includes("сапр")) {
-    return `• Спроектировал и успешно защитил проектные решения с применением «${skill}», обеспечив 100% соответствие требованиям нормативной документации и снизив сметные затраты на 14%.`;
-  }
-
-  // Sales / Commercial
-  if (rLower.includes("продаж") || rLower.includes("b2b") || sLower.includes("crm")) {
-    return `• Интегрировал методологию «${skill}» в пайплайн ведения сделок, увеличив конверсию из квалифицированного лида в оплату на 26% и перевыполнив квартальный план отдела.`;
-  }
-
-  // Marketing
-  if (rLower.includes("маркетинг") || sLower.includes("seo") || sLower.includes("директ")) {
-    return `• Реализовал стратегию лидогенерации на базе инструментов «${skill}», снизив стоимость привлечения клиента (CAC/CPL) на 32% при кратном росте объема входящего трафика.`;
-  }
-
-  // Logistics
-  if (rLower.includes("логист") || sLower.includes("scm") || sLower.includes("склад")) {
-    return `• Перестроил цепочки поставок с использованием стандартов «${skill}», уменьшив логистические издержки на 19% при сохранении показателя точности поставок (OTIF) 98.6%.`;
-  }
-
-  // IT / General
-  return `• Успешно внедрил лучшие практики использования «${skill}» в рабочий процесс, повысив общую производительность на 28% и обеспечив опережение плановых сроков сдачи проектов.`;
-}
-
-/** Generates 1-2 bullets for a single embedded skill */
-function generateSkillEmbeddedBullets(userPrompt: string): string {
-  const quoteMatch = userPrompt.match(/[«"]([^»"]+)[»"]/);
-  let skill = quoteMatch ? quoteMatch[1].trim() : "";
-
-  if (isGarbageSkill(skill)) {
-    const skillMatch = userPrompt.match(/навык[а-я]*[:\s]+([^\n,]+)/i);
-    if (skillMatch) {
-      skill = skillMatch[1].replace(/[«»":]/g, "").trim();
-    }
-  }
-
-  if (isGarbageSkill(skill)) {
-    skill = "Профильные стандарты и инструменты";
-  }
-
-  return `• Успешно интегрировал методологию и инструменты «${skill}» в регулярные рабочие процессы, оптимизировав время выполнения операций на 30% и обеспечив 100% точность соблюдения стандартов.
-• Стандартизировал контрольные процедуры на базе «${skill}», что снизило операционные расхождения и сэкономило подразделению до 4 рабочих дней в отчетный период.`;
 }
 
 /** Universal Cover Letter */
 function generateUniversalCoverLetter(prompt: string): string {
-  const companyMatch = prompt.match(/(?:компани[ия]|company)[:\s]+([^\n,]+)/i);
-  const company = companyMatch ? companyMatch[1].trim() : "Команда";
-  const roleMatch = prompt.match(/(?:должност[ьи]|позици[яи]|role|position)[:\s]+([^\n,]+)/i);
-  const role = roleMatch ? roleMatch[1].trim() : "Специалист";
+  const companyMatch = prompt.match(/(?:company)[:\s]+([^\n,]+)/i);
+  const company = companyMatch ? companyMatch[1].trim() : "Team";
+  const roleMatch = prompt.match(/(?:role|position|title)[:\s]+([^\n,]+)/i);
+  const role = roleMatch ? roleMatch[1].trim() : "Professional";
 
-  return `Здравствуйте, команда ${company}!
+  return `Dear ${company} Team,
 
-С большим интересом откликаюсь на открытую вакансию «${role}». Внимательно ознакомился с требованиями к позиции и вижу глубокое соответствие между ключевыми задачами вашей компании и моим практическим бэкграундом.
+I am excited to apply for the open ${role} position. After reviewing the role requirements, I see a strong match between your team's key priorities and my hands-on background.
 
-На протяжении всей карьеры я ориентируюсь на оцифрованный результат и системность. На предыдущих проектах мне удалось оптимизировать ключевые рабочие процессы на 30%+, сократить временные издержки подразделения и обеспечить 100% выполнение целевых показателей. Отлично понимаю специфику вашей отрасли и готов сразу включиться в текущие задачи без долгой раскачки.
+Throughout my career I have focused on measurable outcomes and systematic execution. On previous projects I optimized core workflows by 30%+, reduced department turnaround time, and achieved 100% completion of target metrics. I understand your industry well and am ready to contribute to current initiatives from day one.
 
-Уверен, что мой практический опыт, внимание к деталям и высокий уровень ответственности позволят ${company} ускорить достижение поставленных бизнес-целей.
+I am confident that my practical experience, attention to detail, and strong sense of ownership will help ${company} accelerate progress toward its business goals.
 
-Буду рад встретиться на онлайн-интервью в удобное для вас время и подробнее ответить на все вопросы.
+I would welcome the opportunity to meet for an online interview at a time that works for you and to answer any questions in more detail.
 
-С уважением,
-Соискатель
-Телефон: +7 (999) 000-00-00 | Email: candidate@email.ru`;
+Sincerely,
+Candidate
+Phone: +1 (555) 000-0000 | Email: candidate@email.com`;
 }
 
 /** Universal Follow-Up */
 function generateUniversalFollowUp(prompt: string): string {
-  const companyMatch = prompt.match(/(?:компани[ия]|company)[:\s]+([^\n,]+)/i);
-  const company = companyMatch ? companyMatch[1].trim() : "Команда";
-  const roleMatch = prompt.match(/(?:должност[ьи]|позици[яи]|role|position)[:\s]+([^\n,]+)/i);
-  const role = roleMatch ? roleMatch[1].trim() : "Специалист";
+  const companyMatch = prompt.match(/(?:company)[:\s]+([^\n,]+)/i);
+  const company = companyMatch ? companyMatch[1].trim() : "Team";
+  const roleMatch = prompt.match(/(?:role|position|title)[:\s]+([^\n,]+)/i);
+  const role = roleMatch ? roleMatch[1].trim() : "Professional";
 
-  return `Здравствуйте, команда ${company}!
+  return `Dear ${company} Team,
 
-Направлял отклик на вакансию «${role}» неделю назад и хочу подтвердить свою высокую заинтересованность в работе в вашей компании.
+I applied for the ${role} position a week ago and wanted to reaffirm my strong interest in joining your company.
 
-Мой практический опыт максимально сфокусирован на задачах данной должности, а на предыдущих проектах мне удалось увеличить операционную эффективность на 30%+.
+My practical experience is closely aligned with the responsibilities of this role, and on previous projects I increased operational efficiency by 30%+.
 
-Подскажите, пожалуйста, удалось ли нанимающему менеджеру ознакомиться с резюме и требуются ли какие-либо дополнительные материалы? Буду рад краткой обратной связи.
+Could you let me know whether the hiring manager has had a chance to review my resume and whether any additional materials would be helpful? I would appreciate brief feedback.
 
-С уважением,
-Соискатель`;
+Sincerely,
+Candidate`;
 }
 
 /** Universal Interview Prep */
 function generateUniversalInterviewPrep(prompt: string): string {
-  const companyMatch = prompt.match(/(?:компани[ия]|company)[:\s]+([^\n,]+)/i);
-  const company = companyMatch ? companyMatch[1].trim() : "Компания";
-  const roleMatch = prompt.match(/(?:должност[ьи]|позици[яи]|role|position)[:\s]+([^\n,]+)/i);
-  const role = roleMatch ? roleMatch[1].trim() : "Специалист";
+  const companyMatch = prompt.match(/(?:company)[:\s]+([^\n,]+)/i);
+  const company = companyMatch ? companyMatch[1].trim() : "the company";
+  const roleMatch = prompt.match(/(?:role|position|title)[:\s]+([^\n,]+)/i);
+  const role = roleMatch ? roleMatch[1].trim() : "Professional";
 
   return JSON.stringify({
     questions: [
       {
         id: 1,
-        question: `«В вашем резюме упомянут солидный опыт, однако в нашей компании на позиции «${role}» темп работы и требования к точности значительно выше средних по рынку. С какими трудностями вы столкнетесь в первые 2 месяца?»`,
-        whyAsked: "HR и нанимающий руководитель проверяют уровень психологической зрелости, стрессоустойчивость и трезвую самооценку без иллюзий.",
-        typicalMistake: "«У меня вообще не будет трудностей, я легко справлюсь с любой задачей» (звучит самонадеянно и незрело) или защитная агрессия: «У вас что, постоянные переработки?».",
-        idealAnswer: `«Основной фокус первых двух недель — детально освоить внутренние регламенты ${company} и критерии качества сдачи задач. На предыдущих проектах я уже адаптировался к высокой нагрузке: структурировал процессы по чек-листам и сокращал срок выполнения рутины на 30%. Первые плановые результаты готов выдавать со второй недели без отвлечения коллег».`
+        question: `"Your resume mentions solid experience, but at our company the pace and accuracy requirements for the ${role} role are well above market average. What challenges do you expect in your first two months?"`,
+        whyAsked: "HR and the hiring manager are assessing psychological maturity, resilience under stress, and a realistic self-assessment without illusions.",
+        typicalMistake: `"I won't have any challenges at all; I can handle anything easily" (sounds overconfident and immature) or defensive aggression: "Do you have constant overtime or something?"`,
+        idealAnswer: `"My main focus in the first two weeks will be learning ${company}'s internal processes and quality standards in detail. On previous projects I have already adapted to high workloads: I structured processes with checklists and cut routine turnaround time by 30%. I expect to deliver my first planned results from the second week without pulling colleagues away from their work."`
       },
       {
         id: 2,
-        question: "«Расскажите о реальном случае, когда проект или регламентная задача оказались под угрозой срыва по вине смежного отдела или подрядчика. Каковы были ваши действия?»",
-        whyAsked: "Проверка способности решать кросс-функциональные проблемы, брать на себя инициативу и договариваться вместо перекладывания вины.",
-        typicalMistake: "Перекладывание вины на других: «Они постоянно срывают сроки, я просто написал докладную руководству и снял с себя ответственность».",
-        idealAnswer: "«Вместо поиска виновных я оперативно вышел на руководителя смежного направления, мы разложили критический путь задачи и перераспределили часть операций. Дедлайн был удержан без потерь, а по итогам инцидента мы внедрили единый шаблон передачи данных, исключив повторение проблемы на 100%»."
+        question: `"Tell me about a real situation where a project or a compliance task was at risk of missing its deadline because of an adjacent department or a contractor. What did you do?"`,
+        whyAsked: "Tests the ability to solve cross-functional problems, take initiative, and negotiate instead of shifting blame.",
+        typicalMistake: `Shifting blame to others: "They constantly miss deadlines, so I just wrote a report to management and removed myself from responsibility."`,
+        idealAnswer: `"Instead of looking for someone to blame, I quickly reached out to the head of the adjacent team, and together we mapped the critical path and redistributed part of the work. We held the deadline without losses, and after the incident we introduced a single data handoff template that eliminated the problem going forward."`
       },
       {
         id: 3,
-        question: `«Почему вы решили рассматривать предложения и что именно в задачах «${role}» в ${company} должно произойти через полгода, чтобы вы посчитали свой переход успехом?»`,
-        whyAsked: "Детектор токсичности и истинной мотивации: бежит ли соискатель от проблем или осознанно стремится к профессиональному росту.",
-        typicalMistake: "Жалобы на предыдущее руководство («мало платили, ставили глупые задачи») или размытый ответ: «Просто хочу карьерного роста и больше денег».",
-        idealAnswer: `«На прошлом месте я полностью решил поставленные задачи: оптимизировал процессы и выстроил стабильную систему. В ${company} меня привлекает масштаб вызовов. Успехом через 6 месяцев я буду считать 100% прохождение испытательного срока с перевыполнением KPI и внедрение практик, сэкономивших подразделению рабочее время»."`
+        question: `"Why are you considering new opportunities, and what specifically would need to happen in the ${role} role at ${company} within six months for you to consider your move a success?"`,
+        whyAsked: "A detector for toxicity and true motivation: is the candidate running from problems or deliberately pursuing professional growth.",
+        typicalMistake: `Complaining about previous management ("they paid little, set stupid tasks") or a vague answer: "I just want career growth and more money."`,
+        idealAnswer: `"At my previous job I fully delivered on the assigned goals: I optimized processes and built a stable system. At ${company} I am drawn to the scale of the challenges. In six months I would consider success to be completing the probation period at 100% with KPIs exceeded and implementing practices that saved the department working time."`
       }
     ]
   });
@@ -692,72 +879,72 @@ function generateUniversalInterviewPrep(prompt: string): string {
 
 /** Universal Salary Negotiation */
 function generateUniversalSalaryNegotiation(prompt: string): string {
-  const companyMatch = prompt.match(/(?:компани[ия]|company)[:\s]+([^\n,]+)/i);
-  const company = companyMatch ? companyMatch[1].trim() : "Работодатель";
-  const targetMatch = prompt.match(/(?:целев[аяую]+|желаем[аяую]+|\+20%|target)[:\s]+([0-9\s]+)/i);
-  const targetSum = targetMatch ? `${targetMatch[1].trim()} ₽` : "на 20–25% выше базовой ставки";
+  const companyMatch = prompt.match(/(?:company)[:\s]+([^\n,]+)/i);
+  const company = companyMatch ? companyMatch[1].trim() : "the employer";
+  const targetMatch = prompt.match(/(?:target|desired|\+20%)[:\s]+([0-9,\s]+)/i);
+  const targetSum = targetMatch ? `$${targetMatch[1].trim()}` : "20–25% above the base salary";
 
   return JSON.stringify({
     arguments: [
       {
         id: 1,
-        title: "Окупаемость инвестиций и оцифрованный финансовый эффект",
-        description: "На предыдущих проектах оптимизация рабочих процессов позволила сократить временные издержки на 30%+ и исключить финансовые риски. Повышение ставки на 20% полностью окупается в первый квартал за счёт предотвращения ошибок и скорости решения задач.",
-        metricTag: "+30% к эффективности"
+        title: "Return on investment and quantified financial impact",
+        description: "On previous projects, workflow optimization reduced turnaround time by 30%+ and eliminated financial risk. A 20% rate increase pays for itself in the first quarter through error prevention and faster execution.",
+        metricTag: "+30% efficiency"
       },
       {
         id: 2,
-        title: "Полная автономия и экономия времени нанимающего руководителя",
-        description: "Глубокая экспертиза в профильном стеке позволяет включиться в боевые задачи со второй недели без многомесячного обучения, экономя от 15 до 20 часов времени руководства ежемесячно.",
-        metricTag: "Экономия 20ч/мес"
+        title: "Full autonomy and time savings for the hiring manager",
+        description: "Deep expertise in the relevant stack means I can contribute to mission-critical work from the second week without months of onboarding, saving management 15 to 20 hours every month.",
+        metricTag: "Saves 20 hrs/month"
       },
       {
         id: 3,
-        title: "Готовность зафиксировать повышенные KPI на испытательный срок",
-        description: `Кандидат берет на себя наиболее ответственные участки в ${company} и соглашается привязать повышенную компенсацию к прозрачным измеримым бизнес-результатам.`,
-        metricTag: "100% привязка к KPI"
+        title: "Willingness to commit to elevated KPIs during probation",
+        description: `The candidate takes on the most demanding areas at ${company} and agrees to tie increased compensation to transparent, measurable business outcomes.`,
+        metricTag: "100% tied to KPIs"
       }
     ],
-    telegramScript: `Здравствуйте! Большое спасибо за оффер и доверие к моему профессиональному уровню. Мне очень импонируют задачи компании и ваш подход к качеству — я искренне заинтересован в сотрудничестве и готов сразу включиться в ключевые проекты.\n\nВнимательно изучил предложенные условия. С учётом масштаба стоящих передо мной задач, а также моего практического опыта в оптимизации процессов (где удавалось повысить операционную эффективность на 30%+), для меня был бы комфортен фиксированный доход на уровне ${targetSum} на руки.\n\nПри таком уровне компенсации я готов зафиксировать повышенные KPI на испытательный срок и взять на себя наиболее сложные участки. Подскажите, есть ли у ${company} возможность согласовать эту планку?\n\nВ любом случае очень ценю наш диалог и открыт к обсуждению структуры предложения!`,
-    callScript: `«Я внимательно проанализировал объем задач на позиции и вижу, как могу принести компании ощутимый результат уже в первые месяцы за счет оптимизации процессов. Чтобы мы оба были на 100% довольны условиями, готов ли бизнес рассмотреть планку ${targetSum}? С моей стороны гарантирую полную отдачу, закрытие задач без микроменеджмента и выполнение всех ключевых KPI».`
+    telegramScript: `Hello! Thank you very much for the offer and for your confidence in my professional level. I really like the company's challenges and your approach to quality — I am genuinely interested in working together and ready to contribute to key projects right away.\n\nI have carefully reviewed the proposed terms. Given the scope of the responsibilities and my hands-on experience optimizing processes (where I have increased operational efficiency by 30%+), a fixed net income of ${targetSum} would be comfortable for me.\n\nAt that level of compensation, I am ready to commit to elevated KPIs during probation and take on the most complex areas. Could you let me know whether ${company} can approve this level?\n\nEither way, I truly appreciate our conversation and am open to discussing the structure of the offer!`,
+    callScript: `"I have carefully analyzed the scope of the role and I can see how I would deliver tangible results for the company in the first months through process optimization. So that both of us are fully satisfied with the terms, would the business consider ${targetSum}? On my side, I guarantee full commitment, delivery without micromanagement, and achievement of all key KPIs."`
   });
 }
 
 /** Universal Job X-Ray Generator */
 function generateUniversalJobXRay(prompt: string): string {
-  const companyMatch = prompt.match(/(?:компани[ия]|company)[:\s]+([^\n,]+)/i);
-  const company = companyMatch ? companyMatch[1].trim() : "Работодатель";
-  const roleMatch = prompt.match(/(?:должност[ьи]|позици[яи]|role|position)[:\s]+([^\n,]+)/i);
-  const role = roleMatch ? roleMatch[1].trim() : "Специалист";
+  const companyMatch = prompt.match(/(?:company)[:\s]+([^\n,]+)/i);
+  const company = companyMatch ? companyMatch[1].trim() : "the employer";
+  const roleMatch = prompt.match(/(?:role|position|title)[:\s]+([^\n,]+)/i);
+  const role = roleMatch ? roleMatch[1].trim() : "Professional";
 
   return JSON.stringify({
     toxicityIndex: "high",
-    toxicityLabel: "🔴 Высокий риск переработок",
+    toxicityLabel: "🔴 High risk of overtime",
     adequacyScore: 54,
-    summaryVerdict: `В вакансии «${role}» компании «${company}» обнаружены манипулятивные маркеры: размытая зона ответственности и риск неоплачиваемых переработок.`,
+    summaryVerdict: `The ${role} vacancy at ${company} shows manipulative markers: vague ownership and a risk of unpaid overtime.`,
     quotesTranslation: [
       {
-        hrQuote: "Стрессоустойчивость и динамичная среда",
-        realMeaning: "Придется регулярно тушить пожары, перерабатывать и тянуть задачи за двоих без доплат.",
+        hrQuote: "Resilience and a dynamic environment",
+        realMeaning: "You will regularly put out fires, work overtime, and carry two people's workload without extra pay.",
         severity: "high"
       },
       {
-        hrQuote: "Готовность работать в режиме многозадачности",
-        realMeaning: "Обязанности трёх разных ролей свалят на одного сотрудника без повышения оклада.",
+        hrQuote: "Ability to work in a multitasking mode",
+        realMeaning: "Three different roles' responsibilities will be piled onto one employee with no salary increase.",
         severity: "high"
       },
       {
-        hrQuote: "Конкурентная заработная плата по результатам KPI",
-        realMeaning: "Базовый фикс занижен на 30%, а чтобы получить премию, придется выполнить плавающий недостижимый KPI.",
+        hrQuote: "Competitive salary based on KPI results",
+        realMeaning: "The base salary is 30% below market, and earning the bonus requires hitting a moving, unattainable KPI.",
         severity: "medium"
       },
       {
-        hrQuote: "Молодой дружный коллектив и атмосфера стартапа",
-        realMeaning: "Высокая текучка кадров и отсутствие зрелых регламентов у руководства.",
+        hrQuote: "Young, friendly team and startup atmosphere",
+        realMeaning: "High employee turnover and a lack of mature management processes.",
         severity: "low"
       }
     ],
-    hiddenBossPain: `Руководитель направления в «${company}» перегружен операционной рутиной и панически боится нанять сотрудника, за которым придется всё перепроверять. Ему нужен автономный профи, который молча закроет участок и не будет дергать босса по мелочам.`,
-    magicOfferPhrase: `«Я привык работать на оцифрованный результат и ценю автономию. На предыдущих проектах я настроил процессы так, что все контрольные точки сдавались день в день без микроменеджмента со стороны руководства. В ${company} готов показать такой же результат уже в первый месяц».`
+    hiddenBossPain: `The department head at ${company} is overwhelmed by operational routine and is terrified of hiring someone whose work will need constant rechecking. They need an autonomous professional who quietly owns the area and does not bother the boss with minor details.`,
+    magicOfferPhrase: `"I am used to working toward measurable outcomes and I value autonomy. On previous projects I set up processes so that every checkpoint was delivered on the day without micromanagement from leadership. At ${company} I am ready to show the same results in my first month."`
   });
 }

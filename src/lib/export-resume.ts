@@ -1,8 +1,8 @@
 import { cleanAIMarkdownArtifacts } from "./monetization";
 
 /**
- * Universal Resume Exporter (DOCX, PDF, and HH.ru Blocks)
- * Full Russian Cyrillic support, standard Harvard single-column layout.
+ * Universal Resume Exporter (DOCX, PDF, and ATS Blocks)
+ * Full Unicode support, standard Harvard single-column layout.
  */
 
 export interface HhResumeBlocks {
@@ -20,26 +20,26 @@ export function splitResumeForHh(resumeText: string): HhResumeBlocks {
   const clean = cleanAIMarkdownArtifacts(resumeText);
   const lines = clean.split("\n").map((l) => l.trim()).filter(Boolean);
 
-  let name = "Соискатель";
-  let role = "Специалист";
+  let name = "Candidate";
+  let role = "Specialist";
 
   if (lines.length > 0) {
     const firstLine = lines[0];
     if (firstLine.includes("—") || firstLine.includes("|")) {
       const parts = firstLine.split(/[—|]/);
       name = parts[0].trim();
-      role = parts[1]?.trim() || "Специалист";
+      role = parts[1]?.trim() || "Specialist";
     } else {
       name = firstLine;
-      if (lines.length > 1 && !lines[1].toLowerCase().startsWith("о себе")) {
+      if (lines.length > 1 && !lines[1].toLowerCase().startsWith("summary")) {
         role = lines[1].split(/[—|]/)[0].trim();
       }
     }
   }
 
-  // Extract Summary (О себе)
+  // Extract Summary (About Me)
   let summary = "";
-  const summaryMatch = clean.match(/(?:о себе|summary|обо мне)[:\s]*\n?([\s\S]*?)(?=(?:опыт работы|experience|навыки|skills|образование|$))/i);
+  const summaryMatch = clean.match(/(?:^|\n)\s*(?:summary|about me)\b[:\s]*\n?([\s\S]*?)(?=(?:\n\s*(?:experience|professional experience|skills|key skills|education)\b|$))/i);
   if (summaryMatch && summaryMatch[1]) {
     summary = summaryMatch[1].trim();
   } else {
@@ -47,9 +47,9 @@ export function splitResumeForHh(resumeText: string): HhResumeBlocks {
     summary = lines.slice(2, 6).filter((l) => !l.startsWith("•") && !l.includes("@")).join(" ");
   }
 
-  // Extract Experience (Опыт работы)
+  // Extract Experience
   let experience = "";
-  const expMatch = clean.match(/(?:опыт работы|experience|профессиональный опыт)[:\s]*\n?([\s\S]*?)(?=(?:ключевые навыки|навыки|skills|образование|education|$))/i);
+  const expMatch = clean.match(/(?:^|\n)\s*(?:experience|professional experience|work history|employment history)\b[:\s]*\n?([\s\S]*?)(?=(?:\n\s*(?:key skills|skills|education)\b|$))/i);
   if (expMatch && expMatch[1]) {
     experience = expMatch[1].trim();
   } else {
@@ -57,24 +57,24 @@ export function splitResumeForHh(resumeText: string): HhResumeBlocks {
     experience = lines.filter((l) => l.startsWith("•") || l.startsWith("-")).join("\n");
   }
 
-  // Extract Skills (Ключевые навыки)
+  // Extract Skills
   let skills = "";
-  const skillsMatch = clean.match(/(?:ключевые навыки|навыки|компетенции|skills)[:\s]*\n?([\s\S]*?)(?=(?:образование|education|курсы|$))/i);
+  const skillsMatch = clean.match(/(?:^|\n)\s*(?:key skills|skills|competencies)\b[:\s]*\n?([\s\S]*?)(?=(?:\n\s*(?:education|courses)\b|$))/i);
   if (skillsMatch && skillsMatch[1]) {
     skills = skillsMatch[1]
       .split(/[\n,;•]/)
       .map((s) => s.trim())
-      .filter((s) => s.length > 1 && !s.toLowerCase().includes("навык"))
+      .filter((s) => s.length > 1 && !s.toLowerCase().includes("skill"))
       .join(", ");
   } else {
-    skills = "1С, Управление процессами, Деловая коммуникация, CRM, Анализ данных, Контроль качества, Работа на результат";
+    skills = "SQL, Process Management, Business Communication, CRM, Data Analysis, Quality Control, Results-Driven";
   }
 
   return {
     name,
     role,
-    summary: summary || "Опытный специалист с подтвержденным трек-рекордом в оптимизации рабочих процессов и выполнении ключевых показателей.",
-    experience: experience || "• Успешно оптимизировал профильные рабочие процессы, сократив временные издержки подразделения на 30%.\n• Внедрил стандарты качества и регламенты взаимодействия, обеспечив 100% выполнение целевых нормативов.",
+    summary: summary || "Experienced specialist with a proven track record of optimizing workflows and delivering on key performance targets.",
+    experience: experience || "• Successfully streamlined core business processes, reducing departmental turnaround time by 30%.\n• Implemented quality standards and cross-team operating procedures, achieving 100% compliance with target metrics.",
     skills,
   };
 }
@@ -131,7 +131,7 @@ export async function exportResumeToDocx(resumeText: string, customFileName?: st
     if (!trimmed) continue;
 
     // Check if line is a section header
-    const isSectionHeader = /^(?:о себе|опыт работы|профессиональный опыт|ключевые навыки|компетенции|образование|summary|experience|skills|education)$/i.test(
+    const isSectionHeader = /^(?:summary|about me|experience|professional experience|key skills|competencies|skills|education)$/i.test(
       trimmed
     );
 
@@ -219,7 +219,7 @@ export async function exportResumeToDocx(resumeText: string, customFileName?: st
   });
 
   const blob = await Packer.toBlob(doc);
-  const fileName = customFileName || `Резюме_ATS_${blocks.name.replace(/\s+/g, "_")}.docx`;
+  const fileName = customFileName || `Resume_ATS_${blocks.name.replace(/\s+/g, "_")}.docx`;
 
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
@@ -233,7 +233,7 @@ export async function exportResumeToDocx(resumeText: string, customFileName?: st
 
 /**
  * Direct High-Quality Printable PDF (Harvard Single-Column ATS standard)
- * Uses clean dedicated print frame with Inter / Arial fonts, zero Cyrillic font clipping.
+ * Uses a clean dedicated print frame with Inter / Arial fonts and no font clipping.
  */
 export function exportResumeToPdf(resumeText: string, customTitle?: string): void {
   const blocks = splitResumeForHh(resumeText);
@@ -241,15 +241,15 @@ export function exportResumeToPdf(resumeText: string, customTitle?: string): voi
 
   const printWindow = window.open("", "_blank");
   if (!printWindow) {
-    alert("Разрешите всплывающие окна для печати и сохранения PDF");
+    alert("Please allow pop-ups to print and save your PDF");
     return;
   }
 
   const htmlContent = `<!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>${customTitle || `Резюме_ATS_${blocks.name}`}</title>
+  <title>${customTitle || `Resume_ATS_${blocks.name}`}</title>
   <style>
     @page {
       size: A4;

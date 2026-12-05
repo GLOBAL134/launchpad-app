@@ -38,7 +38,7 @@ export default function AtsScoreCardModal({
   simulation,
   candidateName,
   targetRole,
-  language = "ru",
+  language = "en",
 }: AtsScoreCardModalProps) {
   const { showToast } = useApp();
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -321,17 +321,12 @@ export default function AtsScoreCardModal({
     link.href = dataUrl;
     link.click();
 
-    showToast(
-      language === "en"
-        ? "✓ Verified Score Card PNG downloaded successfully!"
-        : "✓ Сертификат ATS Verified Score Card успешно скачан!"
-    );
+    showToast("✓ Verified Score Card PNG downloaded successfully!");
   };
 
   const handleCopySocialPost = () => {
     const topSkills = simulation.verifiedSkills.slice(0, 4).map((s) => s.name).join(", ") || "React, Next.js, CI/CD, Agile";
-    const postText = language === "en"
-      ? `🎯 I just benchmarked my resume through the deterministic ATS Auditor at LaunchPad AI PRO!
+    const postText = `🎯 I just benchmarked my resume through the deterministic ATS Auditor at LaunchPad AI PRO!
 Result: ${simulation.score.total}% Match Index (Harvard/BigTech 55/15/15/15 Standard).
 
 Top verified skills:
@@ -343,28 +338,11 @@ Formula Breakdown:
 • Soft Skills & Agile: ${simulation.score.softSkills}/15
 • Single-Column Layout: ${simulation.score.layout}/15
 
-Audit your resume for free: https://launchpad-app-ashy.vercel.app/`
-      : `🎯 Проверил резюме через детерминированный ATS-сканер LaunchPad AI PRO!
-Мой результат: ${simulation.score.total}% соответствия требованиям работодателей (Стандарт 55/15/15/15).
-
-Подтвержденные навыки с оцифрованными цитатами:
-${topSkills}
-
-Разбивка по формуле роботов ATS:
-• Hard Skills (цитаты в опыте): ${simulation.score.hardSkills}/55
-• Оцифрованные метрики (%, $, x): ${simulation.score.metrics}/15
-• Soft Skills и процессы: ${simulation.score.softSkills}/15
-• Одноколоночная верстка: ${simulation.score.layout}/15
-
-Проверьте свое резюме онлайн бесплатно: https://launchpad-app-ashy.vercel.app/`;
+Audit your resume for free: https://launchpad-app-ashy.vercel.app/`;
 
     navigator.clipboard.writeText(postText);
     setCopiedPost(true);
-    showToast(
-      language === "en"
-        ? "✓ Ready-to-share social post copied to clipboard!"
-        : "✓ Текст поста для LinkedIn и Telegram скопирован в буфер!"
-    );
+    showToast("✓ Ready-to-share social post copied to clipboard!");
     setTimeout(() => setCopiedPost(false), 2400);
   };
 
@@ -375,7 +353,7 @@ ${topSkills}
           <div className="flex items-center gap-2">
             <Award className="w-5 h-5 text-emerald-400" />
             <DialogTitle className="text-base font-bold">
-              {language === "en" ? "ATS Verified Score Card Generator" : "Виральный сертификат ATS Verified Score Card"}
+              "ATS Verified Score Card Generator"
             </DialogTitle>
           </div>
 
@@ -392,7 +370,7 @@ ${topSkills}
               >
                 <Monitor className="w-3.5 h-3.5 shrink-0" />
                 <span className="hidden sm:inline">1200×630 </span>
-                <span>(Пост)</span>
+                <span>(Post)</span>
               </button>
               <button
                 onClick={() => setAspectFormat("vertical")}
@@ -426,9 +404,7 @@ ${topSkills}
             <div className="text-xs text-muted-foreground flex items-center gap-1.5">
               <Sparkles className="w-4 h-4 text-emerald-400" />
               <span>
-                {language === "en"
-                  ? "Generated client-side via HTML5 Canvas. Ready for LinkedIn, Telegram, VC.ru & Stories."
-                  : "Сгенерировано локально на HTML5 Canvas. Подходит для LinkedIn, Telegram, VC.ru и Stories."}
+                "Generated client-side via HTML5 Canvas. Ready for LinkedIn, X, Reddit & Stories."
               </span>
             </div>
 
@@ -441,9 +417,7 @@ ${topSkills}
               >
                 {copiedPost ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>
-                  {copiedPost
-                    ? language === "en" ? "Copied!" : "Скопировано!"
-                    : language === "en" ? "Copy Social Post" : "Скопировать пост"}
+                  {copiedPost ? "Copied!" : "Copy Social Post"}
                 </span>
               </Button>
 
@@ -454,7 +428,7 @@ ${topSkills}
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>
-                  {language === "en" ? "Download PNG" : "Скачать PNG"}
+                  "Download PNG"
                   <span className="hidden sm:inline"> ({aspectFormat === "horizontal" ? "1200×630" : "1080×1920"})</span>
                 </span>
               </Button>

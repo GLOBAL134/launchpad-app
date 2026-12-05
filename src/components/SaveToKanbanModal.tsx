@@ -57,12 +57,12 @@ export default function SaveToKanbanModal({
   // Auto-extract company and position from job description on open
   useEffect(() => {
     if (isOpen) {
-      const companyMatch = jobDescription.match(/(?:компани[ия]|работодатель|company)[:\s]+([^\n,]+)/i);
-      const posMatch = jobDescription.match(/(?:ваканси[яи]|должност[ьи]|позици[яи]|role|position)[:\s]+([^\n,]+)/i);
+      const companyMatch = jobDescription.match(/(?:company|employer)[:\s]+([^\n,]+)/i);
+      const posMatch = jobDescription.match(/(?:role|position|job title)[:\s]+([^\n,]+)/i);
 
       const firstLine = jobDescription.trim().split("\n")[0] || "";
       const guessedPos = posMatch ? posMatch[1].trim() : firstLine.slice(0, 45);
-      const guessedCompany = companyMatch ? companyMatch[1].trim() : "Компания";
+      const guessedCompany = companyMatch ? companyMatch[1].trim() : "Company";
 
       setPosition(guessedPos);
       setCompany(guessedCompany);
@@ -75,19 +75,19 @@ export default function SaveToKanbanModal({
   const generateCoverLetter = async (comp: string, pos: string) => {
     setIsGeneratingLetter(true);
     try {
-      const systemPrompt = `You are an elite career strategist. Write a concise, personalized, high-converting Russian cover letter (3 short paragraphs) from the candidate to the company hiring team.
+      const systemPrompt = `You are an elite career strategist. Write a concise, personalized, high-converting English cover letter (3 short paragraphs) from the candidate to the company hiring team.
 Write plain human text only. NEVER use Markdown asterisks (**), hashtags (#), or code fences.`;
 
-      const userPrompt = `КОМПАНИЯ: ${comp || "Работодатель"}
-ДОЛЖНОСТЬ: ${pos || "Специалист"}
+      const userPrompt = `COMPANY: ${comp || "Employer"}
+ROLE: ${pos || "Professional"}
 
-РЕЗЮМЕ КАНДИДАТА:
+CANDIDATE RESUME:
 ${resumeText.slice(0, 800)}
 
-ВАКАНСИЯ:
+JOB DESCRIPTION:
 ${jobDescription.slice(0, 600)}
 
-Сгенерируй сильное, живое сопроводительное письмо без нейрошаблонов и без Markdown символов.`;
+Generate a strong, vivid cover letter without AI clichés and without Markdown characters.`;
 
       const res = await callAI({
         systemPrompt,
@@ -98,28 +98,28 @@ ${jobDescription.slice(0, 600)}
       setCoverLetter(res.text.trim());
     } catch (err) {
       console.error(err);
-      setCoverLetter(`Здравствуйте, команда ${comp}!\n\nС большим интересом откликаюсь на позицию «${pos}». Мой практический опыт полностью соответствует ключевым задачам вашей роли. Буду рад встретиться на онлайн-интервью и подробнее обсудить детали.`);
+      setCoverLetter(`Hello ${comp} team!\n\nI'm very interested in applying for the ${pos} role. My hands-on experience maps directly to the key challenges of this position. I'd be glad to meet for an online interview and discuss the details further.`);
     } finally {
       setIsGeneratingLetter(false);
     }
   };
 
   const handleSaveToKanban = () => {
-    const finalCompany = company.trim() || "Компания";
-    const finalPosition = position.trim() || "Специалист";
+    const finalCompany = company.trim() || "Company";
+    const finalPosition = position.trim() || "Professional";
 
     addApplication({
       company: finalCompany,
       position: finalPosition,
       stage: "applied",
       job_description: jobDescription,
-      notes: `✓ Отклик сохранен из ATS-сканера с баллом соответствия ${atsScore}%.`,
+      notes: `✓ Application saved from the ATS scanner with a ${atsScore}% match score.`,
       cover_letter: coverLetter,
-      resume_version: `ATS-90+ (${finalPosition})`,
-      location: "Удаленно / Офис",
+      resume_version: resumeText || `ATS-90+ (${finalPosition})`,
+      location: "Remote / Office",
     });
 
-    showToast(`🚀 Вакансия «${finalCompany}» сохранена в Канбан! Напоминание запланировано на ${followUpDays}-й день.`);
+    showToast(`🚀 Job at "${finalCompany}" saved to Kanban! A reminder is scheduled for day ${followUpDays}.`);
     onClose();
     router.push("/tracker");
   };
@@ -135,13 +135,13 @@ ${jobDescription.slice(0, 600)}
             </div>
             <div>
               <DialogTitle className="text-sm sm:text-base font-bold flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                <span>Сохранение в Канбан</span>
+                <span>Save to Kanban</span>
                 <Badge variant="outline" className="text-xs bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
                   {atsScore}% ATS
                 </Badge>
               </DialogTitle>
               <DialogDescription className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-                Прикрепляет резюме, генерирует письмо и планирует Follow-Up.
+                Attaches your resume, generates a cover letter, and schedules a follow-up.
               </DialogDescription>
             </div>
           </div>
@@ -153,12 +153,12 @@ ${jobDescription.slice(0, 600)}
             <div className="space-y-1">
               <Label className="text-xs font-semibold flex items-center gap-1.5 text-muted-foreground">
                 <Building className="w-3.5 h-3.5 text-primary" />
-                <span>Компания / Работодатель:</span>
+                <span>Company / Employer:</span>
               </Label>
               <Input
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
-                placeholder="Например, Яндекс, Т-Банк, Сбер..."
+                placeholder="e.g. Google, Stripe, JPMorgan Chase..."
                 className="text-xs h-9 bg-background/60"
               />
             </div>
@@ -166,12 +166,12 @@ ${jobDescription.slice(0, 600)}
             <div className="space-y-1">
               <Label className="text-xs font-semibold flex items-center gap-1.5 text-muted-foreground">
                 <Briefcase className="w-3.5 h-3.5 text-primary" />
-                <span>Целевая должность:</span>
+                <span>Target Role:</span>
               </Label>
               <Input
                 value={position}
                 onChange={(e) => setPosition(e.target.value)}
-                placeholder="Например, Главный бухгалтер..."
+                placeholder="e.g. Senior Product Manager..."
                 className="text-xs h-9 bg-background/60"
               />
             </div>
@@ -182,7 +182,7 @@ ${jobDescription.slice(0, 600)}
             <div className="flex items-center justify-between">
               <Label className="text-xs font-bold flex items-center gap-1.5 text-foreground">
                 <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-                <span>Готовое сопроводительное письмо (Cover Letter AI):</span>
+                <span>Generated Cover Letter (Cover Letter AI):</span>
               </Label>
               <button
                 onClick={() => generateCoverLetter(company, position)}
@@ -190,14 +190,14 @@ ${jobDescription.slice(0, 600)}
                 className="text-xs text-primary hover:underline flex items-center gap-1 cursor-pointer disabled:opacity-50"
               >
                 <RefreshCw className={`w-3 h-3 ${isGeneratingLetter ? "animate-spin" : ""}`} />
-                <span>Перегенерировать</span>
+                <span>Regenerate</span>
               </button>
             </div>
 
             {isGeneratingLetter ? (
               <div className="h-28 rounded-xl border border-dashed border-indigo-500/40 bg-indigo-500/5 flex flex-col items-center justify-center gap-2 text-xs text-muted-foreground">
                 <RefreshCw className="w-5 h-5 text-indigo-400 animate-spin" />
-                <span>Генерация персонализированного письма под компанию {company || "работодателя"}...</span>
+                <span>Generating a personalized letter for {company || "the employer"}...</span>
               </div>
             ) : (
               <Textarea
@@ -205,7 +205,7 @@ ${jobDescription.slice(0, 600)}
                 onChange={(e) => setCoverLetter(e.target.value)}
                 rows={5}
                 className="font-mono text-xs resize-none bg-background/60 border-border"
-                placeholder="Здравствуйте, команда..."
+                placeholder="Hello team..."
               />
             )}
           </div>
@@ -214,20 +214,20 @@ ${jobDescription.slice(0, 600)}
           <div className="p-3.5 rounded-xl border border-indigo-500/30 bg-indigo-500/5 space-y-2 text-xs">
             <div className="flex items-center gap-2 font-bold text-indigo-300">
               <BellRing className="w-4 h-4 text-indigo-400" />
-              <span>Автоматизация воронки откликов:</span>
+              <span>Application pipeline automation:</span>
             </div>
             <ul className="space-y-1.5 text-muted-foreground text-xs">
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                <span>Карточка добавится в колонку «Отправлено» (Applied) с ATS-скором {atsScore}%</span>
+                <span>A card will be added to the "Applied" column with a {atsScore}% ATS score</span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                <span>В Центре напоминаний будет создан Follow-Up пинг на 6-й день</span>
+                <span>A follow-up ping will be created in the Reminder Center for day 6</span>
               </li>
               <li className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                <span>Адаптированное резюме сохранено в истории версий для этой компании</span>
+                <span>The tailored resume is saved in version history for this company</span>
               </li>
             </ul>
           </div>
@@ -235,7 +235,7 @@ ${jobDescription.slice(0, 600)}
 
         <DialogFooter className="p-4 sm:p-5 border-t border-border bg-card/60 flex flex-col sm:flex-row items-center justify-between gap-3">
           <Button variant="ghost" size="sm" onClick={onClose} className="text-xs cursor-pointer">
-            Отмена
+            Cancel
           </Button>
 
           <Button
@@ -245,7 +245,7 @@ ${jobDescription.slice(0, 600)}
             className="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-lg shadow-indigo-600/25 cursor-pointer w-full sm:w-auto"
           >
             <Send className="w-3.5 h-3.5 mr-1.5" />
-            Сохранить в Канбан и перейти в трекер →
+            Save to Kanban and Open Tracker →
           </Button>
         </DialogFooter>
       </DialogContent>

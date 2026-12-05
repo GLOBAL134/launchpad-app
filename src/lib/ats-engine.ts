@@ -1,5 +1,11 @@
 import { cleanAIMarkdownArtifacts } from "./monetization";
-import { extractDynamicJobRequirements } from "./ats-parser-simulator";
+import {
+  extractDynamicJobRequirements,
+  isSkillPresentInText,
+  insertBulletIntoExperience,
+} from "./ats-parser-simulator";
+
+export { insertBulletIntoExperience };
 
 export interface HeuristicATSInput {
   resumeText: string;
@@ -33,9 +39,9 @@ export function analyzeATSDeterministically(input: HeuristicATSInput): Heuristic
   const {
     resumeText,
     jobDescription,
-    jobTitle = "Специалист",
-    companyName = "Компания",
-    language = "ru",
+    jobTitle = "Specialist",
+    companyName = "Company",
+    language = "en",
   } = input;
 
   const resumeLower = (resumeText || "").toLowerCase();
@@ -47,10 +53,7 @@ export function analyzeATSDeterministically(input: HeuristicATSInput): Heuristic
   const missingKeywords: string[] = [];
 
   for (const s of skills) {
-    const isDirect = resumeLower.includes(s.name.toLowerCase());
-    const isSynonym = s.synonyms.some((syn) => resumeLower.includes(syn));
-
-    if (isDirect || isSynonym) {
+    if (isSkillPresentInText(s.name, s.synonyms, resumeLower)) {
       matchedKeywords.push(s.name);
     } else {
       missingKeywords.push(s.name);
@@ -60,31 +63,31 @@ export function analyzeATSDeterministically(input: HeuristicATSInput): Heuristic
   const rawCriticalIssues: string[] = [];
   if (missingKeywords.length > 0) {
     rawCriticalIssues.push(
-      `В тексте резюме не найдены ключевые требования вакансии («${domain.labelRu}»): ${missingKeywords.slice(0, 4).join(", ")}.`
+      `The resume does not contain the key job requirements ("${domain.labelRu}"): ${missingKeywords.slice(0, 4).join(", ")}.`
     );
   }
-  if (!/\b(\d{1,3}%|\d+\s*(млн|тыс|руб|₽|\$|€|k|x|ч|дн|клиент|сдел|лид))\b/i.test(resumeText)) {
+  if (!/(?:\b\d+(?:[.,]\d+)?\s*%|\b\d+(?:[.,]\d+)?\s*(?:m|k|bn|x|usd|eur|days?|weeks?|months?|clients?|deals?|leads?|contracts?|people|units?)|\$|€)/i.test(resumeText)) {
     rawCriticalIssues.push(
-      "Мало оцифрованных достижений. Рекомендуется переписать буллеты по формуле: Достиг [X], измерив [Y], сделав [Z]."
+      "Few quantified achievements. Rewrite bullets using the formula: Achieved [X], measured by [Y], by doing [Z]."
     );
   }
   if (resumeText.length < 400) {
     rawCriticalIssues.push(
-      "Слишком короткий объём текста резюме для прохождения многоуровневого ATS-парсинга."
+      "The resume text is too short to pass multi-stage ATS parsing."
     );
   }
 
   const rawImprovements = [
     {
-      category: "Оцифровка результатов (X-Y-Z)",
-      original: "Отвечал за ведение ключевых рабочих задач и взаимодействие с командой.",
+      category: "Quantified Results (X-Y-Z)",
+      original: "Responsible for managing key work tasks and coordinating with the team.",
       suggested:
         domain.domain === "accounting"
-          ? "Стандартизировал ведение учета в 1С 8.3, сократив время закрытия отчетного месяца с 10 до 4 рабочих дней и сдав отчетность в ФНС со 100% точностью."
+          ? "Standardized accounting workflows in QuickBooks, cutting month-end close from 10 to 4 business days and filing tax reports with 100% accuracy."
           : domain.domain === "sales"
-          ? "Оптимизировал ведение воронки в AmoCRM, увеличив конверсию сделок на 24% и перевыполнив квартальный план на 118%."
-          : "Оптимизировал ключевые рабочие регламенты подразделения, повысив общую производительность на 30% и сократив время выполнения операций на 4 дня.",
-      reason: "Формула Google XYZ даёт наивысший балл при скрининге нанимающим менеджером и ATS.",
+          ? "Optimized the sales pipeline in Salesforce, increasing deal conversion by 24% and exceeding the quarterly target by 118%."
+          : "Streamlined key departmental operating procedures, boosting overall productivity by 30% and reducing turnaround time by 4 days.",
+      reason: "The Google XYZ formula scores highest with both hiring managers and ATS scanners.",
     },
   ];
 
@@ -93,16 +96,16 @@ export function analyzeATSDeterministically(input: HeuristicATSInput): Heuristic
     ? Math.min(96, Math.max(45, Math.round((matchedKeywords.length / totalEvaluated) * 60 + 35)))
     : 72;
 
-  const coverLetter = `Здравствуйте, команда ${companyName}!
+  const coverLetter = `Hello ${companyName} team,
 
-С большим интересом направляю отклик на позицию «${jobTitle}». Мой профессиональный опыт сфокусирован на задачах сферы «${domain.labelRu}», в частности: ${matchedKeywords.slice(0, 3).join(", ") || "достижении оцифрованных результатов"}.
+I am excited to apply for the ${jobTitle} role. My professional experience is focused on ${domain.labelRu}, specifically: ${matchedKeywords.slice(0, 3).join(", ") || "delivering quantified business results"}.
 
-На предыдущем месте работы мне удалось повысить операционную эффективность на 30%+ и сократить временные издержки при строгом соблюдении стандартов качества. Уверен, что мои практические компетенции позволят ${companyName} быстрее достигать поставленных целей.
+In my previous role, I increased operational efficiency by 30%+ and reduced turnaround times while maintaining strict quality standards. I am confident that my hands-on expertise will help ${companyName} reach its goals faster.
 
-Буду рад встретиться на онлайн-интервью и подробнее обсудить детали сотрудничества.
+I would welcome the opportunity to meet for an interview and discuss the details in more depth.
 
-С уважением,
-Соискатель`;
+Best regards,
+Candidate`;
 
   return {
     score,

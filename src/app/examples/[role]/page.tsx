@@ -16,20 +16,20 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { role } = await params;
   const example = getResumeExampleBySlug(role);
-  if (!example) return { title: "Резюме не найдено | LaunchPad AI PRO" };
+  if (!example) return { title: "Resume not found | LaunchPad AI PRO" };
 
   return {
-    title: `${example.roleRu} — Пример резюме с рейтингом 95% ATS | LaunchPad`,
-    description: example.metaDescriptionRu,
+    title: `${example.roleEn} — 95% ATS Resume Example | LaunchPad`,
+    description: example.metaDescriptionEn,
     openGraph: {
-      title: `${example.roleRu} — Образец резюме 95% ATS`,
-      description: example.metaDescriptionRu,
+      title: `${example.roleEn} — 95% ATS Resume Sample`,
+      description: example.metaDescriptionEn,
       type: "article",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${example.roleRu} — Образец резюме 95% ATS`,
-      description: example.metaDescriptionRu,
+      title: `${example.roleEn} — 95% ATS Resume Sample`,
+      description: example.metaDescriptionEn,
     },
   };
 }

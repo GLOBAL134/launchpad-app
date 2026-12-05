@@ -63,15 +63,15 @@ export function AiInterviewPrepModal({
   const handleGenerate = async () => {
     setIsLoading(true);
 
-    const systemPrompt = `Ты топ-хэдхантер и нанимающий директор. Твоя задача — составить для кандидата структурированную шпаргалку к собеседованию на позицию «${position}» в компанию «${company}».
-Найди 3 САМЫХ КАВЕРЗНЫХ И ОСТРЫХ вопроса, которые задаст нанимающий менеджер или HR именно по этой вакансии и на основе опыта кандидата.
-Для КАЖДОГО вопроса обязательно укажи:
-1. question: текст самого вопроса
-2. whyAsked: что на самом деле проверяет HR (скрытый смысл)
-3. typicalMistake: ❌ Типичная ошибка (как нельзя отвечать, фатальные слова)
-4. idealAnswer: ✅ Идеальный ответ на 10/10 (прочитайте это на собеседовании) по методике STAR с оцифрованными метриками из опыта кандидата.
+    const systemPrompt = `You are a top headhunter and hiring director. Your task is to create a structured interview cheatsheet for a candidate applying for the "${position}" position at "${company}".
+Find the 3 MOST TRICKY AND CHALLENGING questions that the hiring manager or HR will ask specifically for this role and based on the candidate's experience.
+For EACH question, be sure to include:
+1. question: the text of the question itself
+2. whyAsked: what HR is actually testing (the hidden meaning)
+3. typicalMistake: ❌ Typical mistake (how not to answer, fatal wording)
+4. idealAnswer: ✅ Ideal 10/10 answer (read this at the interview) using the STAR method with quantified metrics from the candidate's experience.
 
-Отвечай СТРОГО в формате валидного JSON (без markdown-оберток):
+Respond STRICTLY in valid JSON format (no markdown wrappers):
 {
   "questions": [
     {
@@ -98,16 +98,16 @@ export function AiInterviewPrepModal({
   ]
 }`;
 
-    const userPrompt = `КОМПАНИЯ: ${company}
-ДОЛЖНОСТЬ: ${position}
+    const userPrompt = `COMPANY: ${company}
+POSITION: ${position}
 
-ВАКАНСИЯ:
+JOB DESCRIPTION:
 ${jobDesc.slice(0, 1600)}
 
-РЕЗЮМЕ КАНДИДАТА:
+CANDIDATE RESUME:
 ${resumeText.slice(0, 1600)}
 
-Составь ровно 3 самых каверзных вопроса, типичные ошибки и идеальные ответы на 10/10 в формате JSON.`;
+Create exactly 3 of the trickiest questions, typical mistakes, and ideal 10/10 answers in JSON format.`;
 
     try {
       const res = await callAI({
@@ -134,20 +134,20 @@ ${resumeText.slice(0, 1600)}
   };
 
   const handleCopyAll = () => {
-    const text = `🎯 ШПАРГАЛКА К СОБЕСЕДОВАНИЮ (LaunchPad AI PRO)
-Компания: ${company}
-Должность: ${position}
+    const text = `🎯 INTERVIEW CHEATSHEET (LaunchPad AI PRO)
+Company: ${company}
+Position: ${position}
 
 ${questions
   .map(
-    (q, idx) => `=========================================
-ВОПРОС #${idx + 1}: ${q.question}
-🎯 Что проверяет HR: ${q.whyAsked}
+    (q, idx) => `-----------------------------------------
+QUESTION #${idx + 1}: ${q.question}
+🎯 What HR is testing: ${q.whyAsked}
 
-❌ Типичная ошибка (как нельзя отвечать):
+❌ Typical mistake (how not to answer):
 ${q.typicalMistake}
 
-✅ Идеальный ответ на 10/10 (прочитайте это на собеседовании):
+✅ Ideal 10/10 answer (read this at the interview):
 ${q.idealAnswer}`
   )
   .join("\n\n")}`;
@@ -168,7 +168,7 @@ ${q.idealAnswer}`
               </div>
               <div>
                 <DialogTitle className="text-base sm:text-lg font-bold text-foreground flex items-center gap-2">
-                  <span>🎯 Подготовка к интервью</span>
+                  <span>🎯 Interview prep</span>
                   <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300">
                     AI Cheatsheet
                   </span>
@@ -195,7 +195,7 @@ ${q.idealAnswer}`
                 className="h-8 text-xs border-border/80 hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer flex items-center gap-1.5 shrink-0"
               >
                 <RefreshCw className="w-3 h-3" />
-                <span>Обновить</span>
+                <span>Refresh</span>
               </Button>
             )}
           </div>
@@ -210,10 +210,10 @@ ${q.idealAnswer}`
               </div>
               <div className="space-y-1">
                 <h4 className="font-bold text-sm text-foreground">
-                  ИИ моделирует собеседование под вакансию...
+                  AI is simulating the interview for this role...
                 </h4>
                 <p className="text-xs text-muted-foreground max-w-md mx-auto">
-                  Сопоставляем профиль кандидата с требованиями «{company}», выявляем острые углы и генерируем 3 каверзных вопроса с идеальными ответами на 10/10.
+                  We are matching your candidate profile against {company}'s requirements, identifying sharp edges, and generating 3 tricky questions with ideal 10/10 answers.
                 </p>
               </div>
             </div>
@@ -224,10 +224,10 @@ ${q.idealAnswer}`
               </div>
               <div className="space-y-1">
                 <h4 className="font-bold text-sm text-foreground">
-                  3 самых каверзных вопроса от HR
+                  3 trickiest questions from HR
                 </h4>
                 <p className="text-xs text-muted-foreground max-w-md mx-auto">
-                  Получите готовую шпаргалку с разбором скрытых ловушек, типичных фатальных ошибок и эталонных ответов на 10/10.
+                  Get a ready-made cheatsheet that breaks down hidden traps, typical fatal mistakes, and model 10/10 answers.
                 </p>
               </div>
               <Button
@@ -236,7 +236,7 @@ ${q.idealAnswer}`
                 className="bg-primary text-primary-foreground hover:bg-primary/90 text-xs font-bold shadow-md shadow-primary/25 cursor-pointer px-5 h-9"
               >
                 <Sparkles className="w-4 h-4 mr-1.5" />
-                Сгенерировать шпаргалку к интервью
+                Generate interview cheatsheet
               </Button>
             </div>
           ) : (
@@ -245,11 +245,11 @@ ${q.idealAnswer}`
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-purple-400 animate-pulse" />
                   <span>
-                    Разбор составлен с учетом оцифрованного опыта из резюме для компании <strong>{company}</strong>
+                    Breakdown based on quantified experience from your resume for <strong>{company}</strong>
                   </span>
                 </div>
                 <span className="text-xs font-mono text-purple-300">
-                  3 вопроса
+                  3 questions
                 </span>
               </div>
 
@@ -262,7 +262,7 @@ ${q.idealAnswer}`
                   <div className="space-y-1.5">
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 border border-purple-500/30">
-                        Вопрос #{idx + 1}
+                        Question #{idx + 1}
                       </span>
                       {q.whyAsked && (
                         <span className="text-xs text-muted-foreground flex items-center gap-1">
@@ -280,7 +280,7 @@ ${q.idealAnswer}`
                   <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/25 space-y-1">
                     <div className="flex items-center gap-1.5 text-rose-400 font-bold text-xs">
                       <AlertOctagon className="w-3.5 h-3.5 shrink-0" />
-                      <span>❌ Типичная ошибка (как нельзя отвечать)</span>
+                      <span>❌ Typical mistake (how not to answer)</span>
                     </div>
                     <p className="text-xs text-rose-200/90 leading-relaxed font-sans pl-5">
                       {q.typicalMistake}
@@ -292,7 +292,7 @@ ${q.idealAnswer}`
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5 text-emerald-400 font-bold text-xs">
                         <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                        <span>✅ Идеальный ответ на 10/10 (прочитайте это на собеседовании)</span>
+                        <span>✅ Ideal 10/10 answer (read this at the interview)</span>
                       </div>
                       <Button
                         size="sm"
@@ -305,7 +305,7 @@ ${q.idealAnswer}`
                         ) : (
                           <Copy className="w-3 h-3" />
                         )}
-                        <span>{copiedId === (q.id || idx) ? "Скопировано!" : "Скопировать ответ"}</span>
+                        <span>{copiedId === (q.id || idx) ? "Copied!" : "Copy answer"}</span>
                       </Button>
                     </div>
                     <div className="p-2.5 rounded-md bg-background/70 border border-emerald-500/20 text-xs text-emerald-100/95 leading-relaxed font-sans">
@@ -326,7 +326,7 @@ ${q.idealAnswer}`
             onClick={() => onOpenChange(false)}
             className="text-xs cursor-pointer text-muted-foreground"
           >
-            Закрыть
+            Close
           </Button>
 
           {questions.length > 0 && (
@@ -340,7 +340,7 @@ ${q.idealAnswer}`
               ) : (
                 <Copy className="w-3.5 h-3.5" />
               )}
-              <span>{copiedId === "all" ? "Вся шпаргалка скопирована!" : "Скопировать всю шпаргалку (3 вопроса)"}</span>
+              <span>{copiedId === "all" ? "Full cheatsheet copied!" : "Copy full cheatsheet (3 questions)"}</span>
             </Button>
           )}
         </div>
@@ -365,10 +365,10 @@ function parseQuestionsResponse(
       if (Array.isArray(parsed.questions) && parsed.questions.length > 0) {
         return parsed.questions.slice(0, 3).map((item: any, idx: number) => ({
           id: item.id || idx + 1,
-          question: item.question || `Вопрос от нанимающего руководителя #${idx + 1}`,
-          whyAsked: item.whyAsked || "Проверка практического опыта и соответствия вакансии",
-          typicalMistake: item.typicalMistake || "Размытые ответы без конкретных цифр и фактов.",
-          idealAnswer: item.idealAnswer || "Четкий ответ по методике STAR с опорой на оцифрованные метрики.",
+          question: item.question || `Question from the hiring manager #${idx + 1}`,
+          whyAsked: item.whyAsked || "Testing practical experience and fit for the role",
+          typicalMistake: item.typicalMistake || "Vague answers without specific numbers or facts.",
+          idealAnswer: item.idealAnswer || "A clear STAR-method answer grounded in quantified metrics.",
         }));
       }
     }
@@ -377,26 +377,26 @@ function parseQuestionsResponse(
   }
 
   // 2. Fallback: Parse structured text if LLM didn't return strict JSON
-  const questionBlocks = rawText.split(/(?:ВОПРОС\s*#?\d|Вопрос\s*#?\d)/i).filter((b) => b.trim().length > 20);
+  const questionBlocks = rawText.split(/(?:QUESTION\s*#?\d|Question\s*#?\d)/i).filter((b) => b.trim().length > 20);
   if (questionBlocks.length >= 2) {
     return questionBlocks.slice(0, 3).map((block, idx) => {
       const qMatch = block.match(/^(?:[:\-–\s]+)?([^\n]+)/);
-      const question = qMatch ? qMatch[1].replace(/[«»"]/g, "").trim() : `Вопрос #${idx + 1}`;
+      const question = qMatch ? qMatch[1].replace(/["“”]/g, "").trim() : `Question #${idx + 1}`;
 
-      const mistakeMatch = block.match(/(?:типичная ошибка|как нельзя|ошибка)[:\s]+([\s\S]*?)(?=(?:идеальный ответ|ответ на 10|решение|$))/i);
+      const mistakeMatch = block.match(/(?:typical mistake|how not to|mistake)[:\s]+([\s\S]*?)(?=(?:ideal answer|10\/10 answer|solution|$))/i);
       const typicalMistake = mistakeMatch
         ? mistakeMatch[1].trim()
-        : "Оправдания, отсутствие конкретики и обвинение коллег или прошлых работодателей.";
+        : "Excuses, lack of specifics, or blaming colleagues or previous employers.";
 
-      const answerMatch = block.match(/(?:идеальный ответ|ответ на 10|как отвечать)[:\s]+([\s\S]*)/i);
+      const answerMatch = block.match(/(?:ideal answer|10\/10 answer|how to answer)[:\s]+([\s\S]*)/i);
       const idealAnswer = answerMatch
         ? answerMatch[1].trim()
-        : "«На предыдущем проекте я решил аналогичную задачу: сократил время выполнения регламентов на 30% и обеспечил 100% выполнение целевых показателей без сбоев».";
+        : "\"On a previous project I solved a similar problem: I cut process completion time by 30% and ensured 100% delivery against targets without incidents\"";
 
       return {
         id: idx + 1,
-        question: `«${question}»`,
-        whyAsked: "Проверка глубины профессиональных компетенций и стрессоустойчивости",
+        question: `"${question}"`,
+        whyAsked: "Testing depth of professional skills and resilience under pressure",
         typicalMistake,
         idealAnswer,
       };
@@ -410,54 +410,54 @@ function parseQuestionsResponse(
 function getFallbackQuestions(position: string, company: string): InterviewQuestionItem[] {
   const p = (position || "").toLowerCase();
 
-  if (p.includes("бухгалтер") || p.includes("финанс") || p.includes("аудит")) {
+  if (p.includes("accountant") || p.includes("finance") || p.includes("audit")) {
     return [
       {
         id: 1,
-        question: `«В нашем бизнесе регулярно возникают нестандартные хозяйственные операции и повышенное внимание со стороны налоговых органов. Как вы защищаете позицию компании при выездных или камеральных проверках?»`,
-        whyAsked: "HR и финансовый директор проверяют хладнокровие, знание актуальной нормативной базы и готовность отстаивать интересы бизнеса, а не просто соглашаться на штрафы.",
-        typicalMistake: "«Я сразу привлекаю внешних аудиторов/юристов» или «Если налоговая требует доначислить, лучше заплатить, чтобы не было проблем».",
-        idealAnswer: `«Мой алгоритм — превентивная проверка документации и подготовка правовой аргументации до подачи отчетности. На предыдущем месте при камеральной проверке я сформировал детализированные регистры и пояснительную записку со ссылками на разъяснения Минфина, что позволило закрыть вопрос без единого рубля доначислений и штрафов».`
+        question: `"Our business regularly has non-standard transactions and heightened scrutiny from tax authorities. How do you protect the company's position during field or desk audits?"`,
+        whyAsked: "HR and the CFO are testing composure, knowledge of current regulations, and willingness to defend the business's interests rather than simply accepting penalties.",
+        typicalMistake: "\"I immediately bring in external auditors/lawyers\" or \"If the tax office demands additional payments, it's better to pay to avoid trouble.\"",
+        idealAnswer: `"My approach is preventive documentation review and preparing legal arguments before filing reports. At my previous company, during a desk audit I prepared detailed registers and a memo citing Ministry of Finance guidance, which resolved the matter without a single dollar in additional assessments or penalties."`
       },
       {
         id: 2,
-        question: `«Случалось ли в вашей практике обнаружить грубые ошибки или недостачу в учете от предыдущего бухгалтера? Как вы это урегулировали?»`,
-        whyAsked: "Проверка на конфликтность и системность: начнет ли кандидат поливать грязью предшественника или спокойно восстановит учет.",
-        typicalMistake: "«Предыдущий бухгалтер был абсолютно некомпетентен, там был полный хаос, я всем об этом рассказал».",
-        idealAnswer: `«Вместо критики предшественника я провел экспресс-аудит сальдо и первичных документов, составил реестр расхождений и согласовал с руководством график корректировок. В течение 3 недель были поданы уточненные декларации, что снизило пени на 40% и полностью восстановило прозрачность учета».`
+        question: `"Have you ever discovered serious errors or a shortfall in the books left by a previous accountant? How did you resolve it?"`,
+        whyAsked: "Testing for conflict and systematic thinking: will the candidate badmouth their predecessor or calmly restore the books?",
+        typicalMistake: "\"The previous accountant was completely incompetent, it was total chaos, and I told everyone about it.\"",
+        idealAnswer: `"Instead of criticizing my predecessor, I ran a rapid audit of balances and source documents, built a discrepancy register, and agreed a correction schedule with leadership. Within 3 weeks we filed amended returns, which cut penalties by 40% and fully restored the transparency of the books."`
       },
       {
         id: 3,
-        question: `«Почему вы хотите работать именно в ${company} и что для вас станет главным показателем успешного прохождения испытательного срока?»`,
-        whyAsked: "Детектор мотивации: ищет ли бухгалтер тихое место пересидеть кризис или готов взять ответственность за порядок в финансах.",
-        typicalMistake: "«У вас офис близко к дому и хорошая зарплата» или размытое «хочу стабильности».",
-        idealAnswer: `«В ${company} меня привлекает масштабирование бизнеса и интересные задачи по автоматизации учета. Главным критерием успеха через 3 месяца я считаю: закрытие отчетного периода без задержек день в день, 0 претензий от контролирующих органов и экономию времени руководства на подписание финансовой отчетности».`
+        question: `"Why do you want to work at ${company} specifically, and what will be the main marker of a successful probation period for you?"`,
+        whyAsked: "A motivation detector: is the accountant looking for a quiet place to ride out a crisis, or ready to take ownership of financial order?",
+        typicalMistake: "\"Your office is close to my home and the salary is good\" or a vague \"I want stability.\"",
+        idealAnswer: `"At ${company} I'm drawn to the business's growth and the interesting accounting automation challenges. After 3 months, my key success criteria would be: closing the reporting period on time, day for day, zero findings from regulators, and saving leadership time on signing financial statements."`
       }
     ];
   }
 
-  if (p.includes("продаж") || p.includes("коммерческ") || p.includes("b2b") || p.includes("rop") || p.includes("роп")) {
+  if (p.includes("sales") || p.includes("commercial") || p.includes("b2b") || p.includes("revenue") || p.includes("cro")) {
     return [
       {
         id: 1,
-        question: `«Наш продукт стоит на 20–30% дороже аналогов на рынке. Клиент говорит: „У ваших конкурентов то же самое, но дешевле“. Каков ваш точный ответ?»`,
-        whyAsked: "Проверка навыка отработки ключевого возражения по цене и умения продавать через ценность, а не сливать маржу скидками.",
-        typicalMistake: "«Мы можем согласовать для вас индивидуальную скидку» или агрессивное «У конкурентов дешевле, потому что у них качество плохое».",
-        idealAnswer: `«Я соглашаюсь с клиентом, что цена — важный фактор, но перевожу фокус на совокупную стоимость владения (TCO): „Иван Иванович, первоначальная цена действительно отличается. Но за счет отсутствия скрытых расходов на доработки и гарантии бесперебойной работы на 12 месяцев наши клиенты экономят до 25% бюджета уже в первом полугодии. Давайте разберем спецификацию в цифрах?“ На прошлом месте это позволило закрывать 8 из 10 сделок по верхней планке прайса».`
+        question: `"Our product costs 20–30% more than comparable options on the market. A client says: 'Your competitors offer the same thing but cheaper.' What is your exact response?"`,
+        whyAsked: "Testing skill at handling the key price objection and selling through value rather than discounting away margin.",
+        typicalMistake: "\"We can arrange a custom discount for you\" or an aggressive \"Competitors are cheaper because their quality is poor.\"",
+        idealAnswer: `"I agree with the client that price is an important factor, but I shift the focus to total cost of ownership (TCO): 'John, the upfront price is indeed different. But with no hidden costs for rework and a 12-month uptime guarantee, our clients save up to 25% of their budget in the first six months. Shall we walk through the specification in numbers?' At my previous company this helped close 8 out of 10 deals at the top of the price list."`
       },
       {
         id: 2,
-        question: `«Расскажите о самой крупной сорвавшейся сделке в вашей практике. В чем была причина и какие выводы вы сделали?»`,
-        whyAsked: "Проверка честности, способности признавать ошибки и обучаться на факапах без самооправданий.",
-        typicalMistake: "«У меня не было сорвавшихся сделок» или «Клиент оказался неадекватным / руководство долго согласовывало договор».",
-        idealAnswer: `«На сделке с чеком 4.5 млн руб. я слишком долго общался с контактным лицом, не выйдя вовремя на реального ЛПР (финдиректора). В итоге проект отложили. Я сделал системный вывод: разработал регламент квалификации стейкхолдеров на втором касании. Это помогло уже в следующем квартале закрыть контракт на 7 млн руб. без затягивания сроков».`
+        question: `"Tell me about the largest deal you lost. What was the cause, and what did you learn?"`,
+        whyAsked: "Testing honesty, the ability to admit mistakes, and learning from failures without self-justification.",
+        typicalMistake: "\"I've never lost a deal\" or \"The client was unreasonable / leadership took too long to approve the contract.\"",
+        idealAnswer: `"On a $450,000 deal, I spent too long talking to the contact person and failed to reach the real decision-maker (the CFO) in time. The project was postponed. I drew a systematic lesson: I built a stakeholder qualification process for the second touchpoint. That helped me close a $700,000 contract the very next quarter without delays."`
       },
       {
         id: 3,
-        question: `«Какие цифры в воронке продаж вы покажете в ${company} через первые 60 дней?»`,
-        whyAsked: "Оценка реалистичности планов и понимания математики воронки продаж.",
-        typicalMistake: "«Я сразу удвою ваши продажи» (пустые обещания) или «Все зависит от того, какой трафик мне даст маркетинг».",
-        idealAnswer: `«За первые 2 недели я детально изучу скрипты, УТП и базу отказников. К концу первого месяца выйду на плановый объем активности (от 30 целевых диалогов в день), а к концу второго месяца — на закрытие первых 3–5 сделок по среднему чеку, конвертируя лидов из пайплайна с точностью не менее 22%».`
+        question: `"What numbers in the sales funnel will you show at ${company} in the first 60 days?"`,
+        whyAsked: "Assessing how realistic the plans are and whether the candidate understands sales funnel math.",
+        typicalMistake: "\"I'll double your sales right away\" (empty promises) or \"It all depends on how much traffic marketing gives me.\"",
+        idealAnswer: `"In the first 2 weeks I'll study the scripts, value proposition, and lost-deal database in detail. By the end of the first month I'll hit the planned activity volume (30+ target conversations per day), and by the end of the second month I'll close the first 3–5 deals at the average deal size, converting pipeline leads at a rate of at least 22%."`
       }
     ];
   }
@@ -466,24 +466,24 @@ function getFallbackQuestions(position: string, company: string): InterviewQuest
   return [
     {
       id: 1,
-      question: `«В вашем резюме упомянут солидный опыт, однако в нашей компании на позиции «${position}» требования к точности и темп работы выше средних по рынку. С какими сложностями вы столкнетесь в первые 2 месяца?»`,
-      whyAsked: "HR и нанимающий директор проверяют зрелость, стрессоустойчивость и трезвую самооценку без иллюзий.",
-      typicalMistake: "«У меня вообще не будет трудностей, я легко со всем справлюсь» (звучит легкомысленно) или защитная критика: «У вас что, постоянные переработки?».",
-      idealAnswer: `«Основной фокус первых 2–3 недель — глубоко погрузиться во внутренние регламенты ${company} и стек задач подразделения. На предыдущих проектах я уже проходил адаптацию в сжатые сроки: структурировал процессы по чек-листам и сокращал срок выполнения рутины на 30%. Первые плановые результаты готов выдавать со второй недели без отвлечения коллег».`
+      question: `"Your resume mentions substantial experience, but at our company the bar for precision and pace in the ${position} role is above the market average. What difficulties will you face in the first 2 months?"`,
+      whyAsked: "HR and the hiring director are testing maturity, resilience, and a sober self-assessment without illusions.",
+      typicalMistake: "\"I won't have any difficulties at all, I'll handle everything easily\" (sounds flippant) or defensive criticism: \"Do you have constant overtime?\".",
+      idealAnswer: `"The main focus of the first 2–3 weeks is to dive deep into ${company}'s internal processes and the department's task stack. On previous projects I've onboarded quickly: I structured processes with checklists and cut routine task completion time by 30%. I'm ready to deliver the first planned results from week two without pulling colleagues away from their work."`
     },
     {
       id: 2,
-      question: `«Расскажите о реальном случае, когда проект или задача оказались под угрозой срыва по вине смежного отдела или подрядчика. Каковы были ваши действия?»`,
-      whyAsked: "Проверка кросс-функциональной дипломатии, лидерских качеств и умения находить решение вместо поиска крайних.",
-      typicalMistake: "Перекладывание вины на других: «Они постоянно срывают дедлайны, я просто написал служебку руководству и снял с себя ответственность».",
-      idealAnswer: `«Вместо взаимных обвинений я оперативно вышел на руководителя смежного направления, мы разложили критический путь задачи и перераспределили часть операций. Дедлайн был удержан без потерь для бизнеса, а по итогам инцидента мы внедрили единый шаблон передачи данных, исключив повторение проблемы на 100%».`
+      question: `"Tell me about a real case where a project or task was at risk of missing its deadline because of an adjacent department or a contractor. What did you do?"`,
+      whyAsked: "Testing cross-functional diplomacy, leadership, and the ability to find a solution instead of scapegoats.",
+      typicalMistake: "Blaming others: \"They constantly miss deadlines, so I just wrote a report to leadership and removed myself from responsibility.\"",
+      idealAnswer: `"Instead of trading blame, I quickly reached out to the head of the adjacent department, we mapped the task's critical path, and redistributed some of the work. The deadline was met without losses for the business, and after the incident we introduced a single data handoff template, eliminating any repeat of the problem."`
     },
     {
       id: 3,
-      question: `«Почему вы решили рассматривать предложения и что именно в задачах в ${company} должно произойти через полгода, чтобы вы посчитали свой переход успехом?»`,
-      whyAsked: "Детектор токсичности и истинной мотивации: бежит ли соискатель от проблем или осознанно стремится к профессиональному росту.",
-      typicalMistake: "Жалобы на предыдущее руководство («мало платили, ставили глупые задачи») или размытый ответ: «Просто хочу карьерного роста и больше денег».",
-      idealAnswer: `«На прошлом месте я полностью решил поставленные задачи: оптимизировал процессы и выстроил стабильную систему. В ${company} меня привлекает масштаб стоящих задач. Успехом через 6 месяцев я буду считать 100% прохождение испытательного срока с перевыполнением KPI и внедрение практик, сэкономивших подразделению рабочее время».`
+      question: `"Why are you considering new opportunities, and what exactly needs to happen in the ${company} role within six months for you to consider your move a success?"`,
+      whyAsked: "A toxicity and true-motivation detector: is the candidate running from problems or consciously pursuing professional growth?",
+      typicalMistake: "Complaints about previous leadership (\"they paid little, set stupid tasks\") or a vague answer: \"I just want career growth and more money.\"",
+      idealAnswer: `"At my previous company I fully delivered on my objectives: I optimized processes and built a stable system. At ${company} I'm attracted by the scale of the challenges. In 6 months I would consider success to be passing probation with KPIs exceeded and implementing practices that saved the department working time."`
     }
   ];
 }

@@ -52,7 +52,7 @@ export default function AiRewriteResumeModal({
   initialLifeSituation = "standard",
   onApplyRewritten,
 }: Props) {
-  const { userProfile } = useApp();
+  const { userProfile, isPro, consumeRewrite } = useApp();
   const [rewrittenText, setRewrittenText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [viewTab, setViewTab] = useState<"side_by_side" | "improved">("side_by_side");
@@ -71,14 +71,14 @@ export default function AiRewriteResumeModal({
     try {
       let situationInstruction = "";
       if (activeSituation === "switch") {
-        situationInstruction = `\nСПЕЦИАЛЬНЫЙ РЕЖИМ: КАНДИДАТ МЕНЯЕТ ПРОФЕССИЮ / ПЕРЕХОДИТ В СМЕЖНУЮ СФЕРУ.
-Переведи весь предшествующий опыт кандидата на профессиональный язык целевой вакансии. Подчеркни универсальные переносимые навыки (transferable skills): управление процессами, цифры, регламенты, договоры, коммуникация, анализ данных, чтобы работодатель видел опытного зрелого специалиста, а не новичка.`;
+        situationInstruction = `\nSPECIAL MODE: THE CANDIDATE IS CHANGING CAREERS / MOVING TO AN ADJACENT FIELD.
+Translate all of the candidate's prior experience into the professional language of the target job. Emphasize universal transferable skills: process management, numbers, policies, contracts, communication, data analysis, so the employer sees an experienced, mature professional rather than a beginner.`;
       } else if (activeSituation === "gap") {
-        situationInstruction = `\nСПЕЦИАЛЬНЫЙ РЕЖИМ: БЫЛ ПЕРЕРЫВ В СТАЖЕ (декрет, бизнес, фриланс, поиск себя).
-Упакуй период перерыва с максимальным профессиональным достоинством (проектная деятельность, непрерывное повышение квалификации, сохранение актуальности знаний), закрыв любые сомнения рекрутера.`;
+        situationInstruction = `\nSPECIAL MODE: THERE IS A GAP IN THE CANDIDATE'S WORK HISTORY (parental leave, business, freelancing, career exploration).
+Package the gap period with maximum professional dignity (project work, continuous upskilling, keeping knowledge current), dispelling any recruiter doubts.`;
       } else if (activeSituation === "junior") {
-        situationInstruction = `\nСПЕЦИАЛЬНЫЙ РЕЖИМ: НАЧИНАЮЩИЙ СПЕЦИАЛИСТ / МАЛО ОПЫТА.
-Максимально структурируй учебные, стажерские или личные проекты по формуле X-Y-Z с фокусом на профильные hard skills.`;
+        situationInstruction = `\nSPECIAL MODE: ENTRY-LEVEL SPECIALIST / LIMITED EXPERIENCE.
+Structure academic, internship or personal projects as much as possible using the X-Y-Z formula, focusing on relevant hard skills.`;
       }
 
       const systemPrompt = `You are a world-class executive resume architect and ATS optimization engine.
@@ -88,25 +88,25 @@ STRICT RULES:
 1. Output plain human text only. NEVER use Markdown asterisks (**), hashtags (#), or code blocks.
 2. Structure in clean Harvard ATS single-column layout:
    - Contact info header
-   - ПРОФЕССИОНАЛЬНОЕ РЕЗЮМЕ / SUMMARY (3-4 high-impact lines)
-   - ОПЫТ РАБОТЫ / EXPERIENCE (Use existing companies/dates, strengthen bullets using Google X-Y-Z formula with quantified %, $, руб, млн, time metrics)
-   - КЛЮЧЕВЫЕ КОМПЕТЕНЦИИ И НАВЫКИ / SKILLS (naturally include all missing skills: ${missingSkills.slice(0, 8).join(", ")})
-   - ОБРАЗОВАНИЕ / EDUCATION
+   - PROFESSIONAL SUMMARY (3-4 high-impact lines)
+   - EXPERIENCE (Use existing companies/dates, strengthen bullets using Google X-Y-Z formula with quantified %, $, M, time metrics)
+   - KEY COMPETENCIES AND SKILLS (naturally include all missing skills: ${missingSkills.slice(0, 8).join(", ")})
+   - EDUCATION
 3. Weave all missing requirements naturally into the experience bullets so ATS finds verified quotes.
 4. Keep the candidate's real companies, roles, and dates intact. Elevate verbs and achievements.`;
 
-      const userPrompt = `ТАРГЕТ-ВАКАНСИЯ:
+      const userPrompt = `TARGET JOB:
 ${jobDescription.slice(0, 1000)}
 
-ЦЕЛЕВЫЕ НАВЫКИ ДЛЯ ИНТЕГРАЦИИ В ОПЫТ:
-${missingSkills.slice(0, 10).join(", ") || "Ключевые профильные навыки вакансии"}
+TARGET SKILLS TO INTEGRATE INTO EXPERIENCE:
+${missingSkills.slice(0, 10).join(", ") || "Key relevant skills for the job"}
 
-ФИО СОИСКАТЕЛЯ: СТРОГО «${userProfile?.name || "Сохрани имя из резюме"}»
+CANDIDATE FULL NAME: STRICTLY "${userProfile?.name || "Keep the name from the resume"}"
 
-ТЕКУЩЕЕ РЕЗЮМЕ КАНДИДАТА (БЫЛО):
+CANDIDATE'S CURRENT RESUME (BEFORE):
 ${currentResume}
 
-Перепиши резюме целиком в эталонный Harvard ATS стандарт, оцифруй результаты по формуле X-Y-Z и органично вплети все недостающие навыки внутрь опыта работы. Без звездочек (**) и решеток (#). Сохраняй реальное ФИО кандидата «${userProfile?.name || ""}»!`;
+Rewrite the entire resume to the Harvard ATS reference standard, quantify results using the X-Y-Z formula and organically weave all missing skills into the work experience. No asterisks (**) or hash symbols (#). Preserve the candidate's real full name "${userProfile?.name || ""}"!`;
 
       let groqKey = "";
       if (typeof window !== "undefined") {
@@ -133,6 +133,7 @@ ${currentResume}
 
       const data = await res.json();
       if (res.ok && data.rewrittenResume) {
+        if (!isPro) consumeRewrite();
         const enriched = injectUserProfileIntoResume(data.rewrittenResume, userProfile);
         setRewrittenText(enriched);
       } else {
@@ -141,7 +142,12 @@ ${currentResume}
           userPrompt,
           temperature: 0.3,
           mode: "resume_rewrite",
+          missingSkills,
+          resumeText: currentResume,
+          vacancyText: jobDescription,
+          candidateName: userProfile?.name,
         });
+        if (!isPro) consumeRewrite();
         const enriched = injectUserProfileIntoResume(fallbackRes.text.trim(), userProfile);
         setRewrittenText(enriched);
       }
@@ -154,8 +160,9 @@ ${currentResume}
   };
 
   useEffect(() => {
+    // Only reset state on open, do NOT run rewrite automatically!
     if (isOpen) {
-      handleRewrite();
+      setRewrittenText("");
     }
   }, [isOpen]);
 
@@ -184,13 +191,13 @@ ${currentResume}
               </div>
               <div>
                 <DialogTitle className="text-base sm:text-lg font-bold tracking-tight flex items-center gap-1.5 sm:gap-2">
-                  <span>ИИ Авто-прокачка резюме</span>
+                  <span>AI automatic resume upgrade</span>
                   <Badge variant="outline" className="text-xs bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
                     92%+ ATS
                   </Badge>
                 </DialogTitle>
                 <DialogDescription className="text-xs sm:text-sm text-muted-foreground mt-0.5 line-clamp-1 sm:line-clamp-none">
-                  Нейросеть переписывает буллеты по формуле Google X-Y-Z и вплетает навыки.
+                  The AI rewrites bullets using the Google X-Y-Z formula and weaves in skills.
                 </DialogDescription>
               </div>
             </div>
@@ -198,12 +205,12 @@ ${currentResume}
             {/* Score Evolution Pill */}
             <div className="flex items-center gap-2.5 sm:gap-3 bg-background/80 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl border border-border shrink-0 self-start sm:self-auto">
               <div className="text-center">
-                <span className="block text-xs uppercase text-muted-foreground font-semibold">Было</span>
+                <span className="block text-xs uppercase text-muted-foreground font-semibold">Before</span>
                 <span className="text-xs sm:text-sm font-bold text-rose-400">{currentScore}%</span>
               </div>
               <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400" />
               <div className="text-center">
-                <span className="block text-xs uppercase text-muted-foreground font-semibold">Станет</span>
+                <span className="block text-xs uppercase text-muted-foreground font-semibold">After</span>
                 <span className="text-xs sm:text-sm font-black text-emerald-400">92%+</span>
               </div>
             </div>
@@ -212,7 +219,7 @@ ${currentResume}
           {/* Module 3: Career Switch & Gap Fixer Chips */}
           <div className="mt-2.5 sm:mt-3 pt-2 sm:pt-2.5 border-t border-border/50 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 text-xs">
             <span className="text-xs sm:text-sm font-bold text-muted-foreground flex items-center gap-1 shrink-0">
-              <span>Режим:</span>
+              <span>Mode:</span>
             </span>
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0 sm:flex-wrap">
               <button
@@ -227,7 +234,7 @@ ${currentResume}
                     : "bg-muted/40 border-border text-muted-foreground hover:text-foreground"
                 }`}
               >
-                Обычный поиск
+                Standard search
               </button>
               <button
                 type="button"
@@ -241,7 +248,7 @@ ${currentResume}
                     : "bg-muted/40 border-border text-muted-foreground hover:text-foreground"
                 }`}
               >
-                🔄 Смена профессии
+                🔄 Career change
               </button>
               <button
                 type="button"
@@ -255,7 +262,7 @@ ${currentResume}
                     : "bg-muted/40 border-border text-muted-foreground hover:text-foreground"
                 }`}
               >
-                ⏸ Перерыв
+                ⏸ Career gap
               </button>
               <button
                 type="button"
@@ -269,7 +276,7 @@ ${currentResume}
                     : "bg-muted/40 border-border text-muted-foreground hover:text-foreground"
                 }`}
               >
-                🎓 Мало опыта
+                🎓 Little experience
               </button>
             </div>
           </div>
@@ -285,7 +292,7 @@ ${currentResume}
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                Было vs Стало
+                Before vs After
               </button>
               <button
                 onClick={() => setViewTab("improved")}
@@ -295,7 +302,7 @@ ${currentResume}
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                Только улучшенное
+                Improved only
               </button>
             </div>
 
@@ -306,7 +313,7 @@ ${currentResume}
                 className="text-xs sm:text-sm text-primary hover:underline flex items-center gap-1 cursor-pointer disabled:opacity-50"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin" : ""}`} />
-                <span className="hidden sm:inline">Перегенерировать</span>
+                <span className="hidden sm:inline">Regenerate</span>
               </button>
             </div>
           </div>
@@ -319,22 +326,22 @@ ${currentResume}
               <RefreshCw className="w-7 h-7 sm:w-8 sm:h-8 text-primary animate-spin" />
               <div className="space-y-1">
                 <h4 className="text-xs sm:text-sm font-bold text-foreground">
-                  Нейросеть переписывает резюме под требования вакансии...
+                  The AI is rewriting your resume to match the job requirements...
                 </h4>
                 <p className="text-xs sm:text-sm text-muted-foreground max-w-md">
-                  Оцифровываем результаты по формуле Google X-Y-Z, устраняем сиротские навыки и вплетаем: {missingSkills.slice(0, 4).join(", ") || "ключевые навыки"}.
+                  Quantifying results with the Google X-Y-Z formula, removing orphan skills and weaving in: {missingSkills.slice(0, 4).join(", ") || "key skills"}.
                 </p>
               </div>
             </div>
           ) : viewTab === "side_by_side" ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
-              {/* Left: Original (Было) */}
+              {/* Left: Original (Before) */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-rose-400 flex items-center gap-1.5 text-xs sm:text-sm">
-                    <span>Было ({currentScore}% ATS):</span>
+                    <span>Before ({currentScore}% ATS):</span>
                   </span>
-                  <span className="text-xs text-muted-foreground">Оригинал</span>
+                  <span className="text-xs text-muted-foreground">Original</span>
                 </div>
                 <Textarea
                   value={currentResume}
@@ -344,19 +351,19 @@ ${currentResume}
                 />
               </div>
 
-              {/* Right: Improved (Стало) */}
+              {/* Right: Improved (After) */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-bold text-emerald-400 flex items-center gap-1.5 text-xs sm:text-sm">
                     <CheckCircle2 className="w-3.5 h-3.5" />
-                    <span>Стало (92%+ ATS):</span>
+                    <span>After (92%+ ATS):</span>
                   </span>
                   <button
                     onClick={handleCopy}
                     className="text-xs text-primary hover:underline flex items-center gap-1 cursor-pointer"
                   >
                     <Copy className="w-3 h-3" />
-                    <span>{copied ? "Скопировано!" : "Копировать"}</span>
+                    <span>{copied ? "Copied!" : "Copy"}</span>
                   </button>
                 </div>
                 <Textarea
@@ -372,22 +379,42 @@ ${currentResume}
               <div className="flex items-center justify-between text-xs">
                 <span className="font-bold text-emerald-400 flex items-center gap-1.5 text-xs sm:text-sm">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Улучшенное ATS-резюме:</span>
+                  <span>Improved ATS resume:</span>
                 </span>
                 <button
                   onClick={handleCopy}
                   className="text-xs text-primary hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <Copy className="w-3 h-3" />
-                  <span>{copied ? "Скопировано!" : "Копировать текст"}</span>
+                  <span>{copied ? "Copied!" : "Copy text"}</span>
                 </button>
               </div>
-              <Textarea
-                value={rewrittenText}
-                onChange={(e) => setRewrittenText(e.target.value)}
-                rows={12}
-                className="font-mono text-xs resize-none bg-background/80 border-emerald-500/40 text-foreground leading-relaxed sm:h-96"
-              />
+              {rewrittenText ? (
+                <Textarea
+                  value={rewrittenText}
+                  onChange={(e) => setRewrittenText(e.target.value)}
+                  rows={12}
+                  className="font-mono text-xs resize-none bg-background/80 border-emerald-500/40 text-foreground leading-relaxed sm:h-96"
+                />
+              ) : (
+                <div className="h-64 sm:h-80 rounded-xl border border-dashed border-border flex flex-col items-center justify-center p-4 text-center space-y-3 bg-card/40">
+                  <Sparkles className="w-8 h-8 text-primary" />
+                  <div className="space-y-1">
+                    <h4 className="text-xs sm:text-sm font-bold text-foreground">AI resume improvement</h4>
+                    <p className="text-xs text-muted-foreground max-w-sm">
+                      The AI will create a reference version following the Harvard ATS standard that confirms all job requirements.
+                    </p>
+                  </div>
+                  <Button
+                    size="sm"
+                    onClick={() => handleRewrite()}
+                    className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md shadow-emerald-600/25 cursor-pointer"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 mr-1.5" />
+                    ✨ Start AI improvement
+                  </Button>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -396,22 +423,43 @@ ${currentResume}
         <DialogFooter className="p-3 sm:p-5 border-t border-border bg-card/60 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3">
           <div className="text-xs sm:text-sm text-muted-foreground flex items-center gap-1.5 self-start sm:self-auto">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-            <span>Балл ATS мгновенно пересчитается до 90%+</span>
+            <span>Your ATS score will instantly recalculate to 90%+</span>
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
             <Button variant="ghost" size="sm" onClick={onClose} className="text-xs cursor-pointer h-8 sm:h-9">
-              Отмена
+              Cancel
             </Button>
-            <Button
-              size="sm"
-              disabled={isLoading || !rewrittenText.trim()}
-              onClick={handleApply}
-              className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-600/20 cursor-pointer flex-1 sm:flex-none h-8 sm:h-9"
-            >
-              <FileCheck2 className="w-3.5 h-3.5 mr-1.5 shrink-0" />
-              <span>Заменить резюме</span>
-            </Button>
+            {!rewrittenText ? (
+              <Button
+                size="sm"
+                disabled={isLoading}
+                onClick={() => handleRewrite()}
+                className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-600/20 cursor-pointer flex-1 sm:flex-none h-8 sm:h-9"
+              >
+                {isLoading ? (
+                  <>
+                    <RefreshCw className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+                    <span>Improving...</span>
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-3.5 h-3.5 mr-1.5 shrink-0" />
+                    <span>✨ Improve with AI</span>
+                  </>
+                )}
+              </Button>
+            ) : (
+              <Button
+                size="sm"
+                disabled={isLoading || !rewrittenText.trim()}
+                onClick={handleApply}
+                className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-600/20 cursor-pointer flex-1 sm:flex-none h-8 sm:h-9"
+              >
+                <FileCheck2 className="w-3.5 h-3.5 mr-1.5 shrink-0" />
+                <span>Replace resume</span>
+              </Button>
+            )}
           </div>
         </DialogFooter>
       </DialogContent>

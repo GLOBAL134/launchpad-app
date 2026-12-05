@@ -1,17 +1,17 @@
 export const TRIBUTE_LINKS = {
   WEB_CHECKOUT: 'https://web.tribute.tg/p/ICg',
   TG_APP_CHECKOUT: 'https://t.me/tribute/app?startapp=pICg',
-  // Direct payment link (ЮMoney / Банковская карта РФ / СБП)
+  // Direct payment link (card / alternative checkout)
   YOOMONEY_CHECKOUT: 'https://yoomoney.ru/to/4100118580210283',
 };
 
 export const VALID_PRO_KEYS = [
-  'TRIBUTE_VIP_990', // Персональный ключ покупателя после оплаты в Tribute
+  'TRIBUTE_VIP_990', // Buyer's personal key after paying via Tribute
   'TRIBUTE_PRO_990',
-  'ADMIN777',        // Закрытый ключ владельца
+  'ADMIN777',        // Owner's private key
 ];
 
-// Рекламные промокоды со скидкой из Reels/TikTok (не активируют бесплатный PRO, а ведут на скидочную оплату)
+// Discount promo codes from Reels/TikTok (they do not unlock free PRO; they lead to a discounted checkout)
 export const DISCOUNT_PROMO_CODES: Record<
   string,
   {
@@ -25,7 +25,7 @@ export const DISCOUNT_PROMO_CODES: Record<
     code: 'START30',
     discountPercent: 30,
     message:
-      '🎉 Промокод START30 применен! Скидка 30% активирована: 490 ₽ вместо 690 ₽. Переходим к оплате...',
+      '🎉 Promo code START30 applied! 30% discount activated: 490 RUB instead of 690 RUB. Redirecting to checkout...',
     checkoutUrl: 'https://web.tribute.tg/p/ICg',
   },
 };
@@ -48,35 +48,35 @@ export interface PlanOption {
 export const MONETIZATION_PLANS: PlanOption[] = [
   {
     id: 'turbo_24h',
-    name: 'Турбо-Старт (24 часа)',
-    tagline: 'Разовый платеж без подписок и автосписаний',
+    name: 'Turbo Start (24 Hours)',
+    tagline: 'One-time payment, no subscriptions or auto-renewals',
     priceRub: 290,
     oldPriceRub: 490,
-    periodLabel: 'доступ на 24 часа',
+    periodLabel: '24-hour access',
     features: [
-      'Скачивание резюме в Word (.docx) без ограничений',
-      'Печать и сохранение в гарвардский PDF',
-      '15 AI-адаптаций опыта под целевые вакансии',
-      'Генератор сопроводительных писем',
-      'Сертификат прохождения ATS-аудита',
+      'Unlimited Word (.docx) resume downloads',
+      'Print and save as a Harvard-style PDF',
+      '15 AI adaptations of your experience for target roles',
+      'Cover letter generator',
+      'ATS audit completion certificate',
     ],
   },
   {
     id: 'offer_pro_30d',
-    name: 'Оффер под ключ (30 дней PRO)',
-    tagline: 'Хит продаж — полный арсенал для быстрого выхода на оффер',
-    badge: '🔥 Хит продаж',
+    name: 'Offer-Ready (30-Day PRO)',
+    tagline: 'Best seller — the full toolkit to land an offer fast',
+    badge: '🔥 Best seller',
     priceRub: 490,
     oldPriceRub: 990,
-    periodLabel: '30 дней полного безлимита',
+    periodLabel: '30 days of full unlimited access',
     recommended: true,
     features: [
-      'Полный БЕЗЛИМИТ на все функции сканера и ИИ',
-      '🎯 ИИ-шпаргалка к собеседованию (3 каверзных вопроса + STAR-ответы)',
-      '💰 Скрипт торга по зарплате (+20–25% к офферу для HR)',
-      '🚩 Вирусный «Рентген вакансии» с расшифровкой боли босса',
-      'Скачивание Word (.docx) и PDF в 1 клик',
-      'Канбан-трекер откликов + Центр Follow-Up напоминаний',
+      'Full UNLIMITED access to every scanner and AI feature',
+      '🎯 AI interview cheat sheet (3 tough questions + STAR answers)',
+      '💰 Salary negotiation script (+20–25% to the offer for HR)',
+      '🚩 Viral Job X-Ray with a breakdown of the boss’s real pain points',
+      'One-click Word (.docx) and PDF downloads',
+      'Kanban application tracker + Follow-Up reminder center',
     ],
   },
 ];
@@ -125,6 +125,11 @@ export function getFreeRewritesUsed(): number {
   return Number(localStorage.getItem(STORAGE_REWRITE_COUNT) || '0');
 }
 
+export function getRemainingFreeRewrites(): number {
+  if (isUserPro()) return Infinity;
+  return Math.max(0, FREE_AI_REWRITE_LIMIT - getFreeRewritesUsed());
+}
+
 export function incrementRewriteUsage(): void {
   if (typeof window === 'undefined' || isUserPro()) return;
   const current = getFreeRewritesUsed();
@@ -169,28 +174,29 @@ export function checkDiscountPromoCode(inputCode: string): {
   return { valid: false };
 }
 
-// Удаление всех «нейрозвёздочек» (**текст**, ###, `код`) из ответов ИИ и сопроводительных писем
+// Removes all “neural asterisks” (**text**, ###, `code`) from AI responses and cover letters
 export function cleanAIMarkdownArtifacts(text: string): string {
   if (!text) return '';
   return text
-    // 1. Убираем двойные и одинарные звёздочки жирного/курсивного выделения (**текст** -> текст)
+    // 1. Strip bold/italic asterisks (**text** -> text)
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/\*([^*]+)\*/g, '$1')
-    // 2. Убираем нижние подчёркивания (__текст__ -> текст)
+    // 2. Strip underscores (__text__ -> text)
     .replace(/__([^_]+)__/g, '$1')
-    // 3. Убираем Markdown-заголовки (### Заголовок -> Заголовок)
+    // 3. Strip Markdown headings (### Heading -> Heading)
     .replace(/^#{1,6}\s+/gm, '')
-    // 4. Заменяем списки со звёздочками в начале строки на аккуратное тире
+    // 4. Turn leading asterisk bullets into a clean en dash
     .replace(/^\s*\*\s+/gm, '— ')
-    // 5. Убираем обратные кавычки (`код` -> код) в сопроводительных письмах
+    // 5. Strip backticks (`code` -> code) in cover letters
     .replace(/`([^`]+)`/g, '$1')
-    // 6. Убираем шаблонные заглушки вроде [Ваше Имя] или [Компания], если они остались
-    .replace(/\[Ваше имя\]|\[Your Name\]/gi, '')
-    // 8. Убираем случайные мета-заголовки вроде «Компания: ...» или «Тема: ...» в начале текста
-    .replace(/^(?:Компания|Company|Тема|Subject|Кому|To)[:\s]+[^\n]*\n+/gi, '')
-    // 7. Убираем артефакты промптов («В РЕЗЮМЕ ДЛЯ ВСТРАИВАНИЯ:»)
-    .replace(/[«"“]?\s*(?:В\s+РЕЗЮМЕ\s+ДЛЯ\s+ВСТРАИВАНИЯ|ДЛЯ\s+ВСТРАИВАНИЯ|В\s+РЕЗЮМЕ|ЦЕЛЕВЫЕ\s+НАВЫКИ|НЕДОСТАЮЩИЕ\s+НАВЫКИ)[:\s]*\s*[»"”]?/gi, 'профильные инструменты')
-    .replace(/[«"“]\s*профильные инструменты\s*[»"”]/gi, 'профильные инструменты')
-    .replace(/[«"“]\s*[»"”]/g, '')
+    // 6. Strip template placeholders such as [Your Name] or [Company] if any remain
+    .replace(/\[Your Name\]|\[Company\]/gi, '')
+    // 7. Strip stray meta headers such as "Company: ..." or "Subject: ..." at the start of the text
+    .replace(/^(?:Company|Subject|To)[:\s]+[^\n]*\n+/gi, '')
+    // 8. Strip prompt artifacts ("RESUME FOR EMBEDDING:", "TARGET SKILLS", "MISSING SKILLS")
+    .replace(/^(?:TARGET (?:JOB|VACANCY)|CURRENT CANDIDATE RESUME(?:\s*\(BEFORE\))?)[: \t]*\n*/im, '')
+    .replace(/["“]?\s*(?:RESUME\s+FOR\s+EMBEDDING|FOR\s+EMBEDDING|IN\s+RESUME|TARGET\s+SKILLS|MISSING\s+SKILLS)[:\s]*\s*["”]?/gi, 'relevant tools')
+    .replace(/["“]\s*relevant tools\s*["”]/gi, 'relevant tools')
+    .replace(/["“]\s*["”]/g, '')
     .trim();
 }

@@ -51,17 +51,17 @@ export default function UserProfileModal() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     updateUserProfile({
-      name: name.trim() || "Алексей Медведев",
-      email: email.trim() || "alexey.medvedev@company.ru",
-      phone: phone.trim() || "+7 (999) 123-45-67",
-      title: title.trim() || "Специалист / Руководитель",
+      name: name.trim() || "Alex Morgan",
+      email: email.trim() || "alex.morgan@company.com",
+      phone: phone.trim() || "+1 (415) 555-0142",
+      title: title.trim() || "Specialist / Manager",
     });
     setIsProfileModalOpen(false);
   };
 
   const handleWipeAllData = () => {
     const confirmed = window.confirm(
-      "ВНИМАНИЕ: Вы действительно хотите удалить ВСЕ данные?\n\nЭто действие безвозвратно удалит ваше резюме, профиль, карточки Канбана и историю откликов из локального хранилища браузера на этом устройстве в соответствии со ст. 21 152-ФЗ РФ."
+      "WARNING: Are you sure you want to delete ALL data?\n\nThis will permanently delete your resume, profile, Kanban cards, and application history from this device's browser local storage."
     );
     if (!confirmed) return;
 
@@ -73,7 +73,7 @@ export default function UserProfileModal() {
         console.error("Wipe error:", err);
       }
       setIsProfileModalOpen(false);
-      showToast("✓ Все персональные данные, резюме и отклики удалены с устройства");
+      showToast("✓ All personal data, resumes, and applications deleted from this device");
       setTimeout(() => {
         window.location.href = "/";
       }, 500);
@@ -87,25 +87,25 @@ export default function UserProfileModal() {
           <DialogHeader>
             <DialogTitle className="text-base font-bold flex items-center gap-2">
               <User className="w-5 h-5 text-primary" />
-              <span>Профиль соискателя</span>
+              <span>Job seeker profile</span>
             </DialogTitle>
           </DialogHeader>
 
           <p className="text-xs text-muted-foreground mt-1 mb-4">
-            Укажите ваши реальные данные. Они автоматически подставятся в приветствие, подпись сопроводительных писем и шаблоны фоллоу-апов.
+            Enter your real details. They will be automatically used in greetings, cover letter signatures, and follow-up templates.
           </p>
 
           <div className="space-y-3.5 text-xs">
             <div>
               <Label htmlFor="prof-name" className="text-xs flex items-center gap-1.5 mb-1 text-foreground">
                 <User className="w-3.5 h-3.5 text-primary" />
-                <span>Имя и фамилия *</span>
+                <span>First and last name *</span>
               </Label>
               <Input
                 id="prof-name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Например: Иван Иванов"
+                placeholder="For example: John Smith"
                 required
                 className="text-xs"
               />
@@ -114,13 +114,13 @@ export default function UserProfileModal() {
             <div>
               <Label htmlFor="prof-title" className="text-xs flex items-center gap-1.5 mb-1 text-foreground">
                 <Briefcase className="w-3.5 h-3.5 text-primary" />
-                <span>Целевая должность / Специализация</span>
+                <span>Target role / Specialization</span>
               </Label>
               <Input
                 id="prof-title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="Например: Senior Frontend Developer"
+                placeholder="For example: Senior Frontend Developer"
                 className="text-xs"
               />
             </div>
@@ -128,14 +128,14 @@ export default function UserProfileModal() {
             <div>
               <Label htmlFor="prof-email" className="text-xs flex items-center gap-1.5 mb-1 text-foreground">
                 <Mail className="w-3.5 h-3.5 text-primary" />
-                <span>Электронная почта *</span>
+                <span>Email *</span>
               </Label>
               <Input
                 id="prof-email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="ivan@example.com"
+                placeholder="john@example.com"
                 required
                 className="text-xs"
               />
@@ -144,13 +144,13 @@ export default function UserProfileModal() {
             <div>
               <Label htmlFor="prof-phone" className="text-xs flex items-center gap-1.5 mb-1 text-foreground">
                 <Phone className="w-3.5 h-3.5 text-primary" />
-                <span>Телефон / Мессенджер</span>
+                <span>Phone / Messenger</span>
               </Label>
               <Input
                 id="prof-phone"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="+7 (999) 000-00-00"
+                placeholder="+1 (555) 000-0000"
                 className="text-xs"
               />
             </div>
@@ -160,12 +160,12 @@ export default function UserProfileModal() {
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-foreground flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                  Резервное копирование и сохранность данных
+                  Backup and data safety
                 </span>
                 <span className="text-xs text-muted-foreground">JSON v2026</span>
               </div>
               <p className="text-xs text-muted-foreground leading-tight">
-                Все ваши резюме, вакансии и карточки хранятся локально в браузере. Выгрузите резервный файл для переноса на другое устройство:
+                All your resumes, jobs, and cards are stored locally in your browser. Download a backup file to move them to another device:
               </p>
               <div className="grid grid-cols-2 gap-2 pt-1">
                 <Button
@@ -176,7 +176,7 @@ export default function UserProfileModal() {
                   className="text-xs h-8 cursor-pointer flex items-center justify-center gap-1 border-border/80 hover:bg-primary/10"
                 >
                   <Download className="w-3.5 h-3.5 text-primary" />
-                  <span>Экспорт (Backup)</span>
+                  <span>Export (Backup)</span>
                 </Button>
 
                 <Button
@@ -187,7 +187,7 @@ export default function UserProfileModal() {
                   className="text-xs h-8 cursor-pointer flex items-center justify-center gap-1 border-border/80 hover:bg-emerald-500/10"
                 >
                   <Upload className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Импорт JSON</span>
+                  <span>Import JSON</span>
                 </Button>
 
                 <input
@@ -200,26 +200,26 @@ export default function UserProfileModal() {
               </div>
             </div>
 
-            {/* Legal Notice & Full Data Wipe (152-ФЗ РФ) */}
+            {/* Legal Notice & Full Data Wipe */}
             <div className="pt-4 border-t border-border/80 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-foreground flex items-center gap-1.5">
                   <Scale className="w-3.5 h-3.5 text-primary" />
-                  <span>Защита данных (152-ФЗ РФ)</span>
+                  <span>Data protection</span>
                 </span>
                 <div className="flex items-center gap-2 text-xs">
                   <Link href="/privacy" target="_blank" className="text-primary underline hover:text-primary/80">
-                    Политика
+                    Privacy
                   </Link>
                   <span className="text-muted-foreground">•</span>
                   <Link href="/terms" target="_blank" className="text-primary underline hover:text-primary/80">
-                    Оферта
+                    Terms
                   </Link>
                 </div>
               </div>
 
               <p className="text-xs text-muted-foreground leading-tight">
-                Архитектура Local-First: все данные хранятся только в вашем браузере. Вы можете в 1 клик удалить все записи (право на забвение по ст. 21 152-ФЗ):
+                Local-First architecture: all data is stored only in your browser. You can delete all records in one click (right to erasure):
               </p>
 
               <Button
@@ -230,7 +230,7 @@ export default function UserProfileModal() {
                 className="w-full text-xs h-8 cursor-pointer bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 flex items-center justify-center gap-1.5"
               >
                 <Trash2 className="w-3.5 h-3.5 text-rose-400" />
-                <span>🗑 Удалить все мои данные с устройства</span>
+                <span>🗑 Delete all my data from this device</span>
               </Button>
             </div>
           </div>
@@ -243,14 +243,14 @@ export default function UserProfileModal() {
               onClick={() => setIsProfileModalOpen(false)}
               className="text-xs"
             >
-              Отмена
+              Cancel
             </Button>
             <Button
               type="submit"
               size="sm"
               className="bg-primary text-primary-foreground text-xs font-semibold"
             >
-              Сохранить профиль
+              Save profile
             </Button>
           </DialogFooter>
         </form>

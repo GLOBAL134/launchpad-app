@@ -24,7 +24,7 @@ function extractContent(item: any, defaultTitle: string): { title: string; conte
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
-    const role: string = (body.role || body.targetRole || "Специалист").trim();
+    const role: string = (body.role || body.targetRole || "Professional").trim();
     const featureId: string = body.featureId || body.feature || "ats_55";
     const tone: "viral" | "case_study" | "guide" = body.tone || "viral";
     const customKey: string = (
@@ -38,30 +38,31 @@ export async function POST(req: NextRequest) {
 
     const systemPrompt = `You are an elite Chief PR Strategist, Viral Growth Marketer, and Head of Content for LaunchPad AI PRO.
 Your goal is to generate a comprehensive multi-channel marketing wave consisting of 7 distinct, ready-to-publish posts for 7 platforms.
+Respond in English.
 
 CRITICAL PLATFORM-SPECIFIC COMPLIANCE RULES:
-1. "pikabu":
+1. "pikabu" (Reddit-style community post):
    - STRICT RULE: ZERO LINKS OR URLS (any link leads to immediate moderator ban!).
-   - Format: Engaging first-person storytelling ("Как я искал работу...", "Почему сильных спецов разворачивают...").
+   - Format: Engaging first-person storytelling ("How I searched for a job...", "Why strong specialists get rejected...").
    - Mention service by plain text: "LaunchPad AI PRO".
    - Promo code: "START30" (gives 30% discount on PRO).
 
-2. "tenchat":
+2. "tenchat" (X / Threads business post):
    - Format: Business expert breakdown with structured insights and bullet points.
-   - Tone: Professional B2B thought leadership for the Zeus algorithm.
-   - STRICT RULE: Do not put direct links in text. Always include reminder: "🔗 Ссылку на интерактивный сканер резюме и разбор оставлю в первом комментарии к посту 👇".
+   - Tone: Professional B2B thought leadership.
+   - STRICT RULE: Do not put direct links in text. Always include reminder: "🔗 I'll leave the link to the interactive resume scanner and breakdown in the first comment 👇".
    - Closing: Open-ended engaging question to trigger comments.
 
 3. "linkedin":
    - Format: Viral punchy 2-line hook before "...see more".
    - Contrast bullets with ❌ (Before / Mistakes) and ✅ (After / Solutions).
-   - Comment-bait call to action: "Напишите в комментариях вашу специальность — сделаю экспресс-разбор скрытых навыков для резюме!".
-   - Relevant hashtags (#career #ats #jobsearch #резюме #карьера).
+   - Comment-bait call to action: "Comment your profession — I'll do a quick breakdown of the hidden skills in your resume!".
+   - Relevant hashtags (#career #ats #jobsearch #resume #jobhunting).
 
-4. "vc":
+4. "vc" (Medium / Substack case study):
    - Format: In-depth analytical case study with real numbers.
-   - Story: How candidate went from 50-60% to 92-95% ATS match score and received offers.
-   - Breakdown of Google X-Y-Z formula ("Accomplished [X] measured by [Y] doing [Z]").
+   - Story: How a candidate went from a 50-60% to a 92-95% ATS match score and received offers.
+   - Breakdown of the Google X-Y-Z formula ("Accomplished [X] measured by [Y] doing [Z]").
    - Actionable takeaways for candidates and employers.
 
 5. "hashnode":
@@ -78,9 +79,9 @@ CRITICAL PLATFORM-SPECIFIC COMPLIANCE RULES:
 7. "creative":
    - Part 1: Nano Banana / Midjourney / Flux prompt (photorealistic 8k octane render, cinematic lighting, futuristic holographic HUD interfaces showing ATS scores and data nodes, tailored to the target profession, --ar 16:9).
    - Part 2: 10-Second Viral Video Storyboard (for Reels / Shorts / TikTok / Google Veo):
-     • 0:00 - 0:03 (Хук): Visual + On-screen text + Voiceover
-     • 0:03 - 0:07 (Боль и решение): Visual + On-screen text + Voiceover
-     • 0:07 - 0:10 (Призыв к действию): Visual + On-screen text (START30) + Voiceover.
+     • 0:00 - 0:03 (Hook): Visual + On-screen text + Voiceover
+     • 0:03 - 0:07 (Pain & Solution): Visual + On-screen text + Voiceover
+     • 0:07 - 0:10 (Call to Action): Visual + On-screen text (START30) + Voiceover.
 
 YOU MUST OUTPUT STRICTLY A VALID JSON OBJECT MATCHING THIS SCHEMA:
 {
@@ -90,16 +91,16 @@ YOU MUST OUTPUT STRICTLY A VALID JSON OBJECT MATCHING THIS SCHEMA:
   "vc": { "title": "String", "content": "Full case study text with metrics and X-Y-Z formula" },
   "hashnode": { "title": "English title", "content": "Full technical article in English" },
   "indiehackers": { "title": "English title", "content": "Full Build in Public update in English without vercel links" },
-  "creative": { "title": "Промпт + видеосценарий", "content": "Full Midjourney prompt + 10-second vertical video storyboard" }
+  "creative": { "title": "Prompt + video storyboard", "content": "Full Midjourney prompt + 10-second vertical video storyboard" }
 }`;
 
     const userPrompt = `TARGET PROFESSION: ${role}
 FEATURE FOCUS: ${featureObj.label} (${featureObj.desc})
-TONE: ${tone === "viral" ? "Вирусный / Провокационный" : tone === "case_study" ? "Глубокий кейс с цифрами" : "Экспертный обучающий гайд"}
-PROMO CODE: START30 (скидка 30% на PRO)
+TONE: ${tone === "viral" ? "Viral / Provocative" : tone === "case_study" ? "In-depth case study with numbers" : "Expert educational guide"}
+PROMO CODE: START30 (30% off PRO)
 SERVICE NAME: LaunchPad AI PRO
 
-Сгенерируй полноценную вирусную контент-волну из 7 постов для всех 7 платформ в строгом формате JSON по правилам каждой площадки.`;
+Generate a complete viral content wave of 7 posts for all 7 platforms in strict JSON format following each platform's rules. Respond in English.`;
 
     const groq = createGroqClient(customKey);
     let generatedJson: any = null;
@@ -142,7 +143,7 @@ SERVICE NAME: LaunchPad AI PRO
     if (generatedJson) {
       const getPostData = (key: string, fallbackName: string, badge: string, rulesHint: string) => {
         const raw = generatedJson[key];
-        const extracted = extractContent(raw, `${fallbackName}: «${role}»`);
+        const extracted = extractContent(raw, `${fallbackName}: "${role}"`);
         const fallbackContent = fallbackBatch.channels[key]?.content || "";
 
         // If LLM returned empty or too short, use dynamic rich fallback
@@ -164,31 +165,31 @@ SERVICE NAME: LaunchPad AI PRO
       const channels = {
         pikabu: getPostData(
           "pikabu",
-          "Пикабу",
-          "БЕЗ ССЫЛОК • ПРОМО START30",
-          "Строго без ссылок (бан). Живой язык от 1-го лица, промокод START30 на 30% скидку."
+          "Reddit",
+          "NO LINKS • START30 PROMO",
+          "Strictly no links (ban risk). Natural first-person voice, START30 promo code for 30% off."
         ),
         tenchat: getPostData(
           "tenchat",
-          "TenChat",
-          "ССЫЛКА В 1-Й КОММЕНТ • ЗЕВС",
-          "Деловой разбор, буллеты, напоминание оставить ссылку в 1-м комментарии, вопрос в конце."
+          "X / Threads",
+          "LINK IN FIRST COMMENT • ALGORITHM",
+          "Business breakdown, bullets, reminder to leave the link in the first comment, question at the end."
         ),
         linkedin: getPostData(
           "linkedin",
           "LinkedIn",
-          "ХУК • БУЛЛЕТЫ С ✅ • БАЙТ",
-          "Хук до кнопки «еще», буллеты с ✅, байт в комментариях: «Напишите должность — разберу»."
+          "HOOK • ✅ BULLETS • COMMENT BAIT",
+          "Hook before the 'see more' button, ✅ bullets, comment bait: 'Comment your role — I'll break it down.'"
         ),
         vc: getPostData(
           "vc",
-          "VC.ru / DTF",
-          "КЕЙС 58% -> 94% • GOOGLE X-Y-Z",
-          "Оцифрованные метрики, разбор ошибок, наглядный кейс до/после и результаты воронки."
+          "Medium / Substack",
+          "CASE 58% -> 94% • GOOGLE X-Y-Z",
+          "Quantified metrics, breakdown of mistakes, clear before/after case study, and funnel results."
         ),
         hashnode: getPostData(
           "hashnode",
-          "Hashnode / Medium",
+          "Hashnode / Dev.to",
           "ENGLISH • TECHNICAL ARCHITECTURE",
           "In-depth English article on ATS heuristics, 55/15/15/15 formula, and parser architecture."
         ),
@@ -200,9 +201,9 @@ SERVICE NAME: LaunchPad AI PRO
         ),
         creative: getPostData(
           "creative",
-          "Креативы (AI Image & Video)",
+          "Creatives (AI Image & Video)",
           "NANO BANANA • VEO / REELS 10 SEC",
-          "Готовый арт-промпт для Nano Banana/Midjourney + покадровый сценарий вертикального ролика."
+          "Ready-to-use art prompt for Nano Banana/Midjourney + frame-by-frame vertical video storyboard."
         ),
       };
 
@@ -213,7 +214,7 @@ SERVICE NAME: LaunchPad AI PRO
         roleName: role,
         featureName: featureObj.label,
         tone,
-        createdAt: new Date().toLocaleDateString("ru-RU", {
+        createdAt: new Date().toLocaleDateString("en-US", {
           day: "numeric",
           month: "long",
           hour: "2-digit",
@@ -236,7 +237,7 @@ SERVICE NAME: LaunchPad AI PRO
   } catch (err: any) {
     console.error("[PR Generate API Error]:", err);
     return NextResponse.json(
-      { error: "Ошибка при генерации контент-пачки", details: err?.message },
+      { error: "Error generating the content pack", details: err?.message },
       { status: 500 }
     );
   }
