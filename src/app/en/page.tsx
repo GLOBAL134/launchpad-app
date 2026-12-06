@@ -363,6 +363,7 @@ export default function EnglishLandingPage() {
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link href="/examples" className="hover:text-foreground">Resume examples</Link>
+            <Link href="/checklist" className="hover:text-foreground">Free ATS checklist</Link>
             <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
             <Link href="/terms" className="hover:text-foreground">Terms</Link>
             <Link href="/" className="hover:text-foreground">Русская версия</Link>
