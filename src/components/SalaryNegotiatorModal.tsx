@@ -181,9 +181,9 @@ Generate 3 ironclad arguments and ready-to-use response scripts in JSON format.`
               </div>
               <div>
                 <DialogTitle className="text-base sm:text-lg font-bold text-foreground flex items-center gap-2">
-                  <span>💰 Salary negotiation (+20%)</span>
+                  <span>💰 Salary negotiation tips</span>
                   <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
-                    +20–25% Boost
+                    Tips & scripts
                   </span>
                 </DialogTitle>
                 <DialogDescription className="text-xs sm:text-sm text-muted-foreground flex flex-wrap items-center gap-x-2 mt-0.5">
@@ -244,7 +244,7 @@ Generate 3 ironclad arguments and ready-to-use response scripts in JSON format.`
 
               <div>
                 <label className="text-xs font-semibold text-emerald-400 block mb-1 flex items-center justify-between">
-                  <span>Desired amount (+20% over offer):</span>
+                  <span>Desired amount (your negotiation target):</span>
                   <span className="text-xs bg-emerald-500/20 px-1.5 py-0.5 rounded font-bold text-emerald-300">
                     Negotiation target
                   </span>
@@ -481,7 +481,7 @@ function parseSalaryResponse(
             id: a.id || idx + 1,
             title: a.title || `Argument #${idx + 1}`,
             description: a.description || "",
-            metricTag: a.metricTag || "+20% value",
+            metricTag: a.metricTag || "Value argument",
           })),
           telegramScript: parsed.telegramScript || getFallbackTelegramScript(company, position, target),
           callScript: parsed.callScript || getFallbackCallScript(company, position, target),

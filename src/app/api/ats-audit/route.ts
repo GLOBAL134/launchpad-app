@@ -186,7 +186,7 @@ function sanitizeAuditResult(raw: any, provider: string): AtsAuditResponse {
   const critique = cleanAIMarkdownArtifacts(
     typeof raw?.critique === "string" && raw.critique.trim().length > 10
       ? raw.critique.trim()
-      : `Resume scored ${totalScore} points. To improve to 90%+, we recommend proving these in your experience: ${
+      : `Resume scored ${totalScore} points. To improve your score, we recommend proving these in your experience: ${
           missingHardSkills.slice(0, 3).join(", ") || "core professional requirements"
         }.`
   );

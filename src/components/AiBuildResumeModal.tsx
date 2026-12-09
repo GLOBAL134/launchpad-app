@@ -77,7 +77,7 @@ export function AiBuildResumeModal({
         return null;
       });
 
-    const userPrompt = `Create a complete professional resume following the Harvard single-column ATS standard (90%+ score) for a real job seeker.
+    const userPrompt = `Create a complete professional resume following the Harvard single-column ATS standard (aim for a high ATS score) for a real job seeker.
     
 CANDIDATE DATA:
 - Candidate full name: STRICTLY "${activeName}" (IT IS ABSOLUTELY FORBIDDEN to invent other first or last names like Morozov, Smirnova, Ivanov!).
@@ -276,7 +276,7 @@ ${educationCity.trim()}`;
                   Resume successfully generated for "{candidateName.trim() || realCandidateName}"!
                 </span>
                 <span className="text-xs bg-emerald-500/20 px-2 py-0.5 rounded-full font-bold">
-                  ATS forecast: 90%+
+                  Draft ready to scan
                 </span>
               </div>
 

@@ -477,7 +477,7 @@ export default function TrackerPage() {
                   className="text-xs justify-center cursor-pointer col-span-2 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 font-semibold h-auto py-2 whitespace-normal text-center"
                 >
                   <DollarSign className="w-3.5 h-3.5 mr-1.5 text-emerald-400 shrink-0" />
-                  <span>💰 Salary negotiation (+15–25% on the offer with AI)</span>
+                  <span>💰 Salary negotiation tips</span>
                 </Button>
 
                 <div className="grid grid-cols-2 gap-2 col-span-2">

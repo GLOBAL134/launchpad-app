@@ -827,13 +827,13 @@ export default function ATSScannerPage() {
       ? `Excellent result! Your resume passes automated ATS filters for "${activeIndustry}".`
       : activeScore >= 65
       ? `Average score. Add proof points to your experience bullets and remove orphan skills.`
-      : `High rejection risk. Click "✨ Improve resume with AI" to raise your score to 90%+.`
+      : `High rejection risk. Click "✨ Improve resume with AI" to see AI suggestions for your gaps.`
   );
 
   const activeCritique = (!isAccountingRole && (rawCritique.includes("1C") || rawCritique.includes("Accountant")))
     ? (activeScore >= 80
         ? `Excellent result! Your resume meets the key requirements for "${activeIndustry}".`
-        : `Your resume scored ${activeScore} points. To raise the rating to 90%+, add quantified achievements using the Google X-Y-Z formula.`)
+        : `Your resume scored ${activeScore} points. To improve your rating, add quantified achievements using the Google X-Y-Z formula.`)
     : rawCritique;
 
   // Handle selecting job from Kanban tracker
@@ -1468,7 +1468,7 @@ Generate exactly 1 strong work experience bullet (with a • marker) using the X
             ) : (
               <>
                 <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                <span>✨ Improve resume with AI (up to 90%+)</span>
+                <span>✨ Improve resume with AI suggestions</span>
               </>
             )}
           </Button>
@@ -1489,7 +1489,7 @@ Generate exactly 1 strong work experience bullet (with a • marker) using the X
             variant="outline"
             onClick={() => {
               if (!isPro) {
-                setUpgradeReason("The official ATS Compliance Certificate is available on the Turbo Start and Offer Ready plans.");
+                setUpgradeReason("The shareable ATS score card is available on the Turbo Start and Offer Ready plans.");
                 setIsUpgradeModalOpen(true);
                 return;
               }
@@ -1498,7 +1498,7 @@ Generate exactly 1 strong work experience bullet (with a • marker) using the X
             className="text-xs border-border/80 hover:bg-muted/80 flex items-center justify-center gap-1.5 cursor-pointer h-8 sm:h-9"
           >
             <Award className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-            <span>Certificate</span>
+            <span>Share result</span>
           </Button>
 
           {/* Module 3: Clean Single-Column Resume Button */}
@@ -2066,7 +2066,7 @@ Generate exactly 1 strong work experience bullet (with a • marker) using the X
                       ) : (
                         <>
                           <Sparkles className="w-3.5 h-3.5" />
-                          <span>✨ Improve to 90%+ with AI</span>
+                          <span>✨ See AI suggestions for your gaps</span>
                         </>
                       )}
                     </Button>
@@ -2103,7 +2103,7 @@ Generate exactly 1 strong work experience bullet (with a • marker) using the X
                       variant="outline"
                       onClick={() => {
                         if (!isPro) {
-                          setUpgradeReason("The salary negotiation module (+20–25% to the HR offer) is available on the Offer Ready plan.");
+                          setUpgradeReason("The salary negotiation tips module is available on the Offer Ready plan.");
                           setIsUpgradeModalOpen(true);
                           return;
                         }
@@ -2112,7 +2112,7 @@ Generate exactly 1 strong work experience bullet (with a • marker) using the X
                       className="h-8 text-xs border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 font-semibold cursor-pointer flex items-center gap-1.5"
                     >
                       <DollarSign className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>💰 Salary negotiation (+20%)</span>
+                      <span>💰 Salary negotiation tips</span>
                     </Button>
                   </div>
                 </div>
@@ -2159,7 +2159,7 @@ Generate exactly 1 strong work experience bullet (with a • marker) using the X
                       variant="outline"
                       onClick={() => {
                         if (!isPro) {
-                          setUpgradeReason("The official ATS Compliance Certificate is available on the Turbo Start and Offer Ready plans.");
+                          setUpgradeReason("The shareable ATS score card is available on the Turbo Start and Offer Ready plans.");
                           setIsUpgradeModalOpen(true);
                           return;
                         }
@@ -2168,7 +2168,7 @@ Generate exactly 1 strong work experience bullet (with a • marker) using the X
                       className="h-7 text-xs border-border/80 hover:bg-muted text-emerald-400 font-medium cursor-pointer"
                     >
                       <Award className="w-3 h-3 mr-1" />
-                      ATS Certificate
+                      Share result
                     </Button>
                   </div>
 

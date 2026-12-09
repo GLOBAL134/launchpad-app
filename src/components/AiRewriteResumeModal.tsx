@@ -423,7 +423,7 @@ Rewrite the entire resume to the Harvard ATS reference standard, quantify result
         <DialogFooter className="p-3 sm:p-5 border-t border-border bg-card/60 flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-3">
           <div className="text-xs sm:text-sm text-muted-foreground flex items-center gap-1.5 self-start sm:self-auto">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-            <span>Your ATS score will instantly recalculate to 90%+</span>
+            <span>See your updated ATS score after the rewrite</span>
           </div>
 
           <div className="flex items-center gap-2 w-full sm:w-auto">
