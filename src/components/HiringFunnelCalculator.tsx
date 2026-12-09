@@ -11,7 +11,6 @@ import {
   Clock,
   Briefcase,
   Users,
-  DollarSign,
   Calculator,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -30,9 +29,8 @@ export default function HiringFunnelCalculator() {
     const normalConversion = Math.max(2, Math.round((currentScore / 100) * 4.5));
     const normalInterviews = Math.max(1, Math.round((submissions * normalConversion) / 100));
     const normalOffers = Math.max(0, Math.round(normalInterviews * 0.18));
-    const normalMonths = Math.max(3, Math.round(20 / Math.max(1, normalInterviews)));
-    const lostSalaryMonths = Math.max(1, normalMonths - 1);
-    const lostIncome = lostSalaryMonths * 12000; // $12k avg monthly tech salary
+    // Applications per month that, in this illustrative model, end without an interview.
+    const applicationsWithoutInterview = Math.max(0, submissions - normalInterviews);
 
     // 2. Illustrative scenario with LaunchPad-style tailoring + follow-ups (slider-based model, not measured results)
     const proConversion = 17;
@@ -45,8 +43,7 @@ export default function HiringFunnelCalculator() {
       normalConversion,
       normalInterviews,
       normalOffers,
-      normalMonths,
-      lostIncome,
+      applicationsWithoutInterview,
       proConversion,
       proBoosted,
       proInterviews,
@@ -158,17 +155,18 @@ export default function HiringFunnelCalculator() {
               </div>
             </div>
 
-            {/* Financial loss highlight */}
+            {/* Neutral illustration: applications that end without a reply (no monetary claims) */}
             <div className="p-4 rounded-xl border border-rose-500/30 bg-rose-500/5 space-y-1.5">
               <div className="text-xs font-bold text-rose-300 flex items-center gap-1.5">
-                <DollarSign className="w-4 h-4 text-rose-400" />
-                <span>Lost candidate income:</span>
+                <Clock className="w-4 h-4 text-rose-400" />
+                <span>Applications that never reach a human:</span>
               </div>
               <div className="text-2xl font-black text-rose-400">
-                ~${stats.lostIncome.toLocaleString("en-US")}
+                ~{stats.applicationsWithoutInterview} / month
               </div>
               <p className="text-xs text-muted-foreground leading-tight">
-                From stretching your search by an extra {stats.normalMonths - 1} months without an optimized resume and follow-ups.
+                With {submissions} applications a month in the standard-search model, the rest end without a reply.
+                Those extra months of searching are time without feedback — tailoring each application to the role is what the scan helps you fix.
               </p>
             </div>
 
