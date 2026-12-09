@@ -14,6 +14,7 @@ import {
   verifyAndActivateProKey,
 } from '../lib/monetization';
 import { Button } from '@/components/ui/button';
+import { trackCheckoutClick, withUtm } from '@/lib/utm';
 
 interface UpgradeProModalProps {
   isOpen: boolean;
@@ -108,7 +109,10 @@ export default function UpgradeProModal({
 
           <button
             type="button"
-            onClick={() => window.open(TRIBUTE_LINKS.WEB_CHECKOUT, '_blank', 'noopener,noreferrer')}
+            onClick={() => {
+              trackCheckoutClick('launchpad');
+              window.open(withUtm(TRIBUTE_LINKS.WEB_CHECKOUT), '_blank', 'noopener,noreferrer');
+            }}
             className="mt-5 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 hover:from-emerald-500 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2 cursor-pointer"
           >
             Subscribe via Tribute — $3.50 first month
