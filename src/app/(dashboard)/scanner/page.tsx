@@ -1287,7 +1287,7 @@ Rewrite the entire resume to the Harvard ATS reference standard, quantify result
   const handleQuickEmbedSkill = async (skill: string) => {
     if (embeddingSkill) return;
     if (!isPro && remainingScans <= 0) {
-      setUpgradeReason("Free attempts are used up (0/2). Upgrade to PRO to embed skills with AI.");
+      setUpgradeReason("Free scans are used up (0 left). Upgrade to PRO to embed skills with AI.");
       setIsUpgradeModalOpen(true);
       return;
     }
@@ -1622,7 +1622,7 @@ Generate exactly 1 strong work experience bullet (with a • marker) using the X
                     size="sm"
                     onClick={() => {
                       if (!isPro && remainingScans <= 0) {
-                        setUpgradeReason("Free attempts are used up (0/2). Upgrade to PRO to build a resume with AI!");
+                        setUpgradeReason("Free scans are used up (0 left). Upgrade to PRO to build a resume with AI!");
                         setIsUpgradeModalOpen(true);
                         return;
                       }

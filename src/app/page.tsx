@@ -124,7 +124,7 @@ export default function LandingPage() {
     },
     {
       q: "Can I use LaunchPad fully for free?",
-      a: "Yes! The Starter plan is free forever. You get access to the application Kanban board, up to 15 active roles in your pipeline, plus 2 free ATS resume scans and cover letter generations. That is enough to experience the full power of the service.",
+      a: "Yes! The Starter plan is free forever. You get access to the application Kanban board, up to 15 active roles in your pipeline, plus 2 free ATS resume scans, cover letter generations, and 1 trial AI improvement. That is enough to experience the full power of the service.",
     },
     {
       q: "Is the service suitable for international job searches (FAANG, remote, relocation)?",
@@ -475,6 +475,9 @@ export default function LandingPage() {
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" /> 2 free AI ATS resume scans
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400" /> 1 trial AI improvement (rewrite)
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" /> Cover letter generator

@@ -85,7 +85,7 @@ const jsonLdSoftware = {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD",
-    "description": "Free starter plan with 2 scans and a Kanban tracker. PRO: $3.50 first month, then $5/mo."
+    "description": "Free starter plan with 2 scans, 1 trial AI improvement and a Kanban tracker. PRO: $3.50 first month, then $5/mo."
   }
 };
 

@@ -78,7 +78,7 @@ const faqs = [
   },
   {
     q: "Can I try it before paying?",
-    a: "Yes. The Starter plan is free forever and includes 2 ATS scans, the cover-letter generator and the application tracker. A sample scan is also available in demo mode without registration — no signup needed for the sample, and no card required to start.",
+    a: "Yes. The Starter plan is free forever and includes 2 ATS scans, 1 trial AI improvement, the cover-letter generator and the application tracker. A sample scan is also available in demo mode without registration — no signup needed for the sample, and no card required to start.",
   },
   {
     q: "Is my resume data safe?",
@@ -258,6 +258,7 @@ export default function EnglishLandingPage() {
                 <ul className="mt-6 space-y-3 text-sm">
                   {[
                     "2 ATS resume scans",
+                    "1 trial AI improvement (rewrite)",
                     "Cover-letter generator",
                     "Application tracker",
                     "Up to 15 active applications",

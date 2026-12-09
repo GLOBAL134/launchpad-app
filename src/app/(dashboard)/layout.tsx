@@ -253,18 +253,18 @@ export default function DashboardLayout({
                   <Sparkles className="w-3.5 h-3.5" /> Free Plan
                 </span>
                 <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-bold ${
-                  remainingRewrites > 0
+                  remainingScans > 0
                     ? "bg-indigo-500/20 text-indigo-300"
                     : "bg-rose-500/20 text-rose-300"
                 }`}>
-                  {remainingRewrites > 0 ? `${remainingRewrites} credit` : "0 credits"}
+                  {`${remainingScans} free scan${remainingScans === 1 ? "" : "s"}`}
                 </span>
-                <span className="text-xs text-indigo-300/80 font-mono">1 improvement</span>
+                <span className="text-xs text-indigo-300/80 font-mono">{`${remainingRewrites} AI rewrite${remainingRewrites === 1 ? "" : "s"}`}</span>
               </div>
               <p className="text-xs text-muted-foreground leading-tight">
                 {remainingRewrites > 0
-                  ? "Basic ATS scanner, job X-ray, and 1 trial AI improvement."
-                  : "Trial AI improvement used. Upgrade to Pro for unlimited tailoring."}
+                  ? "Basic ATS scanner with 2 free scans, job X-ray, and 1 trial AI improvement."
+                  : "Trial AI improvement used. Upgrade to Pro for unlimited scans and tailoring."}
               </p>
               <Button
                 size="sm"
