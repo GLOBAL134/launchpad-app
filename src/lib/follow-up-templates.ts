@@ -23,8 +23,8 @@ export const FOLLOW_UP_SCENARIOS: FollowUpScenario[] = [
     id: "sc-1-classic",
     titleRu: "Scenario 1. Classic 5-7 Days Follow-Up",
     titleEn: "Scenario 1. Classic 5-7 Days Follow-Up",
-    badgeRu: "+34% interview chance",
-    badgeEn: "+34% interview chance",
+    badgeRu: "Timely follow-up reminder",
+    badgeEn: "Timely follow-up reminder",
     subjectRu: "Application status check: {Position} at {Company}",
     subjectEn: "Application status check: {Position} at {Company}",
     templateRu: `Dear {Company} Hiring Team,
@@ -268,7 +268,7 @@ DTSTAMP:${nowStr}
 DTSTART:${startStr}
 DTEND:${endStr}
 SUMMARY:Follow-up: ${job.company} (${job.position})
-DESCRIPTION:Time to send a polite follow-up to the recruiter at ${job.company}. A reminder on day 5-7 increases your interview chances by 34%.\\nTemplates: https://launchpad-app-ashy.vercel.app/follow-ups
+DESCRIPTION:Time to send a polite follow-up to the recruiter at ${job.company}. A polite reminder on day 5-7 puts your application back at the top of the inbox.\\nTemplates: https://launchpad-app-ashy.vercel.app/follow-ups
 LOCATION:Online / Email
 STATUS:CONFIRMED
 BEGIN:VALARM

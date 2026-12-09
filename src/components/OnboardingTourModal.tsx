@@ -78,11 +78,11 @@ export default function OnboardingTourModal() {
       badgeColor: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
       title: "Welcome to LaunchPad AI PRO",
       subtitle:
-        "A personal job seeker command center built to beat ATS resume filters and multiply your interview invitations.",
+        "A personal job seeker command center built to beat ATS resume filters — see what an ATS actually reads, then fix it.",
       icon: <Sparkles className="w-6 h-6 text-indigo-400" />,
       highlights: [
         {
-          title: "Why do bots reject 75% of resumes?",
+          title: "Why resumes get filtered out unseen",
           desc: "ATS platforms (Workday, Taleo, Greenhouse) scan text for key hard skills and reject two-column layouts before a recruiter ever sees them.",
           icon: <ShieldCheck className="w-4 h-4 text-rose-400" />,
         },
@@ -102,7 +102,7 @@ export default function OnboardingTourModal() {
       id: 1,
       badge: "Step 2 of 4 • Resume Scanner",
       badgeColor: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30",
-      title: "AI ATS Scanner and Improvements up to 90%+",
+      title: "AI ATS Scanner and Improvements",
       subtitle:
         "Audit any resume against any job in real time, with automatic injection of missing skills using the Google X-Y-Z formula.",
       icon: <ScanSearch className="w-6 h-6 text-cyan-400" />,
@@ -115,7 +115,7 @@ export default function OnboardingTourModal() {
           icon: <CheckCircle2 className="w-4 h-4 text-cyan-400" />,
         },
         {
-          title: "Improve Resume with AI (up to 90%+)",
+          title: "Improve Resume with AI",
           desc: "The AI rewrites experience bullets, removes orphan skills, and weaves in job requirements while keeping your full name.",
           icon: <Flame className="w-4 h-4 text-amber-400" />,
         },

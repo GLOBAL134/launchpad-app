@@ -1170,7 +1170,7 @@ export default function ATSScannerPage() {
     }, 700);
   };
 
-  // Real ATS Auto-Rewrite (92-98% Score Boost)
+  // Real ATS Auto-Rewrite
   const handleAiAutoRewrite = async () => {
     if (isRewriting) return;
     if (!isPro && remainingRewrites <= 0) {
@@ -1206,7 +1206,7 @@ export default function ATSScannerPage() {
           candidateEmail: userProfile.email,
           candidatePhone: userProfile.phone,
           systemPrompt: `You are an elite executive career strategist and ATS optimization engine.
-Rewrite the candidate's resume for the target job description to achieve a 92-98% ATS match score.
+Rewrite the candidate's resume for the target job description to maximize the ATS match score.
 STRICT RULES:
 1. Plain human English text only. Never use Markdown asterisks (**), hashtags (#), or code fences.
 2. Structure in clean Harvard ATS single-column layout:
@@ -1269,8 +1269,8 @@ Rewrite the entire resume to the Harvard ATS reference standard, quantify result
         }
         const personalized = injectUserProfileIntoResume(rewritten, userProfile);
         setResumeText(personalized);
-        setAuditResult(null); // Reset auditResult so deterministic simulator with 92-98% immediately takes over!
-        showToast("🎉 Resume successfully improved by AI to 92–98%!");
+        setAuditResult(null); // Reset auditResult so the deterministic simulator immediately takes over!
+        showToast("🎉 Resume improved by AI — see your new score!");
         setTimeout(() => setViralBonusOpen(true), 800);
       } else {
         showToast("Failed to improve the resume");

@@ -132,7 +132,7 @@ export default function PrivacyPage() {
           <ul className="list-disc pl-5 space-y-1 text-foreground/90">
             <li>Maintaining the candidate's authorization session;</li>
             <li>Storing job cards in the Kanban pipeline;</li>
-            <li>Recording the status of the START30 promo code and the Pro plan;</li>
+            <li>Recording the status of the Pro plan;</li>
             <li>Saving letter drafts and the current resume to prevent data loss when the page reloads.</li>
           </ul>
           <p>

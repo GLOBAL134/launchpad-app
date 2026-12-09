@@ -123,7 +123,7 @@ export default function TermsPage() {
             4.2. The LaunchPad AI PRO plan provides unlimited access to the ATS scanner, automatic resume regeneration using the Google X-Y-Z formula, and the cover letter generator.
           </p>
           <p>
-            4.3. Plan activation may use promo codes (including the promotional code <code>START30</code> for a 30% discount), license keys, or integrated payment gateways.
+            4.3. Plan activation may use license keys or integrated payment gateways. PRO is offered at $3.50 for the first month, then $5/month; applicable taxes may be added at checkout.
           </p>
         </section>
 

@@ -124,7 +124,7 @@ export default function UpgradeProModal({
             }}
             className="mt-5 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 hover:from-emerald-500 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2 cursor-pointer"
           >
-            Subscribe via Tribute — $3.50 first month
+            Subscribe via Tribute — $3.50 first month, then $5/mo
             <ArrowRight className="w-4 h-4" />
           </button>
           <p className="mt-2 text-center text-[11px] text-slate-500">

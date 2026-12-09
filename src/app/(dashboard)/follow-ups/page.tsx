@@ -307,7 +307,7 @@ ${candidateContact}`;
             <span>Reminder Center (Follow-Up)</span>
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-            Polite reminders to recruiters on days 5–7 boost interview conversion by ~34%.
+            Polite reminders to recruiters on days 5–7 put your application back at the top of the inbox.
           </p>
         </div>
 
@@ -368,7 +368,7 @@ ${candidateContact}`;
                   </Badge>
                 </div>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Recruiters receive hundreds of applications. A polite follow-up on day 5-7 bumps your application to the top of their inbox and raises your interview chances by ~34%.
+                  Recruiters receive hundreds of applications. A polite follow-up on day 5-7 bumps your application back to the top of their inbox.
                 </p>
               </div>
             </div>
@@ -441,8 +441,8 @@ ${candidateContact}`;
               📈
             </div>
             <div>
-              <div className="text-xs text-muted-foreground font-medium">Conversion Lift</div>
-              <div className="text-base font-bold text-emerald-400">+34% chance of an interview</div>
+              <div className="text-xs text-muted-foreground font-medium">Why it works</div>
+              <div className="text-base font-bold text-emerald-400">Back to the top of the inbox</div>
             </div>
           </CardContent>
         </Card>

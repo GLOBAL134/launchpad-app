@@ -111,7 +111,7 @@ export default function LandingPage() {
 
   const faqs = [
     {
-      q: "What is an ATS, and why do robots reject 75% of resumes?",
+      q: "What is an ATS, and why do resumes get filtered out before a human reads them?",
       a: "An ATS (Applicant Tracking System) is automated software (Workday, Taleo, Greenhouse, Lever, iCIMS, and others) that parses and filters candidate resumes before a human sees them. If the resume text is missing exact keywords from the job description or uses incompatible formatting (tables, graphics, multi-column blocks), the candidate automatically receives a low match score and is filtered out.",
     },
     {
@@ -141,7 +141,7 @@ export default function LandingPage() {
         </div>
       )}
 
-      {/* Product Hunt Launch Banner with START30 promo */}
+      {/* Product Hunt Launch Banner */}
       <ProductHuntBanner onOpenUpgrade={handleOpenUpgrade} onToast={showToast} />
 
       {/* Top Navbar */}
@@ -176,7 +176,7 @@ export default function LandingPage() {
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 hover:text-white transition whitespace-nowrap"
             >
               <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-              <span>Resume examples (95%)</span>
+              <span>Resume examples</span>
             </Link>
             <a href="#features" className="hover:text-foreground transition-colors whitespace-nowrap">
               Features
@@ -270,11 +270,11 @@ export default function LandingPage() {
           </div>
 
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight max-w-4xl mx-auto leading-[1.15]">
-            Beat ATS robot filters and get{" "}
+            See what an ATS{" "}
             <span className="bg-gradient-to-r from-primary via-indigo-400 to-sky-400 bg-clip-text text-transparent">
-              3x more
+              actually reads
             </span>{" "}
-            interview invitations
+            in your resume
           </h1>
 
           <p className="mt-6 text-base sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
@@ -306,7 +306,7 @@ export default function LandingPage() {
           <div className="mt-12 flex flex-wrap items-center justify-center gap-6 sm:gap-12 text-xs text-muted-foreground">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              <span>Free scans to get started</span>
+              <span>Free sample scan included — no signup needed</span>
             </div>
             <div className="flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
@@ -327,7 +327,7 @@ export default function LandingPage() {
                   <span>Try the ATS scanner demo for your field (1 click):</span>
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  No signup • Instant 55/15/15/15 scoring
+                  Free sample scan • No signup • Instant 55/15/15/15 scoring
                 </span>
               </div>
 
@@ -366,7 +366,7 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-              Why do robots reject 75% of resumes before a recruiter ever sees them?
+              Why do resumes get filtered out before a recruiter ever sees them?
             </h2>
             <p className="mt-4 text-muted-foreground text-sm sm:text-base">
               Modern companies use automated screening systems (ATS) that ruthlessly filter out excellent candidates.
@@ -380,7 +380,7 @@ export default function LandingPage() {
               </div>
               <h3 className="text-lg font-bold">Missing exact keywords</h3>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                If your resume lacks the specific terms from the job description, the algorithm scores it 40% and sends it to the archive.
+                If your resume lacks the specific terms from the job description, the algorithm scores it low and sends it to the archive.
               </p>
             </div>
 
@@ -524,7 +524,7 @@ export default function LandingPage() {
                 onClick={handleOpenUpgrade}
                 className="mt-8 w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shadow-md shadow-indigo-600/25 cursor-pointer"
               >
-                {isPro ? "✨ PRO already active" : "💎 Start PRO — $3.50"}
+                {isPro ? "✨ PRO already active" : "💎 Start PRO — $3.50 first month, then $5/mo"}
               </Button>
               {!isPro && (
                 <a href="#activate" className="mt-3 block text-center text-xs text-indigo-400 underline-offset-2 hover:underline">
@@ -612,7 +612,7 @@ export default function LandingPage() {
             <Link href="/terms" className="text-xs text-muted-foreground hover:text-primary transition-colors underline">
               Terms of Service
             </Link>
-            <Link href="/examples" className="text-primary hover:underline font-semibold">95% ATS Examples</Link>
+            <Link href="/examples" className="text-primary hover:underline font-semibold">ATS Resume Examples</Link>
             <Link href="/dashboard" className="hover:text-foreground transition-colors">Dashboard</Link>
             <Link href="/scanner" className="hover:text-foreground transition-colors">ATS Scanner</Link>
             <Link href="/cover-letter" className="hover:text-foreground transition-colors">Cover Letter Generator</Link>

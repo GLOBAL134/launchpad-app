@@ -50,7 +50,7 @@ export default function ProductHuntBanner({
             className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-primary text-white font-bold text-xs sm:text-sm shadow hover:opacity-90 transition cursor-pointer shrink-0"
           >
             <Sparkles className="w-3 h-3 shrink-0" />
-            <span>Start PRO — $3.50</span>
+            <span>Start PRO — $3.50 first month</span>
           </button>
 
           <button

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "LaunchPad AI PRO — Pass ATS robot filters at 95%+";
+export const alt = "LaunchPad AI PRO — See what an ATS actually reads";
 export const size = {
   width: 1200,
   height: 630,
@@ -93,7 +93,7 @@ export default function Image() {
               fontWeight: 700,
             }}
           >
-            ⚡ 94%+ ATS MATCH RATE
+            ⚡ Free sample scan included
           </div>
         </div>
 
@@ -111,11 +111,11 @@ export default function Image() {
               maxWidth: "1050px",
             }}
           >
-            <span>Beat ATS robot filters and get </span>
+            <span>See what an ATS </span>
             <span style={{ color: "#38bdf8", marginLeft: "12px", marginRight: "12px" }}>
-              3x more
+              actually reads
             </span>
-            <span>offers</span>
+            <span>in your resume</span>
           </div>
 
           <div style={{ display: "flex", fontSize: "20px", color: "#94a3b8", lineHeight: 1.5, maxWidth: "980px" }}>

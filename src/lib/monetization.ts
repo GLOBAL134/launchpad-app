@@ -16,76 +16,10 @@ export const VALID_PRO_KEYS = [
   'ADMIN777',        // Owner's private key
 ];
 
-// Discount promo codes from Reels/TikTok (they do not unlock free PRO; they lead to a discounted checkout)
-export const DISCOUNT_PROMO_CODES: Record<
-  string,
-  {
-    code: string;
-    discountPercent: number;
-    message: string;
-    checkoutUrl: string;
-  }
-> = {
-  START30: {
-    code: 'START30',
-    discountPercent: 30,
-    message:
-      '🎉 Promo applied. Redirecting to the PRO subscription checkout...',
-    checkoutUrl: 'https://web.tribute.tg/s/1f9t',
-  },
-};
-
 export const FREE_SCAN_LIMIT = 2;
 export const FREE_AI_REWRITE_LIMIT = 1;
 
-export interface PlanOption {
-  id: 'turbo_24h' | 'offer_pro_30d';
-  name: string;
-  tagline: string;
-  badge?: string;
-  priceRub: number;
-  oldPriceRub: number;
-  periodLabel: string;
-  features: string[];
-  recommended?: boolean;
-}
-
-export const MONETIZATION_PLANS: PlanOption[] = [
-  {
-    id: 'turbo_24h',
-    name: 'Turbo Start (24 Hours)',
-    tagline: 'One-time payment, no subscriptions or auto-renewals',
-    priceRub: 290,
-    oldPriceRub: 490,
-    periodLabel: '24-hour access',
-    features: [
-      'Unlimited Word (.docx) resume downloads',
-      'Print and save as a Harvard-style PDF',
-      '15 AI adaptations of your experience for target roles',
-      'Cover letter generator',
-      'ATS audit completion certificate',
-    ],
-  },
-  {
-    id: 'offer_pro_30d',
-    name: 'Offer-Ready (30-Day PRO)',
-    tagline: 'Best seller — the full toolkit to land an offer fast',
-    badge: '🔥 Best seller',
-    priceRub: 490,
-    oldPriceRub: 990,
-    periodLabel: '30 days of full unlimited access',
-    recommended: true,
-    features: [
-      'Full UNLIMITED access to every scanner and AI feature',
-      '🎯 AI interview cheat sheet (3 tough questions + STAR answers)',
-      '💰 Salary negotiation script (+20–25% to the offer for HR)',
-      '🚩 Viral Job X-Ray with a breakdown of the boss’s real pain points',
-      'One-click Word (.docx) and PDF downloads',
-      'Kanban application tracker + Follow-Up reminder center',
-    ],
-  },
-];
-
+// PRO pricing (single public formula, also shown in UI): $3.50 first month, then $5/mo via Tribute.
 const STORAGE_PRO_FLAG = 'launchpad_pro_active_v1';
 const STORAGE_SCAN_COUNT = 'launchpad_free_scans_used_v1';
 const STORAGE_BONUS_SCANS = 'launchpad_bonus_scans_v1';
@@ -246,25 +180,6 @@ export async function activateProWithCode(inputCode: string): Promise<AccessCode
       message: 'Could not reach the activation server. Check your connection and try again.',
     };
   }
-}
-
-export function checkDiscountPromoCode(inputCode: string): {
-  valid: boolean;
-  message?: string;
-  checkoutUrl?: string;
-  code?: string;
-} {
-  const normalized = inputCode.trim().toUpperCase();
-  const found = DISCOUNT_PROMO_CODES[normalized];
-  if (found) {
-    return {
-      valid: true,
-      message: found.message,
-      checkoutUrl: found.checkoutUrl,
-      code: found.code,
-    };
-  }
-  return { valid: false };
 }
 
 // Removes all “neural asterisks” (**text**, ###, `code`) from AI responses and cover letters

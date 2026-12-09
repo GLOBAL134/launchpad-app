@@ -15,9 +15,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "LaunchPad AI — Beat the ATS and get more interviews",
+  title: "LaunchPad AI — See what an ATS actually reads",
   description:
-    "AI ATS resume scanner, cover-letter studio and job tracker for US/EU job seekers. Scan your resume free, fix what robots reject, and track every application.",
+    "AI ATS resume scanner, cover-letter studio and job tracker for US/EU job seekers. Run a free sample scan, see what an ATS actually reads in your resume, and track every application.",
   alternates: {
     canonical: "/en",
     languages: { en: "/en", ru: "/" },
@@ -78,7 +78,7 @@ const faqs = [
   },
   {
     q: "Can I try it before paying?",
-    a: "Yes. The Starter plan is free forever and includes 2 ATS scans, the cover-letter generator and the application tracker. No card required to start.",
+    a: "Yes. The Starter plan is free forever and includes 2 ATS scans, the cover-letter generator and the application tracker. A sample scan is also available in demo mode without registration — no signup needed for the sample, and no card required to start.",
   },
   {
     q: "Is my resume data safe?",
@@ -121,7 +121,7 @@ export default function EnglishLandingPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500 px-3.5 py-2 text-xs font-semibold text-white shadow-lg shadow-indigo-500/20 transition hover:bg-indigo-400 sm:text-sm"
             >
-              Get PRO — $3.50
+              Get PRO — $3.50 first month
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
           </div>
@@ -165,14 +165,14 @@ export default function EnglishLandingPage() {
                 </a>
               </div>
               <p className="mt-4 text-xs text-muted-foreground">
-                2 free scans · No card required · Cancel anytime
+                Free sample scan included · No signup needed · No card required
               </p>
             </div>
 
             <div className="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-3 text-center sm:grid-cols-4">
               {[
                 ["55/15/15/15", "ATS scoring standard"],
-                ["95%", "ATS resume examples"],
+                ["Before/after", "ATS resume examples"],
                 ["EN + RU", "Resume languages"],
                 ["3-in-1", "Scanner, letters, tracker"],
               ].map(([value, label]) => (
@@ -303,7 +303,7 @@ export default function EnglishLandingPage() {
                   rel="noopener noreferrer"
                   className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-500 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-400"
                 >
-                  Get PRO — $3.50 first month <ArrowRight className="h-4 w-4" />
+                  Get PRO — $3.50 first month, then $5/mo <ArrowRight className="h-4 w-4" />
                 </a>
                 <p className="mt-3 text-center text-[11px] text-muted-foreground">
                   Secure subscription via Tribute. Taxes may apply.

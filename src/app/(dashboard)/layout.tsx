@@ -86,7 +86,7 @@ export default function DashboardLayout({
       badgeColor: activeFollowUpsCount > 0 ? "bg-amber-500/20 text-amber-400" : "bg-muted text-muted-foreground",
     },
     { href: "/analytics", label: "Pipeline Analytics", icon: BarChart3 },
-    { href: "/examples", label: "Resume Examples (95%)", icon: Sparkles },
+    { href: "/examples", label: "Resume Examples", icon: Sparkles },
   ];
 
   const getPageTitle = () => {
@@ -272,9 +272,9 @@ export default function DashboardLayout({
                   setUpgradeReason("Choose a plan for unlimited resume tailoring and land your offer.");
                   setIsUpgradeModalOpen(true);
                 }}
-                className="w-full h-7 text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-semibold cursor-pointer"
+                className="w-full h-auto py-1.5 leading-tight text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-semibold cursor-pointer"
               >
-                💎 Upgrade to Pro (from $9)
+                💎 Upgrade to PRO — $3.50 first month, then $5/mo
               </Button>
             </div>
           )}
@@ -475,10 +475,10 @@ export default function DashboardLayout({
                   setUpgradeReason("Choose a plan for unlimited resume tailoring and land your offer.");
                   setIsUpgradeModalOpen(true);
                 }}
-                className="inline-flex items-center gap-1 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/10 text-indigo-300 hover:text-white hover:bg-indigo-500/20 text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg border border-indigo-500/40 bg-indigo-500/10 text-indigo-300 hover:text-white hover:bg-indigo-500/20 text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer shrink-0"
               >
                 <Sparkles className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-                <span className="hidden sm:inline">💎 Upgrade to PRO (from $9)</span>
+                <span className="hidden sm:inline">💎 Upgrade to PRO — $3.50 first month, then $5/mo</span>
                 <span className="sm:hidden">💎 PRO</span>
               </button>
             )}
@@ -552,15 +552,15 @@ export default function DashboardLayout({
               </div>
             )}
 
-            {/* Promo Announcement Banner */}
+            {/* PRO price banner */}
             {!isPro && (
               <div className="p-3 sm:px-4 rounded-xl bg-gradient-to-r from-primary/15 via-primary/10 to-card border border-primary/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs shadow-sm">
                 <div className="flex items-center gap-2 text-left">
                   <span className="px-1.5 py-0.5 rounded bg-primary text-primary-foreground font-black text-xs tracking-wide uppercase shrink-0">
-                    Promo
+                    PRO
                   </span>
                   <span className="text-foreground text-xs sm:text-sm">
-                    <strong>30% off</strong> full PRO access with promo code <code className="bg-background/80 px-1.5 py-0.5 rounded font-mono font-bold text-primary border border-primary/20">START30</code>
+                    <strong>$3.50 first month</strong>, then $5/mo · cancel anytime
                   </span>
                 </div>
                 <Button
@@ -568,7 +568,7 @@ export default function DashboardLayout({
                   onClick={() => setIsUpgradeModalOpen(true)}
                   className="w-full sm:w-auto h-7 text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-semibold shrink-0 cursor-pointer"
                 >
-                  Activate Discount
+                  Get PRO
                 </Button>
               </div>
             )}

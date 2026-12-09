@@ -155,7 +155,7 @@ export default function ExampleDetailClient({ example }: Props) {
               </div>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              75% of resumes with this structure are dropped by corporate ATS before human review.
+              Resumes with this structure are often filtered out by corporate ATS systems before human review.
             </p>
 
             <div className="space-y-2 pt-2 border-t border-rose-500/20">
@@ -183,7 +183,7 @@ export default function ExampleDetailClient({ example }: Props) {
               </div>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Guaranteed ATS bypass placing the candidate into the top 3% pool in modern ATS engines.
+              Structured for clean ATS parsing and easier human review.
             </p>
 
             <div className="space-y-2 pt-2 border-t border-emerald-500/20">

@@ -42,7 +42,6 @@ const PLANS: Record<string, PlanConfig> = {
 };
 
 const PROMO_CODES: Record<string, number> = {
-  START30: 0.3,
   RADAR20: 0.2,
   LAUNCH30: 0.3,
   OFFER50: 0.5,

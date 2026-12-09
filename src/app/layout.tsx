@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://launchpad-app-ashy.vercel.app"),
   title: "LaunchPad — AI Job Search Command Center and ATS Scanner",
   description:
-    "Beat ATS filters, get 3x more interview invitations, generate cover letters, and manage every application from one command center.",
+    "See what an ATS actually reads in your resume. Run a free sample scan, generate cover letters, and manage every application from one command center.",
   keywords: [
     "job search",
     "ATS scanner",
@@ -46,28 +46,19 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "LaunchPad AI" }],
   openGraph: {
-    title: "LaunchPad — AI Job Search System and ATS Filter Bypass",
+    title: "LaunchPad — See what an ATS actually reads",
     description:
-      "Learn why ATS robots reject 75% of resumes. Check your resume online for free and get 3x more interviews!",
+      "See what an ATS actually reads in your resume. Run a free sample scan — sample scan included, no signup needed for the sample.",
     url: "https://launchpad-app-ashy.vercel.app",
     siteName: "LaunchPad AI",
     locale: "en_US",
     type: "website",
-    images: [
-      {
-        url: "/price-list.png",
-        width: 1200,
-        height: 630,
-        alt: "LaunchPad AI Job Search Command Center",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "LaunchPad — AI Job Search Command Center",
     description:
-      "Run a free AI ATS resume scan and stop losing opportunities in algorithmic black holes.",
-    images: ["/price-list.png"],
+      "Run a free sample ATS resume scan and see what an ATS actually reads.",
   },
   icons: {
     icon: [
@@ -94,12 +85,7 @@ const jsonLdSoftware = {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD",
-    "description": "Free starter plan with 2 scans and a Kanban tracker"
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "1240"
+    "description": "Free starter plan with 2 scans and a Kanban tracker. PRO: $3.50 first month, then $5/mo."
   }
 };
 
@@ -109,7 +95,7 @@ const jsonLdFaq = {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "What is an ATS, and why do robots reject 75% of resumes?",
+      "name": "What is an ATS, and why do resumes get filtered out before a human reads them?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "An ATS (Applicant Tracking System) is automated software (Workday, Taleo, Greenhouse, Lever, iCIMS, and others) that parses and filters candidate resumes before a human sees them. If the resume text is missing exact keywords from the job description or uses incompatible formatting, the candidate automatically receives a low match score and is filtered out."
@@ -125,10 +111,10 @@ const jsonLdFaq = {
     },
     {
       "@type": "Question",
-      "name": "How do I activate the 30% discount with promo code START30?",
+      "name": "How much does PRO cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "In the PRO activation window, enter promo code START30 to get an instant 30% discount on unlimited access to the ATS scanner and every tool."
+        "text": "PRO is $3.50 for the first month, then $5/month, cancel anytime via Tribute. Applicable taxes may be added at checkout. After paying, enter your access code from the pinned post of the private LaunchPad Telegram channel or your Tribute receipt email to unlock PRO instantly."
       }
     }
   ]

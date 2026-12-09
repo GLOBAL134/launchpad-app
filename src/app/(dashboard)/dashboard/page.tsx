@@ -268,7 +268,7 @@ export default function DashboardOverviewPage() {
                   <span>Action Needed: Follow-Up Queue ({pendingFollowUps.length})</span>
                 </CardTitle>
                 <CardDescription className="text-xs">
-                  Recruiters receive hundreds of emails. A polite reminder boosts your response chance by ~34%.
+                  Recruiters receive hundreds of emails. A polite reminder puts your application back in front of them.
                 </CardDescription>
               </div>
               <Link href="/follow-ups">

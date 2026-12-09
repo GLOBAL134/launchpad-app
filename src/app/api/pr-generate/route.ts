@@ -45,7 +45,7 @@ CRITICAL PLATFORM-SPECIFIC COMPLIANCE RULES:
    - STRICT RULE: ZERO LINKS OR URLS (any link leads to immediate moderator ban!).
    - Format: Engaging first-person storytelling ("How I searched for a job...", "Why strong specialists get rejected...").
    - Mention service by plain text: "LaunchPad AI PRO".
-   - Promo code: "START30" (gives 30% discount on PRO).
+   - PRO price: $3.50 first month, then $5/mo via Tribute (no promo codes).
 
 2. "tenchat" (X / Threads business post):
    - Format: Business expert breakdown with structured insights and bullet points.
@@ -81,7 +81,7 @@ CRITICAL PLATFORM-SPECIFIC COMPLIANCE RULES:
    - Part 2: 10-Second Viral Video Storyboard (for Reels / Shorts / TikTok / Google Veo):
      • 0:00 - 0:03 (Hook): Visual + On-screen text + Voiceover
      • 0:03 - 0:07 (Pain & Solution): Visual + On-screen text + Voiceover
-     • 0:07 - 0:10 (Call to Action): Visual + On-screen text (START30) + Voiceover.
+     • 0:07 - 0:10 (Call to Action): Visual + On-screen text ($3.50 first month, then $5/mo) + Voiceover.
 
 YOU MUST OUTPUT STRICTLY A VALID JSON OBJECT MATCHING THIS SCHEMA:
 {
@@ -97,7 +97,7 @@ YOU MUST OUTPUT STRICTLY A VALID JSON OBJECT MATCHING THIS SCHEMA:
     const userPrompt = `TARGET PROFESSION: ${role}
 FEATURE FOCUS: ${featureObj.label} (${featureObj.desc})
 TONE: ${tone === "viral" ? "Viral / Provocative" : tone === "case_study" ? "In-depth case study with numbers" : "Expert educational guide"}
-PROMO CODE: START30 (30% off PRO)
+PRO PRICE: $3.50 first month, then $5/mo via Tribute
 SERVICE NAME: LaunchPad AI PRO
 
 Generate a complete viral content wave of 7 posts for all 7 platforms in strict JSON format following each platform's rules. Respond in English.`;
@@ -166,8 +166,8 @@ Generate a complete viral content wave of 7 posts for all 7 platforms in strict 
         pikabu: getPostData(
           "pikabu",
           "Reddit",
-          "NO LINKS • START30 PROMO",
-          "Strictly no links (ban risk). Natural first-person voice, START30 promo code for 30% off."
+          "NO LINKS • $3.50 FIRST MONTH",
+          "Strictly no links (ban risk). Natural first-person voice, mention PRO at $3.50 first month, then $5/mo."
         ),
         tenchat: getPostData(
           "tenchat",

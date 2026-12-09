@@ -34,7 +34,7 @@ export default function HiringFunnelCalculator() {
     const lostSalaryMonths = Math.max(1, normalMonths - 1);
     const lostIncome = lostSalaryMonths * 12000; // $12k avg monthly tech salary
 
-    // 2. LaunchPad AI PRO search calculations (17% base + 34% follow-up boost = 22.8%)
+    // 2. Illustrative scenario with LaunchPad-style tailoring + follow-ups (slider-based model, not measured results)
     const proConversion = 17;
     const proBoosted = Math.round(proConversion * 1.34); // ~23%
     const proInterviews = Math.max(2, Math.round((submissions * proBoosted) / 100));
@@ -78,15 +78,14 @@ export default function HiringFunnelCalculator() {
             <span>Interactive loss calculator</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-            Calculate your{" "}
+            Model your{" "}
             <span className="bg-gradient-to-r from-rose-400 via-amber-400 to-emerald-400 bg-clip-text text-transparent">
-              lost offers
-            </span>{" "}
-            and time
+              job-search pipeline
+            </span>
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-            ATS bots screen out up to 75% of resumes without a human ever seeing them, and missing follow-ups cut conversion by 34%.
-            Find out how many interviews and how much salary you are losing right now.
+            Many resumes are filtered before a human reads them because of missing keywords or formatting the parser cannot read.
+            Move the sliders to model your own search — see what an ATS actually reads, then fix the gaps.
           </p>
         </div>
 
@@ -173,25 +172,15 @@ export default function HiringFunnelCalculator() {
               </p>
             </div>
 
-            {/* Channel Yield Matrix */}
+            {/* Practical tip (no invented channel statistics) */}
             <div className="space-y-2 pt-2 border-t border-border">
               <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground block">
-                Recruiter callback rate by channel:
+                What actually moves the needle:
               </span>
-              <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                <div className="p-2.5 rounded-lg bg-background border border-border/80">
-                  <div className="text-xs text-muted-foreground">Referral</div>
-                  <div className="text-base font-black text-emerald-400 mt-0.5">67%</div>
-                </div>
-                <div className="p-2.5 rounded-lg bg-background border border-border/80">
-                  <div className="text-xs text-muted-foreground">Wellfound</div>
-                  <div className="text-base font-black text-blue-400 mt-0.5">40%</div>
-                </div>
-                <div className="p-2.5 rounded-lg bg-background border border-border/80">
-                  <div className="text-xs text-muted-foreground">LinkedIn</div>
-                  <div className="text-base font-black text-amber-400 mt-0.5">25%</div>
-                </div>
-              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Tailor each application to the exact job description, keep the layout parser-friendly, and follow up on time.
+                The scanner shows the keyword and formatting gaps for the specific role you are applying to.
+              </p>
             </div>
           </div>
 
@@ -222,13 +211,8 @@ export default function HiringFunnelCalculator() {
                   </div>
 
                   <div className="flex items-center justify-between pb-2 border-b border-border/60">
-                    <span className="text-muted-foreground">Screened out by ATS bots:</span>
-                    <span className="font-bold text-rose-400">up to 75% of applications</span>
-                  </div>
-
-                  <div className="flex items-center justify-between pb-2 border-b border-border/60">
-                    <span className="text-muted-foreground">Average response time:</span>
-                    <span className="font-bold text-foreground">18.5 days</span>
+                    <span className="text-muted-foreground">Filtered by keyword/format gaps:</span>
+                    <span className="font-bold text-rose-400">visible in your scan</span>
                   </div>
 
                   <div className="flex items-center justify-between">
@@ -252,7 +236,7 @@ export default function HiringFunnelCalculator() {
                     </span>
                   </div>
                   <Badge variant="outline" className="text-xs bg-emerald-500/10 text-emerald-400 border-emerald-500/30">
-                    +34% boost
+                    With follow-up reminders
                   </Badge>
                 </div>
 
@@ -271,13 +255,8 @@ export default function HiringFunnelCalculator() {
                   </div>
 
                   <div className="flex items-center justify-between pb-2 border-b border-border/60">
-                    <span className="text-muted-foreground">ATS pass rate:</span>
-                    <span className="font-bold text-emerald-400">98% (Standard 55/15/15/15)</span>
-                  </div>
-
-                  <div className="flex items-center justify-between pb-2 border-b border-border/60">
-                    <span className="text-muted-foreground">Average response time:</span>
-                    <span className="font-bold text-emerald-400">3.4 days</span>
+                    <span className="text-muted-foreground">ATS scoring:</span>
+                    <span className="font-bold text-emerald-400">55/15/15/15 breakdown in your scan</span>
                   </div>
 
                   <div className="flex items-center justify-between">
@@ -295,15 +274,19 @@ export default function HiringFunnelCalculator() {
               </div>
             </div>
 
+            <p className="text-[11px] text-muted-foreground leading-relaxed">
+              Illustrative scenario based on the slider values you set — not measured outcomes or a guarantee. Real results depend on the role, your resume, and the employer.
+            </p>
+
             {/* CTA Banner under calculator */}
             <div className="p-5 rounded-2xl border border-primary/40 bg-gradient-to-r from-primary/15 via-card to-card flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-primary" />
-                  <span>Stop losing up to {stats.offersDiff} offers every month</span>
+                  <span>See where your applications stall</span>
                 </h4>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Run a free resume audit right now and raise your score to 94%.
+                  Run a free sample scan and see your score for the exact role.
                 </p>
               </div>
 
@@ -311,7 +294,7 @@ export default function HiringFunnelCalculator() {
                 onClick={handleCta}
                 className="bg-primary text-primary-foreground hover:bg-primary/90 font-bold text-xs shadow-lg shadow-primary/25 h-10 px-6 cursor-pointer shrink-0"
               >
-                <span>Raise my score to 94% →</span>
+                <span>See my score →</span>
               </Button>
             </div>
           </div>

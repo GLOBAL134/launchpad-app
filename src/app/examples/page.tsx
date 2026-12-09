@@ -65,7 +65,7 @@ export default function ExamplesCatalogPage() {
             </Link>
             <span className="text-xs text-muted-foreground hidden sm:inline-block">/</span>
             <span className="text-xs font-semibold text-primary px-2 py-0.5 rounded bg-primary/10 border border-primary/20">
-              94% ATS Resume Library
+              ATS Resume Library
             </span>
           </div>
 
@@ -91,14 +91,14 @@ export default function ExamplesCatalogPage() {
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight">
-            Benchmark Resume Library with{" "}
+            Benchmark Resume Library:{" "}
             <span className="bg-gradient-to-r from-emerald-400 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
-              94%+ ATS Match
+              Before &amp; After
             </span>
           </h1>
 
           <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            In-depth Before & After case studies across all major industries: Accounting, Sales, Marketing, Legal, Logistics, HR, and IT. See how the 55/15/15/15 formula and XYZ lifts ATS match to 95%+.
+            In-depth Before & After case studies across all major industries: Accounting, Sales, Marketing, Legal, Logistics, HR, and IT. See how the 55/15/15/15 formula scores each sample resume before and after fixes — then run the same check on your own resume.
           </p>
 
           {/* Search Box */}
@@ -185,7 +185,7 @@ export default function ExamplesCatalogPage() {
                           {item.beforeScore}%
                         </div>
                         <div className="text-xs text-muted-foreground">
-                          75% ATS drop rate
+                          Filtered before human review
                         </div>
                       </div>
 
@@ -198,7 +198,7 @@ export default function ExamplesCatalogPage() {
                           {item.afterScore}%
                         </div>
                         <div className="text-xs text-emerald-400/80 font-medium">
-                          Top 3% candidate pool
+                          Optimized for ATS parsing
                         </div>
                       </div>
                     </div>
@@ -259,7 +259,7 @@ export default function ExamplesCatalogPage() {
             55/15/15/15 Standard
           </Badge>
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Ready to achieve a 94%+ match for your personal resume?
+            Ready to see your match score?
           </h2>
           <p className="text-sm text-muted-foreground max-w-xl mx-auto">
             Upload your resume into our scanner now to receive real-time XYZ bullet recommendations and verified skill quotes.

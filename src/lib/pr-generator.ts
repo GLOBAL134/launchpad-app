@@ -1,7 +1,7 @@
 /**
  * PR & Growth Content Engine for LaunchPad AI PRO
  * Generates tailored, high-converting, platform-compliant content for 7 channels:
- * 1. Reddit (storytelling, promo START30, no direct links)
+ * 1. Reddit (storytelling, PRO $3.50 first month then $5/mo, no direct links)
  * 2. X / Twitter (business bullets, link in first reply, closing question for engagement)
  * 3. LinkedIn (punchy hook, ✅ bullets, comment-bait for viral engagement)
  * 4. Medium / Substack (in-depth case study with numbers 60% -> 95% and Google X-Y-Z formula)
@@ -295,10 +295,10 @@ export function buildPrBatchWave(
   const metricSample = profile.metrics[0];
   const metricSecond = profile.metrics[1] || profile.metrics[0];
 
-  // 1. REDDIT (section marker: PIKABU) (Engaging Storytelling, START30, strictly NO links)
+  // 1. REDDIT (section marker: PIKABU) (Engaging Storytelling, strictly NO links)
   const pikabuContent =
     extractedReddit ||
-    `How I job-hunted (${profile.heroRole}) and uncovered why 80% of resumes are rejected by bots before a human ever sees them
+    `How I job-hunted (${profile.heroRole}) and uncovered why resumes get filtered out by bots before a human ever sees them
 
 If you are sending applications for ${profile.heroRole} roles right now and only getting dead silence or an automated rejection five minutes later, do not start doubting your professionalism. Most likely, a human never even opened your resume.
 
@@ -317,7 +317,7 @@ I ran my resume through it — the score was only 56%. The service rewrote my ex
 
 The next day I sent out the updated version: 10 applications turned into 7 interview invitations in a single week.
 
-A useful tip: they currently have promo code START30 for 30% off PRO access.
+A useful tip: PRO is $3.50 for the first month, then $5/mo via Tribute.
 I am not posting direct links (many subreddits remove them immediately); the service is called LaunchPad AI PRO and it is easy to find on Google. Good luck and may you get sane offers!`;
 
   // 2. X / TWITTER (business expert breakdown, bullets, link in first reply, closing question)
@@ -327,7 +327,7 @@ I am not posting direct links (many subreddits remove them immediately); the ser
 
 On X, people often talk about the hiring crisis, but few discuss the technical side of candidate rejection.
 
-In 2026, the first resume filter at 75% of mid-size and large companies is run by ATS algorithms (Workday, Taleo, Greenhouse, Lever). The recruiter only sees the top 5 candidates with the highest Match Score.
+In 2026, the first resume filter at many mid-size and large companies is run by ATS algorithms (Workday, Taleo, Greenhouse, Lever). The recruiter only sees the top candidates with the highest Match Score.
 
 Together with the team, we studied over 1,200 applications in the ${profile.category} category and identified 4 critical mistakes experienced candidates make:
 
@@ -355,7 +355,7 @@ Colleagues, have you ever seen strong specialists get filtered out during formal
   // 3. LINKEDIN (Punchy Hook, ✅ Bullets, Comment-Bait)
   const linkedinContent =
     extractedLinkedin ||
-    `78% of resumes are filtered out by bots before a human recruiter ever sees them.
+    `Many resumes are filtered out by bots before a human recruiter ever sees them.
 
 This hits strong experts especially hard in roles like: ${profile.heroRole}.
 
@@ -369,7 +369,7 @@ Here is what we built into LaunchPad AI PRO so candidates reach a 92%+ Match Sco
 ✅ Weaving target skills (${toolList}) directly into project context.
 ✅ A diplomatic salary negotiation script for when the offer arrives (${profile.salaryBefore} ➔ ${profile.salaryAfter}).
 
-The result: candidates get 3x more interview invitations within the first 10 days.
+The result: candidates can see exactly what an ATS reads, fix the gaps, and apply with a resume built for that specific role.
 
 🔥 Want to test your resume?
 Drop your current job title in the comments — I will run it through the LaunchPad AI ATS matrix and send you a personalized checklist of key skills!`;
@@ -409,7 +409,7 @@ You can test the independent resume ATS scanner for your profession on the Launc
   // 5. HASHNODE / MEDIUM (English Technical Article on ATS Architecture)
   const hashnodeContent =
     extractedHashnode ||
-    `Why ATS Algorithms Reject 75% of Qualified Candidates Before a Human Sees Them (${profile.category})
+    `Why ATS Algorithms Filter Out Qualified Candidates Before a Human Sees Them (${profile.category})
 
 Target Career Domain: ${profile.heroRole}
 
@@ -443,7 +443,7 @@ Explore the open interactive ATS engine on LaunchPad AI PRO.`;
 
 Hey Indie Hackers!
 
-Two months ago, I started investigating why job seekers across specialized roles (${profile.heroRole}) were facing 80%+ silent rejection rates despite strong career backgrounds.
+Two months ago, I started investigating why job seekers across specialized roles (${profile.heroRole}) were facing silent rejections despite strong career backgrounds.
 
 The core problem: corporate ATS platforms filter out applicants based on strict token heuristics and layout rules. Most job hunters don't need fluffy career advice—they need transparent, instant feedback on how algorithmic parsers evaluate their experience against target job descriptions.
 
@@ -478,7 +478,7 @@ ${profile.imagePromptTheme}, sleek obsidian glass holographic user interface ana
   - Voiceover: “Upload your resume to LaunchPad AI — the neural network quantifies your bullets in a minute and gets you past the bots!”
 
 • 0:07 - 0:10 (CTA / CALL TO ACTION)
-  - Visual: Clean export into Harvard ATS format + a badge with promo code START30 (-30%) pops up.
+  - Visual: Clean export into Harvard ATS format + a badge with "$3.50 first month, then $5/mo" pops up.
   - On-screen text: “Check your resume for free 👉 LaunchPad AI PRO”
   - Voiceover: “Link in bio. Check your ATS score right now!”`;
 
@@ -497,8 +497,8 @@ ${profile.imagePromptTheme}, sleek obsidian glass holographic user interface ana
         id: "pikabu",
         title: `Reddit: Storytelling for ${profile.heroRole}`,
         platformName: "Reddit",
-        badge: "NO LINKS • PROMO START30",
-        rulesHint: "Strictly no links (ban risk). First-person storytelling, promo code START30 for 30% off.",
+        badge: "NO LINKS • $3.50 FIRST MONTH",
+        rulesHint: "Strictly no links (ban risk). First-person storytelling, PRO at $3.50 first month, then $5/mo.",
         content: pikabuContent,
       },
       tenchat: {

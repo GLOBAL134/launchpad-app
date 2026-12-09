@@ -207,6 +207,28 @@ export default function AuthGateModal({
 
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-4 sm:p-6 pt-3 sm:pt-4 space-y-3.5 sm:space-y-4">
+          {/* Primary guest path: instant demo, no registration */}
+          <Button
+            type="button"
+            onClick={handleDemoMode}
+            className="w-full h-10 bg-emerald-600 text-white hover:bg-emerald-500 font-semibold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 cursor-pointer flex items-center justify-center gap-2"
+          >
+            <Eye className="w-4 h-4 shrink-0" />
+            <span>Try the scanner without registration — no signup</span>
+          </Button>
+
+          {/* Divider */}
+          <div className="relative text-center">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-border/60" />
+            </div>
+            <div className="relative flex justify-center">
+              <span className="bg-card px-2 text-xs text-muted-foreground">
+                or create an account to save your scans
+              </span>
+            </div>
+          </div>
+
           {errorMessage && (
             <div className="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center gap-2 animate-in fade-in">
               <span className="shrink-0 text-sm">⚠️</span>
@@ -361,27 +383,6 @@ export default function AuthGateModal({
           >
             <span>{activeTab === "register" ? "Create my account" : "Enter command center"}</span>
             <ArrowRight className="w-4 h-4 shrink-0" />
-          </Button>
-
-          {/* Divider */}
-          <div className="relative my-2 sm:my-3 text-center">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-border/60" />
-            </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-card px-2 text-muted-foreground font-semibold">or</span>
-            </div>
-          </div>
-
-          {/* Secondary Button: Demo Mode */}
-          <Button
-            type="button"
-            variant="outline"
-            onClick={handleDemoMode}
-            className="w-full h-auto py-2 px-3 border-border/80 hover:bg-muted/60 text-xs font-semibold cursor-pointer flex items-center justify-center gap-2 text-muted-foreground hover:text-foreground text-center whitespace-normal"
-          >
-            <Eye className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-            <span>👀 Demo mode without registration (sample dashboard)</span>
           </Button>
         </form>
 

@@ -69,7 +69,7 @@ export default function ChecklistPage() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-400 sm:text-sm"
           >
-            Get PRO — $3.50
+            Get PRO — $3.50 first month
             <ArrowRight className="h-3.5 w-3.5" />
           </a>
         </div>
