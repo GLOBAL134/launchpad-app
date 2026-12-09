@@ -5,8 +5,13 @@ export const TRIBUTE_LINKS = {
   YOOMONEY_CHECKOUT: 'https://yoomoney.ru/to/4100118580210283',
 };
 
+// Static keys stay as an owner/admin bypass only. Buyers do NOT use these:
+// after paying via Tribute they get a LAUNCHPAD-XXXX-XXXX access code
+// (pinned post of the private LaunchPad channel / Tribute receipt email),
+// which is verified server-side by POST /api/unlock against the
+// LAUNCHPAD_ACCESS_CODE env var (see activateProWithCode below).
 export const VALID_PRO_KEYS = [
-  'TRIBUTE_VIP_990', // Buyer's personal key after paying via Tribute
+  'TRIBUTE_VIP_990',
   'TRIBUTE_PRO_990',
   'ADMIN777',        // Owner's private key
 ];
@@ -141,18 +146,106 @@ export function canPerformAiRewrite(): boolean {
   return getFreeRewritesUsed() < FREE_AI_REWRITE_LIMIT;
 }
 
+export function activateProInBrowser(): void {
+  if (typeof window !== 'undefined') {
+    localStorage.setItem(STORAGE_PRO_FLAG, 'true');
+  }
+}
+
 export function verifyAndActivateProKey(inputKey: string): boolean {
   const normalized = inputKey.trim().toUpperCase();
   if (VALID_PRO_KEYS.includes(normalized)) {
-    if (typeof window !== 'undefined') {
-      localStorage.setItem(STORAGE_PRO_FLAG, 'true');
-      if (normalized === 'ADMIN777') {
-        localStorage.setItem('launchpad_owner_admin', 'true');
-      }
+    activateProInBrowser();
+    if (normalized === 'ADMIN777' && typeof window !== 'undefined') {
+      localStorage.setItem('launchpad_owner_admin', 'true');
     }
     return true;
   }
   return false;
+}
+
+export interface AccessCodeResult {
+  ok: boolean;
+  status: number;
+  message: string;
+  features?: string[];
+}
+
+/**
+ * Buyer-facing activation: tries the static admin keys first, then the
+ * server-side access code (POST /api/unlock, same delivery model as
+ * SnowFlake). The server returns 200 (ok), 403 (wrong code) or 503
+ * (code not configured yet, with instructions) — never a dead end.
+ */
+export async function activateProWithCode(inputCode: string): Promise<AccessCodeResult> {
+  const trimmed = inputCode.trim().toUpperCase();
+  if (!trimmed) {
+    return { ok: false, status: 400, message: 'Enter your access code first.' };
+  }
+
+  if (verifyAndActivateProKey(trimmed)) {
+    return {
+      ok: true,
+      status: 200,
+      message: 'PRO is active. All unlimited features are unlocked in this browser.',
+    };
+  }
+
+  try {
+    const res = await fetch('/api/unlock', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: trimmed }),
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      ok?: boolean;
+      message?: string;
+      error?: string;
+      features?: string[];
+    };
+
+    if (res.ok && data.ok) {
+      activateProInBrowser();
+      return {
+        ok: true,
+        status: 200,
+        message: data.message || 'PRO unlocked. All unlimited features are now active in this browser.',
+        features: data.features,
+      };
+    }
+
+    if (res.status === 503) {
+      return {
+        ok: false,
+        status: 503,
+        message:
+          data.message ||
+          'Your PRO access code is in the pinned post of the private LaunchPad Telegram channel and in your Tribute receipt email. If you just paid, wait a few minutes, then paste the code here again.',
+      };
+    }
+
+    if (res.status === 403) {
+      return {
+        ok: false,
+        status: 403,
+        message:
+          data.message ||
+          'Invalid access code. Check the code in the pinned post of the private LaunchPad channel or in your Tribute receipt email (format: LAUNCHPAD-XXXX-XXXX).',
+      };
+    }
+
+    return {
+      ok: false,
+      status: res.status,
+      message: data.message || data.error || 'Activation failed. Please try again.',
+    };
+  } catch {
+    return {
+      ok: false,
+      status: 0,
+      message: 'Could not reach the activation server. Check your connection and try again.',
+    };
+  }
 }
 
 export function checkDiscountPromoCode(inputCode: string): {

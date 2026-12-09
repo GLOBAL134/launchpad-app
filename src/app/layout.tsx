@@ -7,6 +7,7 @@ import UserProfileModal from "@/components/UserProfileModal";
 import AddJobModal from "@/components/AddJobModal";
 import AuthGateModal from "@/components/AuthGateModal";
 import CookieConsentBanner from "@/components/CookieConsentBanner";
+import UtmCapture from "@/components/UtmCapture";
 import "./globals.css";
 
 const inter = Inter({
@@ -161,6 +162,7 @@ export default function RootLayout({
           <AuthGateModal />
           <CookieConsentBanner />
         </AppProvider>
+        <UtmCapture />
         <Analytics />
       </body>
     </html>

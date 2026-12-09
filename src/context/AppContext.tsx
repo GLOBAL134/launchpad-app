@@ -10,6 +10,7 @@ import {
   getRemainingFreeRewrites,
   incrementRewriteUsage,
   verifyAndActivateProKey,
+  activateProWithCode,
   addBonusScans as libAddBonusScans,
 } from "@/lib/monetization";
 
@@ -346,16 +347,33 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     // 4. PRO status & URL key verification (?activate_pro=... / ?pro_key=...)
     const params = new URLSearchParams(window.location.search);
     const activateKey = params.get("activate_pro") || params.get("pro_key") || params.get("activate");
-    if (activateKey && verifyAndActivateProKey(activateKey)) {
-      setIsPro(true);
-      setRemainingScans(Infinity);
-      setRemainingRewrites(Infinity);
-      showToast("🎉 PRO access activated! All features and downloads are now unlocked.");
+    const clearKeyFromUrl = () => {
       const url = new URL(window.location.href);
       url.searchParams.delete("activate_pro");
       url.searchParams.delete("pro_key");
       url.searchParams.delete("activate");
       window.history.replaceState({}, "", url.pathname + (url.search ? url.search : ""));
+    };
+    if (activateKey && verifyAndActivateProKey(activateKey)) {
+      setIsPro(true);
+      setRemainingScans(Infinity);
+      setRemainingRewrites(Infinity);
+      showToast("🎉 PRO access activated! All features and downloads are now unlocked.");
+      clearKeyFromUrl();
+    } else if (activateKey) {
+      // Buyer access code (LAUNCHPAD-XXXX-XXXX) — verified server-side.
+      activateProWithCode(activateKey).then((result) => {
+        if (result.ok) {
+          setIsPro(true);
+          setRemainingScans(Infinity);
+          setRemainingRewrites(Infinity);
+          showToast("🎉 PRO access activated! All features and downloads are now unlocked.");
+          clearKeyFromUrl();
+        }
+      });
+      setIsPro(isUserPro());
+      setRemainingScans(getRemainingFreeScans());
+      setRemainingRewrites(getRemainingFreeRewrites());
     } else {
       setIsPro(isUserPro());
       setRemainingScans(getRemainingFreeScans());

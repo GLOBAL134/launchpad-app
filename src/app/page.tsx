@@ -34,6 +34,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import UpgradeProModal from "@/components/UpgradeProModal";
+import AccessCodeForm from "@/components/AccessCodeForm";
 import HiringFunnelCalculator from "@/components/HiringFunnelCalculator";
 import ProductHuntBanner from "@/components/ProductHuntBanner";
 import { useApp } from "@/context/AppContext";
@@ -41,6 +42,7 @@ import {
   isUserPro,
   getRemainingFreeScans,
   verifyAndActivateProKey,
+  activateProWithCode,
 } from "@/lib/monetization";
 
 export default function LandingPage() {
@@ -67,15 +69,36 @@ export default function LandingPage() {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     const activateKey = params.get("activate_pro") || params.get("pro_key") || params.get("activate");
-    if (activateKey && verifyAndActivateProKey(activateKey)) {
-      setIsPro(true);
-      setRemainingScans(Infinity);
-      showToast("🎉 PRO access activated successfully! All features and downloads are unlocked.");
+    const clearKeyFromUrl = () => {
       const url = new URL(window.location.href);
       url.searchParams.delete("activate_pro");
       url.searchParams.delete("pro_key");
       url.searchParams.delete("activate");
       window.history.replaceState({}, "", url.pathname + (url.search ? url.search : ""));
+    };
+    if (activateKey && verifyAndActivateProKey(activateKey)) {
+      setIsPro(true);
+      setRemainingScans(Infinity);
+      showToast("🎉 PRO access activated successfully! All features and downloads are unlocked.");
+      clearKeyFromUrl();
+    } else if (activateKey) {
+      // Buyer access code (LAUNCHPAD-XXXX-XXXX) — verified server-side.
+      let cancelled = false;
+      activateProWithCode(activateKey).then((result) => {
+        if (cancelled) return;
+        if (result.ok) {
+          setIsPro(true);
+          setRemainingScans(Infinity);
+          showToast("🎉 PRO access activated successfully! All features and downloads are unlocked.");
+          clearKeyFromUrl();
+        } else {
+          setIsPro(isUserPro());
+          setRemainingScans(getRemainingFreeScans());
+        }
+      });
+      return () => {
+        cancelled = true;
+      };
     } else {
       setIsPro(isUserPro());
       setRemainingScans(getRemainingFreeScans());
@@ -93,7 +116,7 @@ export default function LandingPage() {
     },
     {
       q: "How does PRO plan payment work?",
-      a: "We are connected to the official certified Tribute payment gateway (Web + Telegram). You can securely pay for your subscription with any major bank card (Visa, Mastercard, American Express) in the browser or through Telegram Stars / the app. After payment, you receive an activation key for instant access to all unlimited features.",
+      a: "We are connected to the official certified Tribute payment gateway (Web + Telegram). You can securely pay for your subscription with any major bank card (Visa, Mastercard, American Express) in the browser or through Telegram Stars / the app. After payment, your PRO access code (LAUNCHPAD-XXXX-XXXX) is in the pinned post of the private LaunchPad Telegram channel and in your Tribute receipt email. Paste it into the activation form in the Pricing section above (or the PRO modal) — PRO unlocks instantly, no separate key email to wait for.",
     },
     {
       q: "Are my personal data and resume files safe?",
@@ -503,7 +526,23 @@ export default function LandingPage() {
               >
                 {isPro ? "✨ PRO already active" : "💎 Start PRO — $3.50"}
               </Button>
+              {!isPro && (
+                <a href="#activate" className="mt-3 block text-center text-xs text-indigo-400 underline-offset-2 hover:underline">
+                  Already paid? Enter your access code ↓
+                </a>
+              )}
             </div>
+          </div>
+
+          {/* Buyer access-code activation (code from pinned channel post / Tribute receipt) */}
+          <div className="mx-auto mt-10 max-w-3xl">
+            <AccessCodeForm
+              onActivated={() => {
+                setIsPro(true);
+                setRemainingScans(Infinity);
+                showToast("🎉 LaunchPad AI PRO activated successfully!");
+              }}
+            />
           </div>
         </div>
       </section>

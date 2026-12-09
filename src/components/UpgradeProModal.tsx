@@ -11,9 +11,10 @@ import {
 } from 'lucide-react';
 import {
   TRIBUTE_LINKS,
-  verifyAndActivateProKey,
+  activateProWithCode,
 } from '../lib/monetization';
 import { Button } from '@/components/ui/button';
+import { trackCheckoutClick, withUtm } from '@/lib/utm';
 
 interface UpgradeProModalProps {
   isOpen: boolean;
@@ -39,24 +40,33 @@ export default function UpgradeProModal({
   const [activationKey, setActivationKey] = useState('');
   const [codeError, setCodeError] = useState<string | null>(null);
   const [codeSuccess, setCodeSuccess] = useState<string | null>(null);
+  const [codeChecking, setCodeChecking] = useState(false);
 
   if (!isOpen) return null;
 
-  const handleActivateCode = (e: React.FormEvent) => {
+  const handleActivateCode = async (e: React.FormEvent) => {
     e.preventDefault();
     setCodeError(null);
     setCodeSuccess(null);
+    setCodeChecking(true);
 
-    const trimmed = activationKey.trim().toUpperCase();
-    if (verifyAndActivateProKey(trimmed)) {
-      setCodeSuccess('🎉 Activation key applied. PRO is active.');
-      setTimeout(() => {
-        onActivated();
-        onClose();
-      }, 900);
-      return;
+    try {
+      // Server-side check (POST /api/unlock): the buyer's
+      // LAUNCHPAD-XXXX-XXXX code from the pinned channel post / Tribute
+      // receipt email. Static admin keys still work as a bypass.
+      const result = await activateProWithCode(activationKey);
+      if (result.ok) {
+        setCodeSuccess('🎉 PRO unlocked. All unlimited features are now active.');
+        setTimeout(() => {
+          onActivated();
+          onClose();
+        }, 900);
+        return;
+      }
+      setCodeError(result.message);
+    } finally {
+      setCodeChecking(false);
     }
-    setCodeError('Invalid key. Check the activation code from your Tribute receipt.');
   };
 
   return (
@@ -108,7 +118,10 @@ export default function UpgradeProModal({
 
           <button
             type="button"
-            onClick={() => window.open(TRIBUTE_LINKS.WEB_CHECKOUT, '_blank', 'noopener,noreferrer')}
+            onClick={() => {
+              trackCheckoutClick('launchpad');
+              window.open(withUtm(TRIBUTE_LINKS.WEB_CHECKOUT), '_blank', 'noopener,noreferrer');
+            }}
             className="mt-5 w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 hover:from-emerald-500 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2 cursor-pointer"
           >
             Subscribe via Tribute — $3.50 first month
@@ -123,22 +136,29 @@ export default function UpgradeProModal({
           <form onSubmit={handleActivateCode} className="space-y-2">
             <label className="text-xs text-slate-300 font-semibold flex items-center gap-1.5">
               <Gift className="w-3.5 h-3.5 text-indigo-400" />
-              <span>Already subscribed? Enter your activation key</span>
+              <span>Already subscribed? Enter your access code</span>
             </label>
+            <p className="text-[11px] leading-relaxed text-slate-400">
+              Your code (format <span className="font-mono font-semibold text-slate-200">LAUNCHPAD-XXXX-XXXX</span>) is in the{' '}
+              <strong className="text-slate-200">pinned post of the private LaunchPad Telegram channel</strong> and in your{' '}
+              <strong className="text-slate-200">Tribute receipt email</strong>. Paste it below — PRO unlocks instantly.
+            </p>
             <div className="flex gap-2">
               <input
                 type="text"
                 value={activationKey}
                 onChange={(e) => setActivationKey(e.target.value)}
-                placeholder="Activation key from Tribute..."
+                placeholder="LAUNCHPAD-XXXX-XXXX"
+                autoComplete="off"
                 className="flex-1 rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 text-xs text-white uppercase placeholder:normal-case placeholder:text-slate-600 focus:border-indigo-500 focus:outline-none font-mono"
               />
               <Button
                 type="submit"
                 size="sm"
-                className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 h-9 cursor-pointer shrink-0"
+                disabled={codeChecking || !activationKey.trim()}
+                className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-4 h-9 cursor-pointer shrink-0 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Apply
+                {codeChecking ? 'Checking…' : 'Unlock PRO'}
               </Button>
             </div>
 

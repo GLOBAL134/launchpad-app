@@ -74,7 +74,7 @@ const faqs = [
   },
   {
     q: "How much does PRO cost?",
-    a: "PRO is $5/month. New subscribers pay $3.50 for the first month, then $5/month. You can cancel anytime in the Tribute customer portal. Applicable taxes may be added at checkout.",
+    a: "PRO is $5/month. New subscribers pay $3.50 for the first month, then $5/month. You can cancel anytime in the Tribute customer portal. Applicable taxes may be added at checkout. After paying, paste your access code (in the pinned post of the private LaunchPad channel and in your Tribute receipt email) into the activation form on the pricing page to unlock PRO instantly.",
   },
   {
     q: "Can I try it before paying?",
